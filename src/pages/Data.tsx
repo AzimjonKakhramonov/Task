@@ -1,0 +1,107 @@
+import { useQueries } from '@tanstack/react-query';
+import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom';
+import { getMainData, getById } from '../api/dataApi';
+import Container from '../components/shared/Container';
+import { useLocalizedText } from '../utils';
+import { useTranslation } from 'react-i18next';
+import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
+import PassportView from '../components/Data/PassportView';
+
+const Data = () => {
+  const { structId } = useParams();
+  const [activeTab, setActiveTab] = useState("passport")
+  const { getLocalizedText } = useLocalizedText();
+  const { t } = useTranslation();
+
+
+
+  const results = useQueries({
+    queries: [
+      { queryKey: ["getMainData", structId], queryFn: () => getMainData(structId!), enabled: !!structId },
+      { queryKey: ["getById", structId], queryFn: () => getById(structId!), enabled: !!structId }
+    ]
+  })
+  
+
+  const [tableQ, passportQ] = results
+  const tableData = tableQ.data;
+  const passport = passportQ.data;
+
+  const hasTable = (tableData?.tableFields?.length ?? 0) > 0;
+
+  const isLoading: boolean = results.some((q) => q.isLoading);
+  const error = results.find((q) => q.error)?.error;
+
+  useBreadcrumbs([
+    { label: t("common.home"), to: "/" },
+    { label: getLocalizedText(passport?.sphereName), to: `/spheredatasets/${passport?.sphereId}` },
+    { label: getLocalizedText(passport?.text), to: undefined },
+  ]);
+
+  useEffect(() => {
+    if (hasTable) {
+      setActiveTab("table");
+    }
+  }, [hasTable]);  // 
+
+
+  const tabClass = (tab: string) =>
+    activeTab === tab ? "bg-primary-dark text-white" : "bg-white text-black";
+
+
+
+  if (isLoading) {
+
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return <div className="text-red-500 p-10">Ошибка загрузки данных: {error.message}</div>;
+  }
+
+
+  console.log("TABLE", tableData);
+  console.log("passport", passport);
+
+
+  return (
+    <div className='bg-bg-gray'>
+      <div className='my-[30px]'>
+        <Container>
+          <div className=' mb-[30px]'>
+            <h2 className='text-2xl font-medium'>
+              <span className='bg-white px-2 py-1 rounded-xl text-primary shadow-md mr-2 '>{passport?.name}</span>
+              {getLocalizedText(passport?.text)}
+            </h2>
+          </div>
+          <div className='flex items-center justify-start gap-4'>
+            {hasTable && (
+              <button onClick={() => setActiveTab("table")} className={`py-3 px-5 rounded-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300  ${tabClass("table")}`} >{t("passport.table")}</button>
+            )}
+            <button onClick={() => setActiveTab("passport")} className={`py-3 px-5 rounded-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300   ${tabClass("passport")}`}>{t("passport.passport")}</button>
+            {hasTable && (
+              <button onClick={() => setActiveTab("structure")} className={`py-3 px-5 rounded-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300  ${tabClass("structure")}`}>{t("passport.structre")}</button>
+            )}
+            <button onClick={() => setActiveTab("vebservice")} className={`py-3 px-5 rounded-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300  ${tabClass("vebservice")}`}>{t("passport.webservice")}</button>
+            {hasTable && (
+              <button onClick={() => setActiveTab("version")} className={`py-3 px-5 rounded-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300  ${tabClass("version")}`}>{t("passport.versions")}</button>
+            )}
+          </div>
+
+          <div>
+            {activeTab === "passport" && <PassportView passport={passport} />}
+          </div>
+        </Container>
+
+      </div>
+    </div>
+
+  )
+}
+
+export default Data
