@@ -1,0 +1,168 @@
+// src/types/data.ts
+
+/**
+ * Локализованное поле (то, что приходит в dataName, orgName и т.д.)
+ */
+export interface LocalizedField {
+  rusText?: string;
+  uzbText?: string;
+  engText?: string;
+  uzbKrText?: string;
+}
+
+/**
+ * Одна карточка/запись датасета (то, что приходит в массивах от /gettable)
+ */
+export interface CardItem {
+  structId: string;
+  dataName?: LocalizedField;
+  orgName?: LocalizedField;
+  sphereName?: LocalizedField;
+  name?: string;
+  fullCount?: number;
+  userOrgId?: number;
+  sphereId?: string;
+  lateDay?: number;
+  isAi?: boolean;
+  isGraph?: boolean;
+  isAral?: boolean;
+  hasAi?: boolean;
+  geoType?: string[];
+  rating?: number;
+  updateDate?: string;
+  lastUpdate?: string;
+}
+
+/**
+ * Одна сфера (из getSphereList)
+ */
+export interface Sphere {
+  guidId?: string | null;
+  image?: string | null;
+  title?: LocalizedField | null;
+  structCount?: number;
+  structDownloadCount?: number;
+}
+
+/**
+ * Статистика (из getStructStatistics)
+ */
+export interface Stats {
+  structId?: string | null;
+  tableName?: string | null;
+  tableCount?: number;
+  downloadCount?: number;
+  orgCount?: number;
+  webServiceCount?: number;
+  externalApiCount?: number;
+}
+
+
+
+// Сырые данные новостей (как приходят с API — плоские)
+export interface RawNewsItem {
+  slug: string;
+  uzbTitle?: string;
+  rusTitle?: string;
+  uzbKrTitle?: string;
+  engTitle?: string;
+  uzbShortText?: string;
+  rusShortText?: string;
+  uzbKrShortText?: string;
+  engShortText?: string;
+  uzbFullText?: string;      // ← новое
+  rusFullText?: string;      // ← новое
+  uzbKrFullText?: string;    // ← новое
+  engFullText?: string;      // ← новое
+  picture?: string;
+  gallery?: string[] | null;
+  isHackaton?: boolean;
+  isForum?: boolean;
+  isContest?: boolean;
+  startDate?: string;
+  endDate?: string;
+  createDate?: string;
+}
+
+// Нормализованные новости (с LocalizedField — для getLocalizedText)
+export interface NewsItem {
+  slug: string;
+  title: LocalizedField;
+  shortText: LocalizedField;
+  fullText: LocalizedField;  // ← новое поле
+  picture?: string;
+  createDate?: string;
+}
+// Одна колонка (из tableFields)
+export interface TableField {
+  name: string;              // ключ колонки "Hujjatturi"
+  text: LocalizedField;      // название на 4 языках
+  dataType: number;
+  isVisible: boolean;        // показывать или нет
+  isUnique: boolean;
+  isSearch: boolean;
+}
+
+// Значение одной ячейки (внутри tableColumn)
+export interface TableCell {
+  text: LocalizedField | null;   // переводимое значение (или null)
+  number: number;
+  data: string | null;            // простое значение (или null)
+  default: string;                // запасное значение
+}
+
+// Одна строка (из data)
+export interface TableRow {
+  id: string;
+  dateTime: string;
+  tableStructId: string;
+  tableColumn: Record<string, TableCell>;   // ключ→ячейка
+}
+
+// Весь ответ
+export interface MainDataResponse {
+  tableFields: TableField[];
+  count: number;
+  data: TableRow[];
+}
+
+export interface StructInfo {
+  structId: string;
+  name: string;                    // код "1-007-0001"
+  text: LocalizedField;            // название
+  description: LocalizedField | null
+  orgName: LocalizedField;         // организация
+  orgId: number;
+  fullname: string;                // ответственный
+  sphereId: string;                // ← ДОБАВЛЕНО: id сферы (нужен для крошек!)
+  sphereName: LocalizedField;      // сфера
+  telephone: string;               // телефон
+  ogrEmail: string;                // ← ИСПРАВЛЕНО: было orgEmail; в API реально "ogrEmail" (sic)
+  linkWeb: string | null;
+  rating: number;                  // рейтинг
+  ratingCount: number;             // всего голосов
+  fiveCount: number;               // 5 звёзд
+  fourCount: number;               // 4 звезды
+  threeCount: number;
+  secondCount: number;
+  firstCount: number;
+  geoType: string[] | null;        // ← ДОБАВЛЕНО (в этом ответе null)
+  isAi: boolean;
+  isGraph: boolean;                // ← ДОБАВЛЕНО
+  hasAi: boolean;
+  aiApi: string | null;            // ← ДОБАВЛЕНО
+  aiDescription: string | null;    // ← ДОБАВЛЕНО
+  aiResult: string | null;         // ← ДОБАВЛЕНО
+  aiToken: string | null;          // ← ДОБАВЛЕНО
+  metaTags: string;                // ключевые слова
+  tableFields: TableField[];       // ← ДОБАВЛЕНО (в этом ответе [])
+  keyWords: string[];              // ← ДОБАВЛЕНО (в этом ответе [])
+  createDate: string;
+  updateDate: string;
+}
+
+export interface SphereResponse {
+  count: number;
+  data: CardItem[];
+}
+
