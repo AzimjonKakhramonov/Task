@@ -200,7 +200,7 @@ const SphereDataSets = () => {
             <div className="flex items-center">
               <p>{t("common.datacount")}</p>
               <p>{data?.count}</p>
-              {/* <p>{sphereData.length()}</p> */}
+              
             </div>
             {filteredSphere.length > 0 ? (
               filteredSphere.map((item) => (

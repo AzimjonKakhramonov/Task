@@ -43,12 +43,12 @@ const SphereCard = ({ info }: SphereCardProps) => {
             }}
             className="bg-gradient-sphere relative  overflow-hidden py-1 px-3 w-full max-w-[250px] h-[130px] gap-8 flex flex-col rounded-xl border-1 border-gray-200 transition-transform duration-300 hover:scale-105"
           >
-            <div className="flex  justify-between">
+            <div className="flex items-center justify-between">
               <span className="text-lg text-white hover:text-gray-300 transition-[0.3s] line-clamp-2">
                 {getLocalizedText(item.title)}
               </span>
               <img
-                className="w-10 h-10 mt-[10px] mr-[10px] object-contain brightness-0 invert"
+                className="w-8 h-8 mt-[10px] mr-[10px] object-contain brightness-0 invert"
                 src={"https://data.egov.uz/files/sphere/" + item.image}
                 alt={item.title?.rusText || "icon"}
               />
@@ -69,7 +69,7 @@ const SphereCard = ({ info }: SphereCardProps) => {
             key={specialItem.guidId}
           >
             <div className="bg-gradient-sphere relative  overflow-hidden py-1 px-3 max-w-[250px] h-[130px] gap-8 flex flex-col rounded-xl border-1 border-gray-200 transition-transform duration-300 hover:scale-105">
-              <div className="flex  justify-between">
+              <div className="flex items-center justify-between">
                 <span className="text-lg text-white hover:text-gray-300 transition-[0.3s] line-clamp-2">
                   {getLocalizedText(specialItem.title)}
                 </span>

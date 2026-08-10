@@ -136,6 +136,20 @@
   /* Shadows */
   --shadow-30: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-25: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  /* Animations */
+  --animate-fade-in-up: fade-in-up 0.35s ease-out both;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ========== CUSTOM TYPOGRAPHY ========== */

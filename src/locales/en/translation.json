@@ -7,7 +7,7 @@
     "statistics": "Statistics",
     "instructions": "Instructions",
     "aiData": "AI Data",
-    "login": "Login",
+    "login": "Log in",
     "dataSets": "Datasets"
   },
   "auth": {
@@ -16,7 +16,7 @@
     "password": "Password",
     "rememberMe": "Remember me",
     "forgotPassword": "Forgot password?",
-    "loginButton": "Login",
+    "loginButton": "Log in",
     "noAccount": "Don't have an account?",
     "signUp": "Sign up",
     "emailPlaceholder": "Enter your email",
@@ -53,7 +53,8 @@
     "font": "Font size:",
     "reset": "Return to the initial view",
     "aral": "Aral sea region",
-    "home": "Home"
+    "home": "Home",
+    "notFound": "Not Found"
   },
   "title": {
     "home": "Open Data Portal of the Republic of Uzbekistan"
@@ -107,5 +108,13 @@
     "published": "Date of the first published dataset",
     "keywords": "Keywords corresponding to the content of the open data set (separated by commas) ",
     "updated": "Last modified date"
-  }
+  },
+  "org": {
+  "title": "Organization",
+  "searchTitle": "Intreactive search by organizations",
+  "searchPlaceholder": "Search...",
+  "datasetsCount": "Datasets",
+  "totalDatasets": "All Datasets:",
+  "filled": "Filled:"
+}
 }

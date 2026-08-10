@@ -7,6 +7,7 @@ import { useLocalizedText } from '../utils';
 import { useTranslation } from 'react-i18next';
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
 import PassportView from '../components/Data/PassportView';
+import Breadcrumbs from '../components/shared/Breadcrumbs';
 
 const Data = () => {
   const { structId } = useParams();
@@ -22,7 +23,7 @@ const Data = () => {
       { queryKey: ["getById", structId], queryFn: () => getById(structId!), enabled: !!structId }
     ]
   })
-  
+
 
   const [tableQ, passportQ] = results
   const tableData = tableQ.data;
@@ -36,7 +37,8 @@ const Data = () => {
   useBreadcrumbs([
     { label: t("common.home"), to: "/" },
     { label: getLocalizedText(passport?.sphereName), to: `/spheredatasets/${passport?.sphereId}` },
-    { label: getLocalizedText(passport?.text), to: undefined },
+    { label: getLocalizedText(passport?.orgName), to: `/organization/${passport?.orgId}` },
+    { label: passport?.name ?? "", to: undefined },
   ]);
 
   useEffect(() => {
@@ -73,7 +75,11 @@ const Data = () => {
     <div className='bg-bg-gray'>
       <div className='my-[30px]'>
         <Container>
+           
           <div className=' mb-[30px]'>
+           <div className='mb-10'>
+            <Breadcrumbs />
+           </div>
             <h2 className='text-2xl font-medium'>
               <span className='bg-white px-2 py-1 rounded-xl text-primary shadow-md mr-2 '>{passport?.name}</span>
               {getLocalizedText(passport?.text)}

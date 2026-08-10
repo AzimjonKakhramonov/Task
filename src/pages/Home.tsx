@@ -26,7 +26,7 @@ const Home = () => {
     queries: [
       {
         queryKey: ["spheres"],
-        queryFn: getSphereList,
+        queryFn: () => getSphereList(),
       },
       {
         queryKey: ["relevant"],
@@ -60,7 +60,7 @@ const Home = () => {
 
   useEffect(() => {
     document.title = t("title.home");
-  }, [i18n.language , t]);
+  }, [i18n.language, t]);
 
 
   if (isLoading) {
@@ -98,7 +98,7 @@ const Home = () => {
           </div>
         </div>
         <div>
-          <NewsPreview  preview={news} />
+          <NewsPreview preview={news} />
         </div>
       </BodyContainer>
     </div>

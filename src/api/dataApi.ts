@@ -1,31 +1,58 @@
 import client from "./client";
-import type { CardItem, Sphere, Stats, RawNewsItem, NewsItem, MainDataResponse, StructInfo, SphereResponse } from '../types/data';
+import type { CardItem, Sphere, Stats, RawNewsItem, NewsItem, MainDataResponse, StructInfo, SphereResponse, OrgType, Organization } from '../types/data';
 
 export const getAllSets = async (): Promise<CardItem[]> => {
   const res = await client.get<{ result: { data: CardItem[] } }>("/main/gettable?");
   return res.data.result.data;
 };
 
-export const getSphereList = async (): Promise<Sphere[]> => {
-  const res = await client.get<{ result: Sphere[] }>("/Main/GetSphereList?hasAral=true");
+export const getSphereList = async (orgId?: number): Promise<Sphere[]> => {
+  const res = await client.get<{ result: Sphere[] }>("/Main/GetSphereList", {
+    params: { hasAral: true, orgId },
+  });
   return res.data.result;
 };
 
 
 export const getSphereById = async ({
   sphereId,
+  orgId,          // ← add here
   limit,
   offset
 }: {
   sphereId: string;
+  orgId?: number;   // ← and here in the type
   limit: number;
   offset: number;
 }): Promise<SphereResponse> => {
   const res = await client.get<{ result: SphereResponse }>("/main/gettable", {
     params: {
       sphereId,
+      orgId,        // ← now this resolves
       limit,
       offset,
+    },
+  });
+
+  return res.data.result;
+};
+
+export const getOrgDataSets = async ({
+  orgId,
+  limit,
+  offset
+}: {
+  orgId: number;
+  limit: number;
+  offset: number;
+}): Promise<SphereResponse> => {
+  const res = await client.get<{ result: SphereResponse }>("/main/gettable", {
+    params: {
+      orgId,
+      limit,
+      offset,
+      isAral: false,
+      sortType: 1,
     },
   });
 
@@ -73,7 +100,7 @@ const normalizeNews = (raw: RawNewsItem): NewsItem => {
       uzbKrText: raw.uzbKrShortText,
       engText: raw.engShortText,
     },
-    fullText: {                   
+    fullText: {
       uzbText: raw.uzbFullText,
       rusText: raw.rusFullText,
       uzbKrText: raw.uzbKrFullText,
@@ -109,4 +136,31 @@ export const getById = async (id: string): Promise<StructInfo> => {
   const res = await client.get<{ result: StructInfo }>(`/Main/GetById?id=${id}`)
   return res.data.result
 }
+
+export const getOrgTypes = async (): Promise<OrgType[]> => {
+  const res = await client.get<{ result: OrgType[] }>("/Ref/GetOrgType", {
+    params: { limit: 30, offset: 0 },
+  });
+  return res.data.result;
+};
+
+export const getOrgsByType = async (orgType: number): Promise<Organization[]> => {
+  const res = await client.get<{ result: Organization[] }>("/Ref/GetOrg", {
+    params: { orgType, limit: 100, offset: 0 },
+  });
+  return res.data.result;
+};
+
+export const getOrgs = async ({
+  orgType,
+  text,
+}: {
+  orgType?: number;
+  text?: string;
+}): Promise<Organization[]> => {
+  const res = await client.get<{ result: Organization[] }>("/Ref/GetOrg", {
+    params: { orgType, text, limit: 100, offset: 0 },
+  });
+  return res.data.result;
+};
 
