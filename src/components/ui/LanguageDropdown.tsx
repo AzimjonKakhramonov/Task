@@ -22,7 +22,7 @@ const LanguageDropdown = () => {
 
 
   const selectedLang = useMemo(() => {
-    return LANGUAGES.find((lang) => lang.code === i18n.language)?.name || "Русский"
+    return LANGUAGES.find((lang) => lang.code === i18n.language)?.name || "O'zbekcha"
   }, [i18n.language])
 
   const toggleDropdown = () => {

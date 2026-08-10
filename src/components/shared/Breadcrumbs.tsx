@@ -9,13 +9,15 @@ const Breadcrumbs = () => {
   const { crumbs } = useBreadcrumbsContext();  // читаем из твоего контекста
   const location = useLocation();
 
+  const visible = crumbs.filter((c) => c.label?.trim());
+
   if (location.pathname === "/") return null;  // скрыть на Home
-  if (crumbs.length === 0) return null;         // скрыть если пусто
+  if (visible.length === 0) return null;         // скрыть если пусто
 
   return (
-    <nav className="flex items-center bg-white rounded-xl px-6 gap-2 text-sm flex-wrap py-3 mt-5" >
+    <nav className="flex items-center bg-white rounded-xl px-6 gap-2 text-sm flex-wrap py-3 mt-7" >
 
-      {crumbs.map((crumb, index) => (
+      {visible.map((crumb, index) => (
         <span key={crumb.label} className="flex items-center gap-2">
 
           {/* Ссылка или текст */}
@@ -30,7 +32,7 @@ const Breadcrumbs = () => {
           )}
 
           {/* Разделитель — кроме последней */}
-          {index < crumbs.length - 1 && (
+          {index < visible.length - 1 && (
             <span className="text-gray-400">›</span>
           )}
 

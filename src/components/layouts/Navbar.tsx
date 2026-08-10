@@ -22,7 +22,7 @@ const Navbar = () => {
   ];
 
   return (
-    <div className="bg-gradient-header">
+    <div className="bg-gradient-header shadow-2xl shadow-primary/20">
       {/* ========== Desktop ========== */}
       <Container>
         <div className="hidden lg:flex justify-between items-center py-2">

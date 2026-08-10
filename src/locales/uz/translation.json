@@ -53,7 +53,8 @@
     "font": "Shrift:",
     "reset": "Dastlabki ko'rinishga qaytish",
     "aral": "Orol bo'yi mintaqasi",
-    "home": "Asosiy"
+    "home": "Asosiy",
+    "notFound": "Not Found"
   },
   "title": {
     "home": "O'zbekiston Respublikasi ochiq ma'lumotlar portali"

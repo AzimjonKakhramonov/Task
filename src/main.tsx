@@ -18,6 +18,7 @@ import Data from "./pages/Data";
 import "./i18n";
 import { BreadcrumbProvider } from "./context/BreadCrumbsContext";
 import { AccessibilityProvider } from "./context/AccesebilityContext";
+import OrgDataSets from "./pages/OrgDataSets";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -50,6 +51,8 @@ const router = createBrowserRouter([
         path: "/data/:structId",
         element: <Data />,
       },
+     
+      { path: "/organization/:orgId", element: <OrgDataSets /> },
     ],
   },
 ]);

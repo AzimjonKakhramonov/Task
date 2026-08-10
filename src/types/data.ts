@@ -166,3 +166,16 @@ export interface SphereResponse {
   data: CardItem[];
 }
 
+export interface OrgType {
+  text: LocalizedField;
+  orgType: number;          // 1–6, the param for GetOrg
+  dataCount: number;        // "613 Наборов данных"
+}
+
+export interface Organization {
+  text: LocalizedField;
+  organizationId: number;   // → route param for page 2
+  orgType: number;
+  dataCount: number;        // "Всего наборов"
+  dataUpdateCount: number;  // "Заполнено"
+}
