@@ -1,0 +1,208 @@
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+import DatasetCard from "./cards/DatasetCard";
+import Pagination from "../shared/Pagination";
+import { getDatasets, getOrgList, getSphereList } from "../../api/dataApi";
+import { useLocalizedText } from "../../utils";
+
+const PAGE_SIZE = 10;
+
+interface DatasetBrowserProps {
+  title: string;
+  sidebarTitle: string;
+  isAi?: boolean;
+}
+
+const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
+  const { t } = useTranslation();
+  const { getLocalizedText } = useLocalizedText();
+
+  const [inputValue, setInputValue] = useState("");
+  const [searchText, setSearchText] = useState("");
+  const [orgId, setOrgId] = useState<number | undefined>(undefined);
+  const [sphereId, setSphereId] = useState<string | undefined>(undefined);
+  const [orgDropdownOpen, setOrgDropdownOpen] = useState(false);
+  const [sphereDropdownOpen, setSphereDropdownOpen] = useState(false);
+  const [page, setPage] = useState(0);
+
+  const { data: orgList = [] } = useQuery({
+    queryKey: ["monitoringOrgList"],
+    queryFn: getOrgList,
+  });
+
+  const { data: sphereList = [] } = useQuery({
+    queryKey: ["datasetBrowserSphereList", isAi],
+    queryFn: () => getSphereList(undefined, false, isAi),
+  });
+
+  const currentPage = page + 1;
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["datasetBrowser", isAi, page, searchText, orgId, sphereId],
+    queryFn: () =>
+      getDatasets({
+        isAi,
+        limit: PAGE_SIZE,
+        offset: page * PAGE_SIZE,
+        sortType: 2,
+        text: searchText,
+        orgId,
+        sphereId,
+      }),
+    placeholderData: (previousData) => previousData,
+  });
+
+  const items = data?.data ?? [];
+  const total = data?.count ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  useEffect(() => {
+    setPage(0);
+  }, [searchText, orgId, sphereId]);
+
+  const handleSearch = () => setSearchText(inputValue.trim());
+
+  const selectedOrgName = orgId
+    ? getLocalizedText(orgList.find((org) => org.userOrgId === orgId)?.orgName)
+    : t("monitoring.allOrgs");
+
+  const selectedSphereName = sphereId
+    ? getLocalizedText(sphereList.find((sphere) => sphere.guidId === sphereId)?.title)
+    : t("monitoring.allSpheres");
+
+  return (
+    <>
+      <p className="text-h6 py-7">{title}</p>
+
+      <div className="flex flex-col md:flex-row gap-4 mb-6">
+        <input
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+          placeholder={t("monitoring.namePlaceholder")}
+          className="flex-1 min-w-0 px-4 h-11 bg-white text-black rounded-md border border-gray-300"
+        />
+
+        <div className="relative w-full md:w-64 shrink-0">
+          <button
+            onClick={() => {
+              setOrgDropdownOpen((open) => !open);
+              setSphereDropdownOpen(false);
+            }}
+            className="w-full h-11 px-4 bg-white border border-gray-300 rounded-md flex items-center text-left"
+          >
+            <span className="truncate">{selectedOrgName}</span>
+          </button>
+          {orgDropdownOpen && (
+            <div className="absolute z-20 top-12 left-0 w-full max-h-64 overflow-y-auto bg-white border border-gray-300 rounded-md shadow-lg">
+              <p
+                onClick={() => {
+                  setOrgId(undefined);
+                  setOrgDropdownOpen(false);
+                }}
+                className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
+              >
+                {t("monitoring.allOrgs")}
+              </p>
+              {orgList.map((org) => (
+                <p
+                  key={org.id}
+                  onClick={() => {
+                    setOrgId(org.userOrgId);
+                    setOrgDropdownOpen(false);
+                  }}
+                  className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
+                >
+                  {getLocalizedText(org.orgName)}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="relative w-full md:w-64 shrink-0">
+          <button
+            onClick={() => {
+              setSphereDropdownOpen((open) => !open);
+              setOrgDropdownOpen(false);
+            }}
+            className="w-full h-11 px-4 bg-white border border-gray-300 rounded-md flex items-center text-left"
+          >
+            <span className="truncate">{selectedSphereName}</span>
+          </button>
+          {sphereDropdownOpen && (
+            <div className="absolute z-20 top-12 left-0 w-full max-h-64 overflow-y-auto bg-white border border-gray-300 rounded-md shadow-lg">
+              <p
+                onClick={() => {
+                  setSphereId(undefined);
+                  setSphereDropdownOpen(false);
+                }}
+                className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
+              >
+                {t("monitoring.allSpheres")}
+              </p>
+              {sphereList.map((sphere) => (
+                <p
+                  key={sphere.guidId}
+                  onClick={() => {
+                    setSphereId(sphere.guidId ?? undefined);
+                    setSphereDropdownOpen(false);
+                  }}
+                  className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
+                >
+                  {getLocalizedText(sphere.title)}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <button
+          onClick={handleSearch}
+          className="shrink-0 px-6 h-11 font-semibold text-white bg-primary rounded-md hover:opacity-90 transition-opacity"
+        >
+          {t("monitoring.search")}
+        </button>
+      </div>
+
+      <p className="mb-5 text-black/70">
+        {t("monitoring.dataCount")} {total}
+      </p>
+
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
+        <div className="flex-1 min-w-0 flex flex-col gap-5">
+          {isLoading ? (
+            <div className="flex justify-center items-center py-20">
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+            </div>
+          ) : items.length === 0 ? (
+            <p className="text-center py-8 text-text-60">{t("monitoring.notFound")}</p>
+          ) : (
+            items.map((item) => <DatasetCard key={item.structId} item={item} />)
+          )}
+
+          <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-3" />
+        </div>
+
+        <div className="bg-white rounded-xl p-6 w-full lg:w-[300px] shrink-0 h-fit">
+          <p className="text-h6 mb-4">{sidebarTitle}</p>
+          {sphereList.map((sphere) => (
+            <div
+              key={sphere.guidId}
+              onClick={() => setSphereId(sphere.guidId ?? undefined)}
+              className={`flex justify-between py-2 cursor-pointer transition-colors ${
+                sphereId === sphere.guidId ? "text-primary" : "hover:text-primary"
+              }`}
+            >
+              <span>{getLocalizedText(sphere.title)}</span>
+              <span className="text-primary">{sphere.structCount}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default DatasetBrowser;

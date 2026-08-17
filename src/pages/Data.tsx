@@ -6,8 +6,13 @@ import Container from '../components/shared/Container';
 import { useLocalizedText } from '../utils';
 import { useTranslation } from 'react-i18next';
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
-import PassportView from '../components/Data/PassportView';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import PassportView from '../components/DataTSXcomps/PassportView';
 import Breadcrumbs from '../components/shared/Breadcrumbs';
+import TableView, { TABLE_PAGE_SIZE } from '../components/DataTSXcomps/TableView';
+import StructureView from '../components/DataTSXcomps/StructureView';
+import WebServiceView from '../components/DataTSXcomps/WebServiceView';
+import VersionsView from '../components/DataTSXcomps/VersionsView';
 
 const Data = () => {
   const { structId } = useParams();
@@ -19,7 +24,7 @@ const Data = () => {
 
   const results = useQueries({
     queries: [
-      { queryKey: ["getMainData", structId], queryFn: () => getMainData(structId!), enabled: !!structId },
+      { queryKey: ["getMainData", structId, 0], queryFn: () => getMainData(structId!, TABLE_PAGE_SIZE, 0), enabled: !!structId },
       { queryKey: ["getById", structId], queryFn: () => getById(structId!), enabled: !!structId }
     ]
   })
@@ -40,6 +45,8 @@ const Data = () => {
     { label: getLocalizedText(passport?.orgName), to: `/organization/${passport?.orgId}` },
     { label: passport?.name ?? "", to: undefined },
   ]);
+
+  useDocumentTitle(getLocalizedText(passport?.text) || undefined);
 
   useEffect(() => {
     if (hasTable) {
@@ -72,14 +79,14 @@ const Data = () => {
 
 
   return (
-    <div className='bg-bg-gray'>
+    <div className='bg-bg-gray flex-1'>
       <div className='my-[30px]'>
         <Container>
-           
+
           <div className=' mb-[30px]'>
-           <div className='mb-10'>
-            <Breadcrumbs />
-           </div>
+            <div className='mb-10'>
+              <Breadcrumbs />
+            </div>
             <h2 className='text-2xl font-medium'>
               <span className='bg-white px-2 py-1 rounded-xl text-primary shadow-md mr-2 '>{passport?.name}</span>
               {getLocalizedText(passport?.text)}
@@ -101,6 +108,21 @@ const Data = () => {
 
           <div>
             {activeTab === "passport" && <PassportView passport={passport} />}
+
+          </div>
+          <div>
+            {activeTab === "table" && structId && <TableView structId={structId} />}
+          </div>
+          <div>
+            {activeTab === "structure" && <StructureView tableFields={tableData?.tableFields} />}
+          </div>
+          <div>
+            {activeTab === "vebservice" && <WebServiceView datasetCode={passport?.name} />}
+          </div>
+          <div>
+            {activeTab === "version" && structId && (
+              <VersionsView structId={structId} tableFields={tableData?.tableFields} />
+            )}
           </div>
         </Container>
 

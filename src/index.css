@@ -73,7 +73,7 @@
   --gradient-pink-2: #8e1742;
 
   /* Brand */
-  --color-primary: #306fdd;
+  --color-primary: #3369c7;
   --color-primary-dark: #1e3d78;
   --color-primary-light: #598ce4;
 
@@ -139,6 +139,7 @@
 
   /* Animations */
   --animate-fade-in-up: fade-in-up 0.35s ease-out both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 }
 
 @keyframes fade-in-up {
@@ -149,6 +150,15 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
   }
 }
 
@@ -484,4 +494,15 @@
 .news-content p {
   margin: 1rem 0;
   line-height: 1.7;
+}
+
+.news-content table {
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+
+.news-content iframe,
+.news-content video {
+  max-width: 100%;
 }

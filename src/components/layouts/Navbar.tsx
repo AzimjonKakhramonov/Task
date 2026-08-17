@@ -18,7 +18,7 @@ const Navbar = () => {
     { to: "/monitoring", label: t("nav.monitoring") },
     { to: "/statistics", label: t("nav.statistics") },
     { to: "/aidata", label: t("nav.aiData") },
-    { to: "/aidata", label: t("nav.dataSets") },
+    { to: "/datasets", label: t("nav.dataSets") },
   ];
 
   return (

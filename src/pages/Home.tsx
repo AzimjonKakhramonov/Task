@@ -1,26 +1,32 @@
 import SearchInput from "../components/ui/SearchInput";
-import { useEffect } from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import SphereCard from "../components/ui/cards/SphereCard";
 import ActualDataCard from "../components/ui/cards/ActualDataCard";
 import PopularDataCard from "../components/ui/cards/PopularDataCard";
+import StatBarList from "../components/ui/cards/StatBarList";
+import PopularOffersTable from "../components/ui/cards/PopularOffersTable";
 import {
   getSphereList,
   getRelevantData,
   getPopularData,
   getStructStatistics,
-  getNews
+  getNews,
+  getDownloadedStruct,
+  getSphereApplication,
+  getOffers,
 } from "../api/dataApi";
-import type { CardItem, Sphere, Stats, NewsItem } from '../types/data';
+import type { CardItem, Sphere, Stats, NewsItem, DownloadedStruct, SphereApplication, Offer } from '../types/data';
 import BodyContainer from "../components/shared/BodyContainer";
 import BackgroundAnimation from "../components/shared/BackgroundAnimation";
 import { useTranslation } from "react-i18next";
-import i18n from "../i18n";
 import { useQueries } from '@tanstack/react-query';
 import NewsPreview from "../components/ui/NewsPreview";
+import { useLocalizedText } from "../utils";
 
 
 const Home = () => {
   const { t } = useTranslation();
+  const { getLocalizedText } = useLocalizedText();
 
   const results = useQueries({
     queries: [
@@ -44,23 +50,36 @@ const Home = () => {
         queryKey: ["news"],
         queryFn: getNews,
       },
+      {
+        queryKey: ["downloadedStruct"],
+        queryFn: getDownloadedStruct,
+      },
+      {
+        queryKey: ["sphereApplication"],
+        queryFn: getSphereApplication,
+      },
+      {
+        queryKey: ["offers"],
+        queryFn: () => getOffers({ limit: 10, offset: 0, sortType: 1 }),
+      },
     ],
   } as const);
 
-  const [spheresQ, relevantQ, popularQ, statsQ, newsQ] = results;
+  const [spheresQ, relevantQ, popularQ, statsQ, newsQ, downloadedQ, sphereAppQ, offersQ] = results;
 
   const spheres: Sphere[] = spheresQ.data ?? [];
   const relevant: CardItem[] = relevantQ.data ?? [];
   const popular: CardItem[] = popularQ.data ?? [];
   const statistics: Stats = statsQ.data ?? {};
   const news: NewsItem[] = newsQ.data ?? [];
+  const downloaded: DownloadedStruct[] = downloadedQ.data ?? [];
+  const sphereApplications: SphereApplication[] = sphereAppQ.data ?? [];
+  const offers: Offer[] = offersQ.data?.data ?? [];
 
   const isLoading: boolean = results.some((q) => q.isLoading);
   const error = results.find((q) => q.error)?.error;
 
-  useEffect(() => {
-    document.title = t("title.home");
-  }, [i18n.language, t]);
+  useDocumentTitle(t("title.home"));
 
 
   if (isLoading) {
@@ -99,6 +118,36 @@ const Home = () => {
         </div>
         <div>
           <NewsPreview preview={news} />
+        </div>
+        <div className="flex flex-col lg:flex-row gap-6 md:gap-7 mt-10 sm:mt-14 mb-10">
+          <div className="w-full lg:w-1/2">
+            <StatBarList
+              title={t("home.downloadedTitle")}
+              variant="primary"
+              items={downloaded.map((item) => ({
+                key: item.structId,
+                label: getLocalizedText(item.tableName),
+                value: item.downloadCount,
+              }))}
+              footer={
+                <p className="text-right text-primary mt-2">{t("home.moreLink")}</p>
+              }
+            />
+          </div>
+          <div className="w-full lg:w-1/2">
+            <StatBarList
+              title={t("home.sphereApplicationTitle")}
+              variant="secondary"
+              items={sphereApplications.map((item, idx) => ({
+                key: `${idx}-${getLocalizedText(item.sphereName)}`,
+                label: getLocalizedText(item.sphereName),
+                value: item.dataCount,
+              }))}
+            />
+          </div>
+        </div>
+        <div className="mb-10">
+          <PopularOffersTable offers={offers} />
         </div>
       </BodyContainer>
     </div>

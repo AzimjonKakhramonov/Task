@@ -8,6 +8,7 @@ import type { CardItem } from "../types/data";
 import { useQuery } from "@tanstack/react-query";
 import type { FilterConfig, FilterOptions } from "../types/filters";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 
 
@@ -29,6 +30,7 @@ const Result = () => {
     { label: t("common.home"), to: "/" },
     { label: t("common.searchresults"), to: undefined },
   ]);
+  useDocumentTitle(searchQuery ? `${t("common.searchresults")}: ${searchQuery}` : t("common.searchresults"));
 
 
   const {

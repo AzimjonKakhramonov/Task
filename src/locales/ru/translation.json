@@ -10,6 +10,28 @@
     "login": "Войти",
     "dataSets": "Набор данных"
   },
+  "infoButtons": {
+    "faq": "ЧАВО",
+    "survey": "Опрос пользователей",
+    "datasetRequest": "Запрос на новый набор данных",
+    "contactUs": "Обратная связь",
+    "legislativeActs": "Законодательные акты",
+    "glossary": "Глоссарий",
+    "instructions": "Инструкции",
+    "termsOfUse": "Условия использования"
+  },
+  "instructions": {
+    "colNumber": "№",
+    "colDescription": "Описание",
+    "colRole": "Роль",
+    "colDownload": "Скачать файл",
+    "colVideo": "Видео",
+    "authorTitle": "* ИНСТРУКЦИЯ автора Портала открытых данных Республики Узбекистан",
+    "authorRole": "Автор",
+    "userTitle": "ИНСТРУКЦИЯ пользователя Портала открытых данных Республики Узбекистан",
+    "userRole": "Пользователь",
+    "geodataFootnote": "* - Инструкция по вводу геопространственных данных"
+  },
   "auth": {
     "loginTitle": "Вход в портал",
     "email": "Электронная почта",
@@ -54,7 +76,8 @@
     "reset": "Вернуться в начальный вид",
     "aral": "Регион Приаралья",
     "home": "Главная",
-    "notFound": "Not Found"
+    "notFound": "Not Found",
+    "spheres": "Сферы"
   },
   "title": {
     "home": "Портал открытых данных Республики Узбекистан"
@@ -105,17 +128,127 @@
     "phone": "Номер телефона:",
     "email": "E-mail:",
     "dataFormat": "Формат Данных",
+    "downloadLinks": "Ссылки на данные",
     "webLink": "Ссылка на открытый набор данных на других веб-ресурсах:",
     "published": "Дата первой публикации набора данных",
     "keywords": "Ключевые слова, соответствующие содержанию набора открытых данных (через запятую)",
-    "updated": "Дата последнего внесения изменений"
+    "updated": "Дата последнего внесения изменений",
+    "rateDataset": "Rate the date",
+    "votes": "votes",
+    "comments": "Комментарии",
+    "noComments": "Комментариев пока нет",
+    "commentPlaceholder": "Напишите комментарий...",
+    "submit": "Отправить"
   },
   "org": {
-  "title": "Организации",
-  "searchTitle": "Интерактивный поиск по организациям",
-  "searchPlaceholder": "Поиск...",
-  "datasetsCount": "Наборов данных",
-  "totalDatasets": "Всего наборов:",
-  "filled": "Заполнено:"
-}
+    "title": "Организации",
+    "searchTitle": "Интерактивный поиск по организациям",
+    "searchPlaceholder": "Поиск...",
+    "datasetsCount": "Наборов данных",
+    "totalDatasets": "Всего наборов:",
+    "filled": "Заполнено:",
+    "allSpheres": "Все сферы"
+  },
+  "news": {
+    "title": "Новости",
+    "namePlaceholder": "Название",
+    "search": "Поиск",
+    "readMore": "Подробнее...",
+    "notFound": "Новости не найдены",
+    "latest": "Последние новости",
+    "portalNews": "Новости портала",
+    "AllNews": "Все новости"
+  },
+  "home": {
+    "downloadedTitle": "Часто скачиваемые наборы данных",
+    "sphereApplicationTitle": "Сфера применения",
+    "moreLink": "Подробнее..."
+  },
+  "offers": {
+    "title": "Популярные запросы",
+    "allOffers": "Все запросы",
+    "colNumber": "#",
+    "colName": "Название",
+    "colPeriod": "Срок / Дата создания",
+    "colVotes": "Количество голосов",
+    "colStatus": "Статус",
+    "provider": "Организация-поставщик:",
+    "statusNotEnoughVotes": "Недостаточно голосов собрано",
+    "statusAnnounced": "Объявлено",
+    "notFound": "Запросы не найдены"
+  },
+  "monitoring": {
+    "title": "Мониторинг",
+    "tabUpdated": "Обновлённые наборы данных",
+    "tabOutdated": "Устаревшие наборы данных",
+    "tabReport": "Сводный отчёт",
+    "namePlaceholder": "Название",
+    "allOrgs": "Все организации",
+    "allSpheres": "Все сферы",
+    "search": "Поиск",
+    "dataCount": "Количество данных:",
+    "notFound": "Наборы данных не найдены",
+    "colOrg": "Организация",
+    "colTotal": "Наборы",
+    "colNew": "Не заполненные",
+    "colUpdated": "Обновленные",
+    "colRejected": "Отклоненные",
+    "colOld": "Устаревшие",
+    "colAll": "Все",
+    "colDecree": "ПУ-6247",
+    "total": "Итого"
+  },
+  "statistics": {
+    "title": "Статистика",
+    "ratingTitle": "Рейтинг набора данных",
+    "datasetsLegend": "Наборов данных",
+    "downloadsLegend": "Скачиваний",
+    "topRatedTitle": "Наборы данных с наивысшими оценками",
+    "rejectedTitle": "Отклонённые наборы данных",
+    "suggestionsTitle": "Популярные запросы",
+    "moreLink": "Подробнее..."
+  },
+  "datasets": {
+    "otherSpheres": "Другие сферы"
+  },
+  "table": {
+    "geolocation": "Геолокация",
+    "noMatches": "Совпадений не найдено",
+    "notAvailable": "Недоступно",
+    "openMap": "Открыть на карте Google",
+    "downloadAs": "Скачать в формате {{format}}"
+  },
+  "structure": {
+    "downloadDataset": "Скачать набор данных:",
+    "sequence": "№ п/п",
+    "code": "Код",
+    "dataType": "Тип данных",
+    "nameUzLatin": "Название на узбекском (латиница)",
+    "nameUzCyrillic": "Название на узбекском (кириллица)",
+    "nameRu": "Название на русском",
+    "nameEn": "Название на английском",
+    "typeText": "Текст",
+    "typeString": "Строка",
+    "typeNumber": "Число",
+    "typeReference": "Справочник"
+  },
+  "webservice": {
+    "fieldName": "Название поля",
+    "value": "Значение",
+    "getToken": "Получить токен",
+    "url": "URL",
+    "send": "Отправить",
+    "responsePlaceholder": "Ответ появится здесь после отправки запроса",
+    "tokenError": "Не удалось получить токен",
+    "sendError": "Ошибка запроса"
+  },
+  "versions": {
+    "period": "Выберите период",
+    "source": "Источник",
+    "noVersions": "Версии не найдены"
+  },
+  "download": {
+    "title": "С какой целью Вы хотите скачать набор данных?",
+    "submit": "Скачать набор"
+  }
 }

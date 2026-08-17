@@ -1,13 +1,16 @@
 import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getOrgDataSets, getSphereById, getSphereList } from "../api/dataApi";
+import { getOrgDataSets, getSphereList } from "../api/dataApi";
 import Container from "../components/shared/Container";
 import { useLocalizedText } from "../utils";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import type { CardItem } from "../types/data";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
+import DatasetCard from "../components/ui/cards/DatasetCard";
+import Pagination from "../components/shared/Pagination";
 
 const PAGE_SIZE = 10;
 
@@ -16,7 +19,6 @@ const OrgDataSets = () => {
   const { orgId } = useParams();
   const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [value, setValue] = useState<string>("");
   const [input, setInput] = useState<string>("");
   const [page, setPage] = useState<number>(0);
   const { getLocalizedText } = useLocalizedText();
@@ -39,9 +41,12 @@ const OrgDataSets = () => {
 
   const { data: spheres = [] } = useQuery({
     queryKey: ["orgSpheres", orgId],
-    queryFn: () => getSphereList(Number(orgId)),
+    queryFn: () => getSphereList(Number(orgId), false),
     enabled: !!orgId,
   });
+
+  console.log("SPHERES", spheres);
+  
 
   const orgDataSets = data?.data ?? [];
   console.log("ORGDATA", orgDataSets);
@@ -55,66 +60,20 @@ const OrgDataSets = () => {
 
   const orgName = getLocalizedText(orgDataSets[0]?.orgName);
 
-  useEffect(() => {
-    document.title = orgName;
-  }, [orgName]);
-  // const OrgNamesList = orgDataSets.map((item) => getLocalizedText(item.orgName));
-
+  useDocumentTitle(orgName || undefined);
   useBreadcrumbs([
     { label: t("common.home"), to: "/" },
     { label: t("org.title"), to: "/organization" },
     { label: orgName, to: undefined },
   ]);
 
-  const OrgNamesList = useMemo<string[]>(() => {
-    const allNames = orgDataSets
-      .map((item) => getLocalizedText(item.orgName))
-      .filter((name) => name.trim() !== ""); // убираем пустые
-
-    return [...new Set(allNames)]; // убираем дубликаты
-  }, [orgDataSets, getLocalizedText]);
-
-  const filteredSphere = useMemo<CardItem[]>(() => {
+  const filteredDataSets = useMemo<CardItem[]>(() => {
     return orgDataSets.filter((item) => {
       const itemName = getLocalizedText(item.dataName).toLowerCase();
-      const itemOrg = getLocalizedText(item.orgName).toLowerCase();
 
-      return (
-        (input.trim() === "" || itemName.includes(input.toLowerCase().trim())) &&
-        (value.trim() === "" ||
-          value === t("common.allOrg") ||
-          itemOrg.includes(value.toLowerCase().trim()))
-      );
+      return input.trim() === "" || itemName.includes(input.toLowerCase().trim());
     });
-  }, [orgDataSets, getLocalizedText, input, value])
-
-
-  const pageNumbers = useMemo<(number | "...")[]>(() => {
-    const pages: (number | "...")[] = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-      return pages;
-    }
-
-    pages.push(1);
-
-    if (currentPage > 4) pages.push("...");
-
-    const start = Math.max(2, currentPage - 1);
-    const end = Math.min(totalPages - 1, currentPage + 1);
-
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-
-    if (currentPage < totalPages - 3) {
-      pages.push("...");
-    }
-
-    pages.push(totalPages);
-    return pages;
-  }, [currentPage, totalPages])
-
+  }, [orgDataSets, getLocalizedText, input])
 
 
   const toggleDropDown = () => {
@@ -138,8 +97,6 @@ const OrgDataSets = () => {
   }
 
 
-  console.log("SINGLEINFO", filteredSphere);
-
   return (
     <div className="bg-bg-gray flex-1 pb-10 min-h-screen">
       <Container>
@@ -158,12 +115,7 @@ const OrgDataSets = () => {
                 className="bg-white  sm:w-100   flex items-start px-3 py-1 rounded-sm border-1 border-gray-300 "
                 onClick={() => toggleDropDown()}
               >
-                <p className="text-black text">
-                  {" "}
-                  {value === ""
-                    ? t("common.allOrg")
-                    : value.slice(0, 35)}
-                </p>
+                <p className="text-black text"> {t("org.allSpheres")}</p>
               </button>
 
               <div
@@ -176,101 +128,54 @@ const OrgDataSets = () => {
               >
                 <p
                   className="text-black border-b"
-                  onClick={() => {
-                    setValue("");
-                    setIsOpen(false);
-                  }}
+                  onClick={() => setIsOpen(false)}
                 >
-                  {t("common.allOrg")}
+                  {t("org.allSpheres")}
                 </p>
-                {OrgNamesList.map((item) => (
-                  <p
+                {spheres.map((sphere) => (
+                  <div
+                    key={sphere.guidId}
                     onClick={() => {
-                      setValue(item);
+                      navigate(`/spheredatasets/${sphere.guidId}?orgId=${orgId}`)
                       setIsOpen(false);
                     }}
-                    className="text-black border-b"
-                    key={item}
+                    className="flex justify-between py-2 cursor-pointer hover:text-primary transition-colors"
                   >
-                    {item + "."}
-                  </p>
+                    <span>{getLocalizedText(sphere.title)}</span>
+
+                  </div>
                 ))}
               </div>
             </div>
           </div>
-            <div className="flex items-center mb-5">
-              <p>{t("common.datacount")}</p>
-              <p>{data?.count}</p>
-              {/* <p>{orgDataSets.length()}</p> */}
-            </div>
-            <div className="flex gap-10">
-             <div className="flex flex-col gap-5">
-               {filteredSphere.length > 0 ? (
-                filteredSphere.map((item) => (
-                  <div
-                    key={item.structId}
-                    onClick={() => navigate(`/data/${item.structId}`)}
-                    className="p-4 flex flex-col gap-4 bg-white rounded-xl"
-                  >
-                    <p className="text-black/70 text-body-3">
-                      {item.lastUpdate?.slice(0, 10) || ""}
-                    </p>
-                    <p className=" text-black text-body-1 leading-snug">
-                      {getLocalizedText(item.dataName)}
-                    </p>
-                    <p className="text-primary-dark/60 text-body-2">
-                      {getLocalizedText(item.orgName)}
-                    </p>
-                    <p className="font-semibold text-black text-xl">
-                      {item.name}
-                    </p>
-                    <div className="flex items-center ">
-                      <span className=" text-md bg-info-light   px-2 py-1 rounded-md text-white ">
-                        {getLocalizedText(item.sphereName)}
-                      </span>
-                    </div>
-                  </div>
-                ))
+          <div className="flex items-center mb-5">
+            <p>{t("common.datacount")}</p>
+            <p>{data?.count}</p>
+            {/* <p>{orgDataSets.length()}</p> */}
+          </div>
+          <div className="flex justify-between gap-10">
+            <div className="flex flex-col gap-5 w-full">
+              {filteredDataSets.length > 0 ? (
+                filteredDataSets.map((item) => <DatasetCard key={item.structId} item={item} />)
               ) : (
-                <div className="flex justify-center items-center h-screen  ">
-                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+                <p className="text-center py-8 text-text-60">{t("common.notFound")}</p>
+              )}
+            </div>
+            <div className="bg-white rounded-xl p-6 w-[300px] shrink-0 h-fit">
+              <p className="text-h6 mb-4">{t("common.spheres")}</p>
+              {spheres.map((sphere) => (
+                <div
+                  key={sphere.guidId}
+                  onClick={() => navigate(`/spheredatasets/${sphere.guidId}?orgId=${orgId}`)}
+                  className="flex justify-between py-2 cursor-pointer hover:text-primary transition-colors"
+                >
+                  <span>{getLocalizedText(sphere.title)}</span>
+                  <span className="text-primary">{sphere.structCount}</span>
                 </div>
-              )}
-             </div>
-              <div className="bg-white rounded-xl p-6 w-[300px] shrink-0 h-fit">
-                <p className="text-h6 mb-4">Сферы</p>
-                {spheres.map((sphere) => (
-                  <div
-                    key={sphere.guidId}
-                    onClick={() => navigate(`/spheredatasets/${sphere.guidId}?orgId=${orgId}`)}
-                    className="flex justify-between py-2 cursor-pointer hover:text-primary transition-colors"
-                  >
-                    <span>{getLocalizedText(sphere.title)}</span>
-                    <span className="text-primary">{sphere.structCount}</span>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
-            <div className="flex items-center justify-center gap-4 mt-6">
-              {pageNumbers.map((num, idx) =>
-                num === "..." ? (
-                  <span key={`ell-${idx}`} className="px-4 py-2 text-gray-500">
-                    ...
-                  </span>
-                ) : (
-                  <button
-                    key={num}
-                    onClick={() => setPage(num - 1)}
-                    className={`min-w-[42px] h-10 rounded-lg ... ${num === currentPage
-                      ? "bg-primary-dark text-white"
-                      : "bg-gray-100 hover:bg-gray-200"
-                      }`}
-                  >
-                    {num}
-                  </button>
-                ),
-              )}
-            </div>
+          </div>
+          <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-6" />
         </div>
       </Container>
     </div>

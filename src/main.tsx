@@ -9,12 +9,18 @@ import Home from "./pages/Home";
 import Organization from "./pages/Organization";
 import Statistics from "./pages/Statistics";
 import AiData from "./pages/AiData";
+import Datasets from "./pages/Datasets";
 import News from "./pages/News";
+import NewsList from "./pages/NewsList";
 import Monitoring from "./pages/Monitoring";
 import Instructions from "./pages/Instructions";
 import SphereDataSets from "./pages/SphereDataSets.js";
 import Result from "./pages/Result";
 import Data from "./pages/Data";
+import Glossary from "./pages/Glossary";
+import LegislativeActs from "./pages/LegislativeActs";
+import Faq from "./pages/Faq";
+import TermsOfUse from "./pages/TermsOfUse";
 import "./i18n";
 import { BreadcrumbProvider } from "./context/BreadCrumbsContext";
 import { AccessibilityProvider } from "./context/AccesebilityContext";
@@ -39,9 +45,15 @@ const router = createBrowserRouter([
       { path: "/organization", element: <Organization /> },
       { path: "/statistics", element: <Statistics /> },
       { path: "/aidata", element: <AiData /> },
+      { path: "/datasets", element: <Datasets /> },
+      { path: "/news", element: <NewsList /> },
       { path: "/news/:slug", element: <News /> },
       { path: "/monitoring", element: <Monitoring /> },
       { path: "/instractions", element: <Instructions /> },
+      { path: "/glossary", element: <Glossary /> },
+      { path: "/legislativeacts", element: <LegislativeActs /> },
+      { path: "/faq", element: <Faq /> },
+      { path: "/termsofuse", element: <TermsOfUse /> },
       {
         path: "/spheredatasets/:sphereId",
         element: <SphereDataSets />,

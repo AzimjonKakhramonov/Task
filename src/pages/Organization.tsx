@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalizedText } from '../utils';
 import { useNavigate } from "react-router-dom";
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/shared/Breadcrumbs';
 import { IoChevronForward } from "react-icons/io5";
 
@@ -48,6 +49,7 @@ const Organization = () => {
     { label: t("common.home"), to: "/" },
     { label: t("org.title"), to: undefined },
   ]);
+  useDocumentTitle(t("org.title"));
 
   useEffect(() => {
     if (openType === null) return;

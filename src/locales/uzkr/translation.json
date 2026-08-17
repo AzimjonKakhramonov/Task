@@ -10,6 +10,28 @@
     "login": "Кириш",
     "dataSets": "Маълумотлар тўпламлари"
   },
+  "infoButtons": {
+    "faq": "Савол - жавоблар",
+    "survey": "Фойдаланувчилар сўровномаси",
+    "datasetRequest": "Янги маълумотлар сўрови",
+    "contactUs": "Қайта алоқа",
+    "legislativeActs": "Қонунчилик ҳужжатлари",
+    "glossary": "Луғат",
+    "instructions": "Йўриқнома",
+    "termsOfUse": "Фойдаланиш шартлари"
+  },
+  "instructions": {
+    "colNumber": "№",
+    "colDescription": "Таърифи",
+    "colRole": "Рол",
+    "colDownload": "Файлни юклаб олиш",
+    "colVideo": "Видео",
+    "authorTitle": "* Ўзбекистон Республикаси очиқ маълумотлар портали автори Йўриқномаси",
+    "authorRole": "Муаллиф",
+    "userTitle": "Ўзбекистон Республикаси очиқ маълумотлар портали фойдаланувчиси Йўриқномаси",
+    "userRole": "Фойдаланувчи",
+    "geodataFootnote": "* - Геофазовий маълумотларни киритиш учун йўриқнома"
+  },
   "auth": {
     "loginTitle": "Порталга кириш",
     "email": "Электрон почта",
@@ -54,7 +76,8 @@
     "reset": "Дастлабки кўринишга қайтиш",
     "aral": "Орол бўйи минтақаси",
     "home": "Асосий",
-    "notFound": "Not Found"
+    "notFound": "Not Found",
+    "spheres": "Соҳалар"
   },
   "title": {
     "home": "Ўзбекистон Республикаси очиқ маълумотлар портали"
@@ -105,8 +128,126 @@
     "email": "E-mail:",
     "webLink": "Бошқа веб-ресурслардаги очиқ маълумотлар тўпламига ҳавола:",
     "dataFormat": "Mаълумот шакли",
+    "downloadLinks": "Маълумотлар учун ҳаволалар",
     "published": "Биринчи чоп этилган сана",
     "keywords": "Очиқ маълумотлар тўпламининг мазмунига мос келадиган калит сўзлар (вергул билан) * ",
-    "updated": "Сўнгги ўзгартирилган сана"
+    "updated": "Сўнгги ўзгартирилган сана",
+    "rateDataset": "Rate the date",
+    "votes": "votes",
+    "comments": "Шарҳлар",
+    "noComments": "Ҳозирча шарҳлар йўқ",
+    "commentPlaceholder": "Шарҳ ёзинг...",
+    "submit": "Юбориш"
+  },
+  "org": {
+    "title": "Ташкилотлар",
+    "searchTitle": "Ташкилотлар учун Интерактив қидирув",
+    "searchPlaceholder": "Излаш...",
+    "datasetsCount": "Mаълумотлар тўплами",
+    "totalDatasets": "Тўпламлар сони:",
+    "filled": "Тўлдирилган:",
+    "allSpheres": "Барча соҳалардан"
+  },
+  "news": {
+    "title": "Янгиликлар",
+    "namePlaceholder": "Номи",
+    "search": "Қидириш",
+    "readMore": "Батафсил...",
+    "notFound": "Янгиликлар топилмади",
+    "latest": "Сўнгги янгиликлар",
+    "portalNews": "Портал янгиликлари",
+    "AllNews": "Барча янгиликлар"
+  },
+  "home": {
+    "downloadedTitle": "Энг кўп юклаб олинган маълумотлар тўплами",
+    "sphereApplicationTitle": "Қўлланилиш соҳаси",
+    "moreLink": "Батафсил..."
+  },
+  "offers": {
+    "title": "Машҳур сўровлар",
+    "allOffers": "Барча сўровлар",
+    "colNumber": "#",
+    "colName": "Номи",
+    "colPeriod": "Муддати / Яратилган санаси",
+    "colVotes": "Овозлар сони",
+    "colStatus": "Ҳолати",
+    "provider": "Етказиб берувчи ташкилот:",
+    "statusNotEnoughVotes": "Етарли овоз тўпланмади",
+    "statusAnnounced": "Эълон қилинган",
+    "notFound": "Сўровлар топилмади"
+  },
+  "monitoring": {
+    "title": "Мониторинг",
+    "tabUpdated": "Янгиланган маълумотлар тўпламлари",
+    "tabOutdated": "Эскирган маълумотлар тўпламлари",
+    "tabReport": "Умумий ҳисобот",
+    "namePlaceholder": "Номи",
+    "allOrgs": "Барча ташкилотлар",
+    "allSpheres": "Барча соҳалар",
+    "search": "Қидириш",
+    "dataCount": "Маълумотлар сони:",
+    "notFound": "Маълумотлар тўплами топилмади",
+    "colOrg": "Ташкилот",
+    "colTotal": "Тўпламлар",
+    "colNew": "Тўлдирилмаган",
+    "colUpdated": "Янгиланган",
+    "colRejected": "Рад этилган",
+    "colOld": "Эскирган",
+    "colAll": "Барчаси",
+    "colDecree": "ПУ-6247",
+    "total": "Жами"
+  },
+  "statistics": {
+    "title": "Статистика",
+    "ratingTitle": "Маълумотлар тўплами рейтинги",
+    "datasetsLegend": "Маълумотлар тўпламлари",
+    "downloadsLegend": "Юклаб олишлар",
+    "topRatedTitle": "Энг юқори баҳоланган маълумотлар тўпламлари",
+    "rejectedTitle": "Рад этилган маълумотлар тўпламлари",
+    "suggestionsTitle": "Машҳур сўровлар",
+    "moreLink": "Батафсил..."
+  },
+  "datasets": {
+    "otherSpheres": "Бошқа соҳалар"
+  },
+  "table": {
+    "geolocation": "Геоманзил",
+    "noMatches": "Мос ёзувлар топилмади",
+    "notAvailable": "Мавжуд эмас",
+    "openMap": "Google харитада очиш",
+    "downloadAs": "{{format}} форматида юклаб олиш"
+  },
+  "structure": {
+    "downloadDataset": "Маълумотлар тўпламини юклаб олиш:",
+    "sequence": "Тартиб рақами",
+    "code": "Код",
+    "dataType": "Маълумот тури",
+    "nameUzLatin": "Ўзбек тилидаги номи (лотин)",
+    "nameUzCyrillic": "Ўзбек тилидаги номи (кирилл)",
+    "nameRu": "Рус тилидаги номи",
+    "nameEn": "Инглиз тилидаги номи",
+    "typeText": "Матн",
+    "typeString": "Сатр",
+    "typeNumber": "Сон",
+    "typeReference": "Маълумотнома"
+  },
+  "webservice": {
+    "fieldName": "Майдон номи",
+    "value": "Қиймати",
+    "getToken": "Токен олиш",
+    "url": "URL",
+    "send": "Юбориш",
+    "responsePlaceholder": "Сўров юборилгандан сўнг жавоб шу ерда кўринади",
+    "tokenError": "Токенни олиб бўлмади",
+    "sendError": "Сўровда хатолик"
+  },
+  "versions": {
+    "period": "Даврни танланг",
+    "source": "Манба",
+    "noVersions": "Версиялар топилмади"
+  },
+  "download": {
+    "title": "Маълумотлар тўпламини нима мақсадда юклаб олмоқчисиз?",
+    "submit": "Юклаб олиш"
   }
 }

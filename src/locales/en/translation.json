@@ -10,6 +10,28 @@
     "login": "Log in",
     "dataSets": "Datasets"
   },
+  "infoButtons": {
+    "faq": "FAQ",
+    "survey": "User Survey",
+    "datasetRequest": "Dataset Request",
+    "contactUs": "Contact Us",
+    "legislativeActs": "Legislative acts",
+    "glossary": "Glossary",
+    "instructions": "Instructions",
+    "termsOfUse": "Terms of Use"
+  },
+  "instructions": {
+    "colNumber": "№",
+    "colDescription": "Description",
+    "colRole": "Role",
+    "colDownload": "Download file",
+    "colVideo": "Video",
+    "authorTitle": "* INSTRUCTIONS for the author of the Open Data Portal of the Republic of Uzbekistan",
+    "authorRole": "Author",
+    "userTitle": "INSTRUCTIONS for the user of the Open Data Portal of the Republic of Uzbekistan",
+    "userRole": "User",
+    "geodataFootnote": "* - Instructions for working with geospatial data"
+  },
   "auth": {
     "loginTitle": "Login to Portal",
     "email": "Email",
@@ -54,7 +76,9 @@
     "reset": "Return to the initial view",
     "aral": "Aral sea region",
     "home": "Home",
-    "notFound": "Not Found"
+    "notFound": "Not Found",
+    "spheres": "Spheres"
+    
   },
   "title": {
     "home": "Open Data Portal of the Republic of Uzbekistan"
@@ -104,17 +128,127 @@
     "phone": "Phone number:",
     "email": "E-mail:",
     "dataFormat": "Data format",
+    "downloadLinks": "Downloads links",
     "webLink": "Link to an open dataset on other web resources:",
     "published": "Date of the first published dataset",
     "keywords": "Keywords corresponding to the content of the open data set (separated by commas) ",
-    "updated": "Last modified date"
+    "updated": "Last modified date",
+    "rateDataset": "Rate the date",
+    "votes": "votes",
+    "comments": "Comments",
+    "noComments": "No comments yet",
+    "commentPlaceholder": "Write a comment...",
+    "submit": "Submit"
   },
   "org": {
-  "title": "Organization",
-  "searchTitle": "Intreactive search by organizations",
-  "searchPlaceholder": "Search...",
-  "datasetsCount": "Datasets",
-  "totalDatasets": "All Datasets:",
-  "filled": "Filled:"
-}
+    "title": "Organization",
+    "searchTitle": "Intreactive search by organizations",
+    "searchPlaceholder": "Search...",
+    "datasetsCount": "Datasets",
+    "totalDatasets": "All Datasets:",
+    "filled": "Filled:",
+    "allSpheres": "All spheres"
+  },
+  "news": {
+    "title": "News",
+    "namePlaceholder": "Title",
+    "search": "Search",
+    "readMore": "More...",
+    "notFound": "No news found",
+    "latest": "Latest news",
+    "portalNews": "Portal news",
+    "AllNews": "All news"
+  },
+  "home": {
+    "downloadedTitle": "Frequently downloaded datasets",
+    "sphereApplicationTitle": "Application sphere",
+    "moreLink": "Read more..."
+  },
+  "offers": {
+    "title": "Popular requests",
+    "allOffers": "All requests",
+    "colNumber": "#",
+    "colName": "Name",
+    "colPeriod": "Deadline / Creation date",
+    "colVotes": "Number of votes",
+    "colStatus": "Status",
+    "provider": "Providing organization:",
+    "statusNotEnoughVotes": "Not enough votes collected",
+    "statusAnnounced": "Announced",
+    "notFound": "No requests found"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "tabUpdated": "Updated datasets",
+    "tabOutdated": "Outdated datasets",
+    "tabReport": "Summary report",
+    "namePlaceholder": "Name",
+    "allOrgs": "All organizations",
+    "allSpheres": "All spheres",
+    "search": "Search",
+    "dataCount": "Data count:",
+    "notFound": "No datasets found",
+    "colOrg": "Organization",
+    "colTotal": "Datasets",
+    "colNew": "Not filled",
+    "colUpdated": "Updated",
+    "colRejected": "Rejected",
+    "colOld": "Outdated",
+    "colAll": "All",
+    "colDecree": "PU-6247",
+    "total": "Total"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "ratingTitle": "Dataset rating",
+    "datasetsLegend": "Datasets",
+    "downloadsLegend": "Downloads",
+    "topRatedTitle": "Highest rated datasets",
+    "rejectedTitle": "Rejected datasets",
+    "suggestionsTitle": "Popular requests",
+    "moreLink": "Read more..."
+  },
+  "datasets": {
+    "otherSpheres": "Other spheres"
+  },
+  "table": {
+    "geolocation": "Geolocation",
+    "noMatches": "No matching records",
+    "notAvailable": "Not available",
+    "openMap": "Open in Google Maps",
+    "downloadAs": "Download as {{format}}"
+  },
+  "structure": {
+    "downloadDataset": "Download dataset:",
+    "sequence": "Sequence",
+    "code": "Code",
+    "dataType": "Data type",
+    "nameUzLatin": "Name in Uzbek (Latin)",
+    "nameUzCyrillic": "Name in Uzbek (Cyrillic)",
+    "nameRu": "Name in Russian",
+    "nameEn": "Name in English",
+    "typeText": "Text",
+    "typeString": "String",
+    "typeNumber": "Number",
+    "typeReference": "Reference"
+  },
+  "webservice": {
+    "fieldName": "Field name",
+    "value": "Value",
+    "getToken": "Get token",
+    "url": "URL",
+    "send": "Send",
+    "responsePlaceholder": "The response will appear here after you send the request",
+    "tokenError": "Failed to get a token",
+    "sendError": "Request failed"
+  },
+  "versions": {
+    "period": "Choose period",
+    "source": "Source",
+    "noVersions": "No versions found"
+  },
+  "download": {
+    "title": "For what purpose do you want to download the dataset?",
+    "submit": "Download dataset"
+  }
 }

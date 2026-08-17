@@ -3,6 +3,7 @@ import { useAccessibility } from "./context/AccesebilityContext";
 import { Outlet } from "react-router-dom";
 import Header from "./components/layouts/Header";
 import Footer from './components/layouts/Footer';
+import Infobuttons from './components/layouts/Infobuttons';
 
 function App() {
   const { fontSize, colorMode } = useAccessibility();
@@ -14,6 +15,7 @@ function App() {
         </Helmet>
         <Header />
         <main className="flex flex-col flex-1  ">
+          <Infobuttons  />
           <Outlet />
         </main>
         <Footer />

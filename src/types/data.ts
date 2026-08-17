@@ -108,7 +108,7 @@ export interface TableCell {
   text: LocalizedField | null;   // переводимое значение (или null)
   number: number;
   data: string | null;            // простое значение (или null)
-  default: string;                // запасное значение
+  default: string | number;                // запасное значение
 }
 
 // Одна строка (из data)
@@ -124,6 +124,25 @@ export interface MainDataResponse {
   tableFields: TableField[];
   count: number;
   data: TableRow[];
+}
+
+// Одна версия набора данных (из /Main/GetVersions)
+export interface VersionEntry {
+  id: string;
+  tableId: string;
+  dataName: LocalizedField;
+  orgName: LocalizedField;
+  userId: number;
+  userFullname: string;
+  typeId: number;
+  dateTime: string;
+  updateDataList: TableRow[];
+  listCount: number;
+}
+
+export interface VersionsResponse {
+  count: number;
+  data: VersionEntry[];
 }
 
 export interface StructInfo {
@@ -179,3 +198,133 @@ export interface Organization {
   dataCount: number;        // "Всего наборов"
   dataUpdateCount: number;  // "Заполнено"
 }
+
+export interface Comment {
+  description: string;
+  fullname: string;      // sic — lowercase in the response
+  createDate: string;
+}
+
+export interface CommentsResponse {
+  count: number;
+  data: Comment[];
+}
+
+export interface DownloadedStruct {
+  structId: string;
+  tableName: LocalizedField;
+  tableCount: number;
+  downloadCount: number;
+  orgCount: number;
+  webServiceCount: number;
+  externalApiCount: number;
+}
+
+export interface SphereApplication {
+  sphereName: LocalizedField;
+  dataCount: number;
+}
+
+export interface Offer {
+  id: string;
+  name: string;
+  text: LocalizedField;
+  orgName: LocalizedField;
+  sphereId: string | null;
+  sphereName: LocalizedField | null;
+  counter: number;
+  dayCount: number;
+  statusId: number;
+  structId: string | null;
+  createDate: string;
+}
+
+export interface OffersResponse {
+  count: number;
+  data: Offer[];
+}
+
+export interface OrgListItem {
+  id: string;
+  orgName: LocalizedField;
+  userOrgId: number;
+}
+
+export interface OrgMonitoringRow {
+  text: LocalizedField;
+  organizationId: number;
+  orgType: number;
+  dataCount: number;
+  dataNewCount: number;
+  dataNew6247Count: number;
+  dataUpdateCount: number;
+  dataUpdate6247Count: number;
+  dataRejectCount: number;
+  dataReject6247Count: number;
+  dataOldCount: number;
+  dataOld6247Count: number;
+}
+
+export interface OrgMonitoringGroup {
+  text: LocalizedField;
+  orgType: number;
+  dataCount: number;
+  listOrg: OrgMonitoringRow[];
+}
+
+export interface Suggestion {
+  id: string;
+  name: string;
+  text: LocalizedField;
+  fullName: string;
+  counter: number;
+}
+
+export interface SuggestionsResponse {
+  count: number;
+  data: Suggestion[];
+}
+
+// Причина скачивания набора данных (из Ref/GetCategory)
+export interface DownloadCategory {
+  id: string;
+  categoryName: LocalizedField;
+  typeId: number;
+  isActive: boolean;
+  createDate: string;
+}
+
+// Законодательный акт (из Ref/GetLaw) — ссылка на внешний документ (lex.uz)
+export interface LawItem {
+  id: string;
+  title: LocalizedField;
+  links: string;
+  isActive: boolean;
+  createDate: string;
+}
+
+// Сырой термин глоссария (из Ref/GetInstruction?typeid=3)
+export interface RawGlossaryItem {
+  id: string;
+  uzbTitle: string;
+  rusTitle: string;
+  uzbKrTitle: string;
+  engTitle: string;
+  uzbFullText: string;
+  rusFullText: string;
+  uzbKrFullText: string;
+  engFullText: string;
+  typeId: number;
+  isActive: boolean;
+  createDate: string;
+}
+
+// Нормализованный термин глоссария (с LocalizedField — для getLocalizedText)
+export interface GlossaryItem {
+  id: string;
+  title: LocalizedField;
+  fullText: LocalizedField;
+}
+
+
+

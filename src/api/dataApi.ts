@@ -1,14 +1,31 @@
 import client from "./client";
-import type { CardItem, Sphere, Stats, RawNewsItem, NewsItem, MainDataResponse, StructInfo, SphereResponse, OrgType, Organization } from '../types/data';
+import type { CardItem, Sphere, Stats, RawNewsItem, NewsItem, MainDataResponse, StructInfo, SphereResponse, OrgType, Organization, CommentsResponse, DownloadedStruct, SphereApplication, OffersResponse, OrgListItem, OrgMonitoringGroup, SuggestionsResponse, VersionsResponse, DownloadCategory, LawItem, RawGlossaryItem, GlossaryItem } from '../types/data';
+
+// dataType вкладки при скачивании файла: json=1, xml=2, xls=3, csv=4, rdf=5 (см. Ref/GetByFile на живом сайте)
+const DOWNLOAD_FILE_TYPES = { json: 1, xml: 2, xls: 3, csv: 4, rdf: 5 } as const;
+export type DownloadFormat = keyof typeof DOWNLOAD_FILE_TYPES;
+
+// numeric lang код на GetByFile — тот же порядок, что и LANG_MAP в utils.ts (uzbText, uzbKrText, rusText, engText)
+const DOWNLOAD_LANGS: Record<string, number> = { uz: 1, uzkr: 2, ru: 3, en: 4 };
+
+export const getDownloadUrl = (structId: string, format: DownloadFormat, lang: string): string => {
+  const fileType = DOWNLOAD_FILE_TYPES[format];
+  const langNum = DOWNLOAD_LANGS[lang] ?? 1;
+  return `https://data.egov.uz/apiData/MainData/GetByFile?id=${structId}&fileType=${fileType}&tableType=2&lang=${langNum}`;
+};
 
 export const getAllSets = async (): Promise<CardItem[]> => {
   const res = await client.get<{ result: { data: CardItem[] } }>("/main/gettable?");
   return res.data.result.data;
 };
 
-export const getSphereList = async (orgId?: number): Promise<Sphere[]> => {
+export const getSphereList = async (
+  orgId?: number,
+  hasAral: boolean = true,
+  isAi?: boolean,
+): Promise<Sphere[]> => {
   const res = await client.get<{ result: Sphere[] }>("/Main/GetSphereList", {
-    params: { hasAral: true, orgId },
+    params: { hasAral, orgId, isAi },
   });
   return res.data.result;
 };
@@ -51,7 +68,7 @@ export const getOrgDataSets = async ({
       orgId,
       limit,
       offset,
-      isAral: false,
+      hasAral: false,
       sortType: 1,
     },
   });
@@ -115,6 +132,25 @@ export const getNews = async (): Promise<NewsItem[]> => {
   const res = await client.get<{ result: { count: number; data: RawNewsItem[] } }>("/Main/GetNewsList");
   return res.data.result.data.map(normalizeNews);
 };
+
+export const getNewsList = async ({
+  limit,
+  offset,
+  text,
+}: {
+  limit: number;
+  offset: number;
+  text?: string;
+}): Promise<{ count: number; data: NewsItem[] }> => {
+  const res = await client.get<{ result: { count: number; data: RawNewsItem[] } }>(
+    "/Main/GetNewsList",
+    { params: { Limit: limit, Offset: offset, text } },
+  );
+  return {
+    count: res.data.result.count,
+    data: res.data.result.data.map(normalizeNews),
+  };
+};
 export const getNewsBySlug = async (slug: string): Promise<NewsItem> => {
   const res = await client.get<{ result: RawNewsItem }>(
     `/Main/GetNewsId?slug=${slug}`   // endpoint уточни в DevTools!
@@ -122,12 +158,53 @@ export const getNewsBySlug = async (slug: string): Promise<NewsItem> => {
   return normalizeNews(res.data.result);
 };
 
-export const getMainData = async (guidId: string): Promise<MainDataResponse> => {
+export const getMainData = async (
+  guidId: string,
+  limit: number = 20,
+  offset: number = 0,
+): Promise<MainDataResponse> => {
   const res = await client.post("/Main/GetMainData", {
     guidId: guidId,
     fields: {},
-    limit: 20,
-    offset: 0,
+    limit,
+    offset,
+  });
+  return res.data.result;
+};
+
+export const getWebServiceToken = async (): Promise<string> => {
+  const res = await client.get<{ result: { token: string } }>(
+    "https://data.egov.uz/apiPartner/Partner/AddToken",
+  );
+  return res.data.result.token;
+};
+
+export const callWebService = async (params: {
+  token: string;
+  name: string;
+  limit: number;
+  offset: number;
+  lang: string;
+}) => {
+  const res = await client.get("https://data.egov.uz/apiPartner/Partner/WebService", { params });
+  return res.data;
+};
+
+export const getVersions = async ({
+  guidId,
+  limit,
+  offset,
+  startDate,
+  endDate,
+}: {
+  guidId: string;
+  limit: number;
+  offset: number;
+  startDate?: string;
+  endDate?: string;
+}): Promise<VersionsResponse> => {
+  const res = await client.get<{ result: VersionsResponse }>("/Main/GetVersions", {
+    params: { GuidID: guidId, limit, offset, startDate: startDate ?? "", endDate: endDate ?? "" },
   });
   return res.data.result;
 };
@@ -164,3 +241,193 @@ export const getOrgs = async ({
   return res.data.result;
 };
 
+export const postRating = async (tableStructId: string, rate: number) => {
+  const res = await client.post("/Request/PostRating", {
+    rating: { tableStructId, rate, userName: "" },
+  });
+  return res.data;
+};
+
+export const postComment = async (tableStructId: string, description: string) => {
+  const res = await client.post("/Request/PostComment", {
+    comment: {
+      TableStructId: tableStructId,   // sic — capital T
+      description,
+      login: null,
+      fullName: "Anonim",
+    },
+  });
+  return res.data;
+};
+
+export const getComments = async (tableStructId: string): Promise<CommentsResponse> => {
+  const res = await client.get<{ result: CommentsResponse }>("/Request/ListComment", {
+    params: { TableStructId: tableStructId, SortType: 2 },
+  });
+  return res.data.result;
+};
+
+export const getDownloadedStruct = async (): Promise<DownloadedStruct[]> => {
+  const res = await client.get<{ result: DownloadedStruct[] }>("/Main/GetDownloadedStruct");
+  return res.data.result;
+};
+
+export const getSphereApplication = async (): Promise<SphereApplication[]> => {
+  const res = await client.get<{ result: SphereApplication[] }>("/Main/GetSphereApplication");
+  return res.data.result;
+};
+
+export const getOffers = async ({
+  limit,
+  offset,
+  sortType = 1,
+}: {
+  limit: number;
+  offset: number;
+  sortType?: number;
+}): Promise<OffersResponse> => {
+  const res = await client.get<{ result: OffersResponse }>("/Main/GetOffers", {
+    params: { limit, offset, SortType: sortType },
+  });
+  return res.data.result;
+};
+
+export const getDatasets = async ({
+  statusId,
+  isAi,
+  limit,
+  offset,
+  sortType = 1,
+  orderType,
+  text,
+  orgId,
+  sphereId,
+}: {
+  statusId?: number;
+  isAi?: boolean;
+  limit: number;
+  offset: number;
+  sortType?: number;
+  orderType?: number;
+  text?: string;
+  orgId?: number;
+  sphereId?: string;
+}): Promise<SphereResponse> => {
+  const res = await client.get<{ result: SphereResponse }>("/main/gettable", {
+    params: { statusId, isAi, limit, offset, sortType, orderType, text, orgId, sphereId },
+  });
+  return res.data.result;
+};
+
+export const getOrgList = async (): Promise<OrgListItem[]> => {
+  const res = await client.get<{ result: OrgListItem[] }>("/Ref/OrgList");
+  return res.data.result;
+};
+
+export const getOrgMonitoring = async ({
+  text,
+  limit = 100,
+  offset = 0,
+  sortType = 1,
+}: {
+  text?: string;
+  limit?: number;
+  offset?: number;
+  sortType?: number;
+}): Promise<{ count: number; data: OrgMonitoringGroup[] }> => {
+  const res = await client.get<{ result: { count: number; data: OrgMonitoringGroup[] } }>(
+    "/Ref/GetOrgMonitoring",
+    { params: { limit, offset, text, sortType } },
+  );
+  return res.data.result;
+};
+
+export const getSphereStatistics = async (): Promise<Sphere[]> => {
+  const res = await client.get<{ result: Sphere[] }>("/Main/GetSphereStatistics");
+  return res.data.result;
+};
+
+export const getSuggestions = async ({
+  limit,
+  offset,
+}: {
+  limit: number;
+  offset: number;
+}): Promise<SuggestionsResponse> => {
+  const res = await client.get<{ result: SuggestionsResponse }>("/Main/GetSuggestions", {
+    params: { limit, offset },
+  });
+  return res.data.result;
+};
+
+export const getCategory = async (): Promise<DownloadCategory[]> => {
+  const res = await client.get<{ result: { count: number; data: DownloadCategory[] } }>("/Ref/GetCategory");
+  return res.data.result.data;
+};
+
+export const postDownloadInterest = async (interests: string[]): Promise<void> => {
+  await client.post("/Request/PostDownload", { request: { interests } });
+};
+
+export const getLaws = async ({
+  limit,
+  offset,
+}: {
+  limit: number;
+  offset: number;
+}): Promise<{ count: number; data: LawItem[] }> => {
+  const res = await client.get<{ result: { count: number; data: LawItem[] } }>("/Ref/GetLaw", {
+    params: { Limit: limit, offset },
+  });
+  return res.data.result;
+};
+
+const normalizeGlossaryItem = (raw: RawGlossaryItem): GlossaryItem => ({
+  id: raw.id,
+  title: {
+    uzbText: raw.uzbTitle,
+    rusText: raw.rusTitle,
+    uzbKrText: raw.uzbKrTitle,
+    engText: raw.engTitle,
+  },
+  fullText: {
+    uzbText: raw.uzbFullText,
+    rusText: raw.rusFullText,
+    uzbKrText: raw.uzbKrFullText,
+    engText: raw.engFullText,
+  },
+});
+
+export const getGlossary = async ({
+  limit,
+  offset,
+}: {
+  limit: number;
+  offset: number;
+}): Promise<{ count: number; data: GlossaryItem[] }> => {
+  const res = await client.get<{ result: { count: number; data: RawGlossaryItem[] } }>(
+    "/Ref/GetInstruction",
+    { params: { typeid: 3, Limit: limit, offset } },
+  );
+  return {
+    count: res.data.result.count,
+    data: res.data.result.data.map(normalizeGlossaryItem),
+  };
+};
+
+export const getFaq = async ({
+  limit,
+  offset,
+}: {
+  limit: number;
+  offset: number;
+}): Promise<{ count: number; data: GlossaryItem[] }> => {
+  const res = await client.get<{ result: { count: number; data: RawGlossaryItem[] } }>(
+    "/Ref/GetInstruction",
+    { params: { typeid: 2, Limit: limit, offset } },
+  );
+  return {
+    count: res.data.result.count,
+    data: res.data.result.data.map(normalizeGlossaryItem),
+  };
+};

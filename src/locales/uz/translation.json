@@ -10,6 +10,28 @@
     "login": "Kirish",
     "dataSets": "Ma'lumotlar to'plamlari"
   },
+  "infoButtons": {
+    "faq": "Savol - javoblar",
+    "survey": "Foydalanuvchilar so'rovnomasi",
+    "datasetRequest": "Yangi ma'lumotlar so'rovi",
+    "contactUs": "Qayta aloqa",
+    "legislativeActs": "Qonunchilik hujjatlari",
+    "glossary": "Lug'at",
+    "instructions": "Yo'riqnoma",
+    "termsOfUse": "Foydalanish shartlari"
+  },
+  "instructions": {
+    "colNumber": "№",
+    "colDescription": "Ta'rifi",
+    "colRole": "Rol",
+    "colDownload": "Faylni yuklab olish",
+    "colVideo": "Video",
+    "authorTitle": "* O'zbekiston Respublikasi ochiq ma'lumotlar portali avtori Yo'riqnomasi",
+    "authorRole": "Muallif",
+    "userTitle": "O'zbekiston Respublikasi ochiq ma'lumotlar portali foydalanuvchisi Yo'riqnomasi",
+    "userRole": "Foydalanuvchi",
+    "geodataFootnote": "* - Geofazoviy ma'lumotlarni kiritish uchun yo'riqnoma"
+  },
   "auth": {
     "loginTitle": "Portalga kirish",
     "email": "Elektron pochta",
@@ -54,7 +76,8 @@
     "reset": "Dastlabki ko'rinishga qaytish",
     "aral": "Orol bo'yi mintaqasi",
     "home": "Asosiy",
-    "notFound": "Not Found"
+    "notFound": "Not Found",
+    "spheres": "Sohalar"
   },
   "title": {
     "home": "O'zbekiston Respublikasi ochiq ma'lumotlar portali"
@@ -105,8 +128,127 @@
     "email": "E-mail:",
     "webLink": "Boshqa veb-resurslardagi ochiq ma'lumotlar to'plamiga havola:",
     "dataFormat": "Ma'lumot shakli",
+    "downloadLinks": "Ma'lumotlar uchun havolalar",
     "published": "Birinchi chop etilgan sana",
     "keywords": "Ochiq ma'lumotlar to'plamining mazmuniga mos keladigan kalit so'zlar (vergul bilan) * ",
-    "updated": "So'nggi o'zgartirilgan sana"
+    "updated": "So'nggi o'zgartirilgan sana",
+    "rateDataset": "Rate the date",
+    "votes": "votes",
+    "comments": "Sharhlar",
+    "noComments": "Hozircha sharhlar yo'q",
+    "commentPlaceholder": "Sharh yozing...",
+    "submit": "Yuborish"
+  },
+  "org": {
+    "title": "Tashkilotlar",
+    "searchTitle": "Tashkilotlar uchun interaktiv qidiruv",
+    "searchPlaceholder": "Izlash...",
+    "datasetsCount": "Ma'lumotlar to'plamlari",
+    "totalDatasets": "To'plamlar soni:",
+    "filled": "To'ldirilgan:",
+    "allSpheres": "Barcha Sohalar"
+  },
+  "news": {
+    "title": "Yangiliklar",
+    "namePlaceholder": "Nomi",
+    "search": "Qidirish",
+    "readMore": "Batafsil...",
+    "notFound": "Yangiliklar topilmadi",
+    "latest": "So'nggi yangiliklar",
+    "portalNews": "Portal yangiliklari",
+    "AllNews": "Barcha yangiliklar",
+    "moreLinkshort": "Batafsil..."
+  },
+  "home": {
+    "downloadedTitle": "Eng ko'p yuklab olingan ma'lumotlar to'plami",
+    "sphereApplicationTitle": "Qo'llanilish sohasi",
+    "moreLink": "Batafsil..."
+  },
+  "offers": {
+    "title": "Mashhur so'rovlar",
+    "allOffers": "Barcha so'rovlar",
+    "colNumber": "#",
+    "colName": "Nomi",
+    "colPeriod": "Muddati / Yaratilgan sanasi",
+    "colVotes": "Ovozlar soni",
+    "colStatus": "Holati",
+    "provider": "Yetkazib beruvchi tashkilot:",
+    "statusNotEnoughVotes": "Yetarli ovoz to'planmadi",
+    "statusAnnounced": "E'lon qilingan",
+    "notFound": "So'rovlar topilmadi"
+  },
+  "monitoring": {
+    "title": "Monitoring",
+    "tabUpdated": "Yangilangan ma'lumotlar to'plamlari",
+    "tabOutdated": "Eskirgan ma'lumotlar to'plamlari",
+    "tabReport": "Umumiy hisobot",
+    "namePlaceholder": "Nomi",
+    "allOrgs": "Barcha tashkilotlar",
+    "allSpheres": "Barcha sohalar",
+    "search": "Qidirish",
+    "dataCount": "Ma'lumotlar soni:",
+    "notFound": "Ma'lumotlar to'plami topilmadi",
+    "colOrg": "Tashkilot",
+    "colTotal": "To'plamlar",
+    "colNew": "To'ldirilmagan",
+    "colUpdated": "Yangilangan",
+    "colRejected": "Rad etilgan",
+    "colOld": "Eskirgan",
+    "colAll": "Barchasi",
+    "colDecree": "PU-6247",
+    "total": "Jami"
+  },
+  "statistics": {
+    "title": "Statistika",
+    "ratingTitle": "Ma'lumotlar to'plami reytingi",
+    "datasetsLegend": "Ma'lumotlar to'plamlari",
+    "downloadsLegend": "Yuklab olishlar",
+    "topRatedTitle": "Eng yuqori baholangan ma'lumotlar to'plamlari",
+    "rejectedTitle": "Rad etilgan ma'lumotlar to'plamlari",
+    "suggestionsTitle": "Mashhur so'rovlar",
+    "moreLink": "Batafsil..."
+  },
+  "datasets": {
+    "otherSpheres": "Boshqa sohalar"
+  },
+  "table": {
+    "geolocation": "Geomanzil",
+    "noMatches": "Mos yozuvlar topilmadi",
+    "notAvailable": "Mavjud emas",
+    "openMap": "Google xaritada ochish",
+    "downloadAs": "{{format}} formatida yuklab olish"
+  },
+  "structure": {
+    "downloadDataset": "Ma'lumotlar to'plamini yuklab olish:",
+    "sequence": "Tartib raqami",
+    "code": "Kod",
+    "dataType": "Ma'lumot turi",
+    "nameUzLatin": "O'zbek tilidagi nomi (lotin)",
+    "nameUzCyrillic": "O'zbek tilidagi nomi (kirill)",
+    "nameRu": "Rus tilidagi nomi",
+    "nameEn": "Ingliz tilidagi nomi",
+    "typeText": "Matn",
+    "typeString": "Satr",
+    "typeNumber": "Son",
+    "typeReference": "Ma'lumotnoma"
+  },
+  "webservice": {
+    "fieldName": "Maydon nomi",
+    "value": "Qiymati",
+    "getToken": "Token olish",
+    "url": "URL",
+    "send": "Yuborish",
+    "responsePlaceholder": "So'rov yuborilgandan so'ng javob shu yerda ko'rinadi",
+    "tokenError": "Tokenni olib bo'lmadi",
+    "sendError": "So'rovda xatolik"
+  },
+  "versions": {
+    "period": "Davrni tanlang",
+    "source": "Manba",
+    "noVersions": "Versiyalar topilmadi"
+  },
+  "download": {
+    "title": "Ma'lumotlar to'plamini nima maqsadda yuklab olmoqchisiz?",
+    "submit": "Yuklab olish"
   }
 }

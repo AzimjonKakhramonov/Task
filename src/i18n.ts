@@ -8,7 +8,7 @@ import uzTranslation from './locales/uz/translation.json';
 import uzkrTranslation from './locales/uzkr/translation.json'
 
 // Get saved language from localStorage or default to Russian
-const savedLanguage = localStorage.getItem('language') || 'ru';
+const savedLanguage = localStorage.getItem('language') || 'uz';
 
 type Resources = {
   [key: string]: {
@@ -28,7 +28,7 @@ i18n
   .init({
     resources,
     lng: savedLanguage, // Default language
-    fallbackLng: 'ru', // Fallback if translation missing
+    fallbackLng: 'uz', // Fallback if translation missing
     interpolation: {
       escapeValue: false // React already escapes by default
     }
