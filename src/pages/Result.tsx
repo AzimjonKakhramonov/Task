@@ -1,19 +1,27 @@
 import { useMemo, useState } from "react";
-import { useLocalizedText } from "../utils";
+import { useLocalizedText, triggerDownload } from "../utils";
 import { useTranslation } from "react-i18next";
-import { getAllSets } from "../api/dataApi";
+import { getDatasets, getDownloadUrl, type DownloadFormat } from "../api/dataApi";
 import BodyContainer from "../components/shared/BodyContainer";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import type { CardItem } from "../types/data";
 import { useQuery } from "@tanstack/react-query";
 import type { FilterConfig, FilterOptions } from "../types/filters";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import DownloadPurposeModal from "../components/ui/DownloadPurposeModal";
+import DownloadFormatChips from "../components/ui/DownloadFormatChips";
+
+// main/gettable's default page is only 80 of 13000+ datasets — searching that page client-side
+// silently missed almost everything. Search server-side instead (text already matches id/name/org/etc.)
+// and just refine the field-specific checkboxes client-side over that already-narrowed result.
+const SEARCH_FETCH_LIMIT = 1000;
 
 
 
 const Result = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const searchQuery = searchParams.get("search") || "";
   const filterOptions: FilterOptions = {
     id: searchParams.get("id") === "true",
@@ -22,9 +30,14 @@ const Result = () => {
     keyword: searchParams.get("keyword") === "true",
   };
   const [tempInputValue, setTempInputValue] = useState<string>(searchQuery)
+  const [pendingDownload, setPendingDownload] = useState<{ structId: string; format: DownloadFormat } | null>(null);
   const { getLocalizedText } = useLocalizedText();
-  const { t } = useTranslation();
-  console.log("Search from URL:", searchQuery);
+  const { t, i18n } = useTranslation();
+
+  const handleConfirmDownload = () => {
+    if (!pendingDownload) return;
+    triggerDownload(getDownloadUrl(pendingDownload.structId, pendingDownload.format, i18n.language));
+  };
 
   useBreadcrumbs([
     { label: t("common.home"), to: "/" },
@@ -33,13 +46,19 @@ const Result = () => {
   useDocumentTitle(searchQuery ? `${t("common.searchresults")}: ${searchQuery}` : t("common.searchresults"));
 
 
+  const trimmedQuery = searchQuery.trim();
+
   const {
     data: allData = [],
     isLoading,
     error,
-  } = useQuery<CardItem[]>({
-    queryKey: ["allSets"],
-    queryFn: getAllSets,
+  } = useQuery({
+    queryKey: ["searchDatasets", trimmedQuery],
+    queryFn: async () => {
+      const res = await getDatasets({ text: trimmedQuery, limit: SEARCH_FETCH_LIMIT, offset: 0 });
+      return res.data;
+    },
+    enabled: trimmedQuery !== "",
   });
 
 
@@ -152,7 +171,8 @@ const Result = () => {
                 filteredData.map((item) => (
                   <div
                     key={item.structId}
-                    className="p-4 flex flex-col gap-4 bg-white rounded-xl"
+                    onClick={() => navigate(`/data/${item.structId}`)}
+                    className="p-4 flex flex-col gap-4 bg-white rounded-xl cursor-pointer hover:shadow-2xl hover:shadow-primary/20 duration-300"
                   >
                     <p className="text-black/40 text-md">
                       {item.lastUpdate?.slice(0, 10) || ""}
@@ -166,22 +186,30 @@ const Result = () => {
                     <p className=" text-black  text-body-1 leading-snug">
                       {item.name}
                     </p>
-                    <div className="flex items-center">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
                       <span className="bg-info-light text-md  px-2 py-1 rounded-md text-white">
                         {getLocalizedText(item.sphereName)}
                       </span>
+                      {(item.fullCount ?? 0) > 0 && (
+                        <DownloadFormatChips
+                          onSelect={(format) => setPendingDownload({ structId: item.structId, format })}
+                        />
+                      )}
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="flex justify-center items-center w-full h-full  ">
-                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
-                </div>
+                <p className="text-center py-8 text-text-60">{t("common.notFound")}</p>
               )}
             </div>
           </div>
         </div>
       </BodyContainer>
+      <DownloadPurposeModal
+        open={pendingDownload !== null}
+        onClose={() => setPendingDownload(null)}
+        onConfirm={handleConfirmDownload}
+      />
     </div>
   );
 };

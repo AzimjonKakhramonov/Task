@@ -45,6 +45,14 @@ export interface Sphere {
 }
 
 /**
+ * Детали одной сферы (из GetSphereId) — заголовок + описание ("Qisqa ma'lumotlar")
+ */
+export interface SphereInfo {
+  title: LocalizedField;
+  description: LocalizedField;
+}
+
+/**
  * Статистика (из getStructStatistics)
  */
 export interface Stats {
@@ -92,6 +100,11 @@ export interface NewsItem {
   fullText: LocalizedField;  // ← новое поле
   picture?: string;
   createDate?: string;
+  startDate?: string;
+  endDate?: string;
+  isHackaton?: boolean;
+  isForum?: boolean;
+  isContest?: boolean;
 }
 // Одна колонка (из tableFields)
 export interface TableField {
@@ -292,6 +305,45 @@ export interface DownloadCategory {
   typeId: number;
   isActive: boolean;
   createDate: string;
+}
+
+// Ответ на опрос пользователей (в Request/PostPoll)
+export interface PollRequest {
+  isEasy: boolean;
+  isFound: boolean;
+  interests: string[];
+  username: string | null;
+}
+
+export interface PollResult {
+  isSuccess: boolean;
+}
+
+// Запрос на публикацию нового набора данных (Offer/Post) — periodType: 2=ежемесячно, 3=ежеквартально, 4=ежегодно.
+// Для ежегодного period содержит одну запись, где year — это выбранная периодичность в годах (1-5), а не календарный год.
+export interface OfferPeriodEntry {
+  day: number;
+  month: number;
+  year: number;
+}
+
+export interface OfferRequest {
+  name: string;
+  description: string;
+  email: string;
+  fullName: string;
+  orgId: string;
+  orgName: LocalizedField;
+  orgType: number;
+  sphereId: string;
+  sphereName: LocalizedField;
+  period: OfferPeriodEntry[];
+  periodType: number;
+  userOrgId: number;
+}
+
+export interface OfferResult {
+  isSuccess: boolean;
 }
 
 // Законодательный акт (из Ref/GetLaw) — ссылка на внешний документ (lex.uz)

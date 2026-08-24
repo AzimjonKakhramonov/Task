@@ -44,12 +44,12 @@ const Instructions = () => {
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="bg-primary text-white">
-                  <th className="w-16 px-4 py-3 text-center text-button-medium font-medium">
+                  <th className="w-16 px-4 py-3 text-center text-button-medium font-medium border-r">
                     {t('instructions.colNumber')}
                   </th>
-                  <th className="px-4 py-3 text-button-medium font-medium">{t('instructions.colDescription')}</th>
-                  <th className="w-40 px-4 py-3 text-button-medium font-medium">{t('instructions.colRole')}</th>
-                  <th className="w-32 px-4 py-3 text-center text-button-medium font-medium">
+                  <th className="px-4 py-3 text-button-medium font-medium  border-r">{t('instructions.colDescription')}</th>
+                  <th className="w-40 px-4 py-3 text-button-medium font-medium  border-r">{t('instructions.colRole')}</th>
+                  <th className="w-32 px-4 py-3 text-center text-button-medium font-medium  border-r">
                     {t('instructions.colDownload')}
                   </th>
                   {hasVideo && (
@@ -61,30 +61,27 @@ const Instructions = () => {
               </thead>
               <tbody>
                 {rows.map((row, i) => (
-                  <tr key={row.id} className={i % 2 === 1 ? 'bg-bg-gray/60' : undefined}>
-                    <td className="px-4 py-4 text-center text-text-60">{i + 1}</td>
-                    <td className="px-4 py-4">{t(row.titleKey)}</td>
-                    <td className="px-4 py-4">{t(row.roleKey)}</td>
-                    <td className="px-4 py-4 text-center">
+                  <tr key={row.id} className={i % 2 === 1 ? 'bg-bg-gray/60 border-t border-primary-light/20' : undefined}>
+                    <td className="px-4 py-4 text-center text-text-60  border-r  border-primary-light/20">{i + 1}</td>
+                    <td className="px-4 py-4  border-r border-primary-light/20">{t(row.titleKey)}</td>
+                    <td className="px-4 py-4  border-r border-primary-light/20">{t(row.roleKey)}</td>
+                    <td className="px-4 py-4 text-center  border-r border-primary-light/20">
                       <a
                         href={`/instructions/${row.id}/${row.id}-${fileLang}.pdf`}
                         download
                         title={t('instructions.colDownload')}
                         className="inline-flex text-primary transition-colors hover:text-primary-dark"
                       >
-                        <BsFileEarmarkArrowDown className="text-2xl" />
+                        <img src="https://data.egov.uz/_nuxt/img/download.51434e1.svg" alt="" />
                       </a>
                     </td>
                     {hasVideo && (
-                      <td className="px-4 py-4 text-center">
-                        <button
-                          type="button"
-                          onClick={() => setOpenVideoId(row.id)}
-                          title={t('instructions.colVideo')}
-                          className="inline-flex cursor-pointer text-primary transition-colors hover:text-primary-dark"
-                        >
-                          <BsFileEarmarkPlay className="text-2xl" />
-                        </button>
+                      <td className="px-4 py-4 flex items-center justify-center w-full">
+                        <div className='max-w-[45px] w-full'
+                         onClick={() => setOpenVideoId(row.id)}
+                          title={t('instructions.colVideo')}>
+                          <img src="https://data.egov.uz/_nuxt/img/video-icon.cfb91c5.svg" alt="" />
+                        </div>
                       </td>
                     )}
                   </tr>
@@ -101,7 +98,7 @@ const Instructions = () => {
               title={t('instructions.colDownload')}
               className="inline-flex text-primary transition-colors hover:text-primary-dark"
             >
-              <BsFileEarmarkArrowDown className="text-2xl" />
+              <img src="https://data.egov.uz/_nuxt/img/download.51434e1.svg" alt="" />
             </a>
           </p>
         </div>

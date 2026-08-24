@@ -72,13 +72,24 @@
   --gradient-pink-1: #c14a75;
   --gradient-pink-2: #8e1742;
 
+  /* Gradients — dataset card badges (GEO/AI/WEB) */
+  --gradient-geo-1: #2f80ed;
+  --gradient-geo-2: #1c5db6;
+  --gradient-ai-1: #9b51e0;
+  --gradient-ai-2: #6c2bd9;
+  --gradient-web-1: #12b886;
+  --gradient-web-2: #0b8f68;
+
+  /* Events calendar badges */
+  --color-hackathon: #6a6dcd;
+
   /* Brand */
   --color-primary: #3369c7;
   --color-primary-dark: #1e3d78;
   --color-primary-light: #598ce4;
 
   --color-secondary: #df5d7c;
-  --color-secondary-dark: #b9516a;
+  --color-secondary-dark: #b31d53;
   --color-secondary-light: #e57d96;
 
   /* Semantic */
@@ -98,6 +109,7 @@
   --color-info-dark: #2666be;
   --color-info-light: #5999f1;
 
+  --color-accent: #408ec6;
   /* Text */
   --color-text-primary: #222222;
   --color-text-secondary: #222222cc;
@@ -348,8 +360,30 @@
     filter: brightness(0.9);
   }
 
+  /* Dataset card badges (GEO/AI/WEB) — tokens swap per colorMode below, class stays the same */
+  .bg-gradient-geo {
+    background: linear-gradient(135deg, var(--gradient-geo-1), var(--gradient-geo-2));
+  }
+
+  .bg-gradient-ai {
+    background: linear-gradient(135deg, var(--gradient-ai-1), var(--gradient-ai-2));
+  }
+
+  .bg-gradient-web {
+    background: linear-gradient(135deg, var(--gradient-web-1), var(--gradient-web-2));
+  }
+
   /* High-Contrast Mode */
   .high-contrast-mode {
+    /* distinct by lightness step, not hue — this mode is for low vision, not colorblindness */
+    --gradient-geo-1: #1a1a1a;
+    --gradient-geo-2: #000000;
+    --gradient-ai-1: #4d4d4d;
+    --gradient-ai-2: #262626;
+    --gradient-web-1: #808080;
+    --gradient-web-2: #595959;
+    --color-hackathon: #4d4d4d;
+
     --gradient-header-1: #000000;
     --gradient-header-2: #1a1a1a;
     --gradient-header-3: #000000;
@@ -411,6 +445,16 @@
 
   /* Colorblind Mode */
   .colorblind-mode {
+    /* red/green swapped out for this palette's blue/gold/orange triad, so GEO/AI/WEB
+       stay distinguishable under protanopia/deuteranopia instead of collapsing together */
+    --gradient-geo-1: #0047ab;
+    --gradient-geo-2: #003580;
+    --gradient-ai-1: #daa520;
+    --gradient-ai-2: #b8860b;
+    --gradient-web-1: #cc5500;
+    --gradient-web-2: #993d00;
+    --color-hackathon: #0047ab;
+
     --gradient-header-1: #003580;
     --gradient-header-2: #0047ab;
     --gradient-header-3: #6699cc;

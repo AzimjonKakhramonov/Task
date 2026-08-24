@@ -6,6 +6,7 @@ import { useLocalizedText, triggerDownload } from "../../utils";
 import { getMainData, getDownloadUrl, type DownloadFormat } from "../../api/dataApi";
 import Pagination from "../shared/Pagination";
 import DownloadPurposeModal from "../ui/DownloadPurposeModal";
+import DownloadFormatChips from "../ui/DownloadFormatChips";
 import type { MainDataResponse, TableCell, TableField } from "../../types/data";
 
 // Fields carrying a coordinate (dataType 6 on the API) are rendered as a single
@@ -14,8 +15,6 @@ import type { MainDataResponse, TableCell, TableField } from "../../types/data";
 const GEO_DATA_TYPE = 6;
 
 export const TABLE_PAGE_SIZE = 20;
-
-const FILE_FORMATS: DownloadFormat[] = ["xml", "csv", "json", "xls", "rdf"];
 
 type DisplayColumn =
     | { kind: "field"; field: TableField }
@@ -52,7 +51,7 @@ const TableView = ({ structId }: { structId: string }) => {
         setFilters({});
     }, [structId]);
 
-    const { data: tableData } = useQuery({
+    const { data: tableData, isLoading } = useQuery({
         queryKey: ["getMainData", structId, page],
         queryFn: () => getMainData(structId, TABLE_PAGE_SIZE, page * TABLE_PAGE_SIZE),
         enabled: !!structId,
@@ -102,7 +101,13 @@ const TableView = ({ structId }: { structId: string }) => {
         triggerDownload(getDownloadUrl(structId, pendingFormat, i18n.language));
     };
 
-    if (!tableData) return null;
+    if (!tableData) {
+        return isLoading ? (
+            <div className="flex justify-center items-center py-20">
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+            </div>
+        ) : null;
+    }
 
     return (
         <>
@@ -111,19 +116,7 @@ const TableView = ({ structId }: { structId: string }) => {
                 <p className="text-subtitle-3 text-text-primary">
                     {t("monitoring.dataCount")} <span className="font-semibold">{tableData.count}</span>
                 </p>
-                <div className="flex items-center gap-2">
-                    {FILE_FORMATS.map((format) => (
-                        <button
-                            key={format}
-                            type="button"
-                            onClick={() => setPendingFormat(format)}
-                            title={t("table.downloadAs", { format: format.toUpperCase() }) as string}
-                            className="text-xs font-semibold uppercase px-3 py-3 rounded transition-colors bg-primary text-white hover:bg-primary cursor-pointer"
-                        >
-                            {format}
-                        </button>
-                    ))}
-                </div>
+                <DownloadFormatChips onSelect={setPendingFormat} />
             </div>
 
             <div className="overflow-x-auto">

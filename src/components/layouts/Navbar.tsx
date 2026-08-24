@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaUserAlt } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import LanguageDropdown from "../ui/LanguageDropdown";
 import Container from "../shared/Container";
 import { useTranslation } from "react-i18next";
@@ -17,7 +17,7 @@ const Navbar = () => {
     { to: "/news", label: t("nav.news") },
     { to: "/monitoring", label: t("nav.monitoring") },
     { to: "/statistics", label: t("nav.statistics") },
-    { to: "/aidata", label: t("nav.aiData") },
+    { to: "/ai-data", label: t("nav.aiData") },
     { to: "/datasets", label: t("nav.dataSets") },
   ];
 
@@ -42,13 +42,21 @@ const Navbar = () => {
           </Link>
 
           {/* Nav links */}
-          <nav className="flex items-center  py-5">
+          <nav className="flex items-center  ">
             {navLinks.map(({ to, label }) => (
-              <Link key={label} to={to}>
-                <span className="text-white text-subtitle-3 py-3 px-3 border border-transparent  xl:text-button-smallt hover:bg-gray-300/10   rounded-2xl  transition-colors duration-300 hover:border-gray-400/30">
-                  {label}
-                </span>
-              </Link>
+              <NavLink
+                key={label}
+                to={to}
+                className={({ isActive }) =>
+                  `text-white text-subtitle-3 py-3 px-3 border  xl:text-button-smallt rounded-2xl  transition-colors duration-300 ${
+                    isActive
+                      ? "bg-gray-300/10 border-gray-400/30"
+                      : "border-transparent hover:bg-gray-300/10 hover:border-gray-400/30"
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
             ))}
           </nav>
 
@@ -107,11 +115,16 @@ const Navbar = () => {
             </button>
 
             {navLinks.map(({ to, label }) => (
-              <Link key={label} to={to} onClick={() => setOpen(false)}>
-                <span className="text-white text-subtitle-3 hover:text-white-60 transition-colors">
-                  {label}
-                </span>
-              </Link>
+              <NavLink
+                key={label}
+                to={to}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  `text-white text-subtitle-3 transition-colors ${isActive ? "text-white-60" : "hover:text-white-60"}`
+                }
+              >
+                {label}
+              </NavLink>
             ))}
           </div>
         </div>

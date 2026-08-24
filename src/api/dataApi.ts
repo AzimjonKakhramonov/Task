@@ -1,5 +1,5 @@
 import client from "./client";
-import type { CardItem, Sphere, Stats, RawNewsItem, NewsItem, MainDataResponse, StructInfo, SphereResponse, OrgType, Organization, CommentsResponse, DownloadedStruct, SphereApplication, OffersResponse, OrgListItem, OrgMonitoringGroup, SuggestionsResponse, VersionsResponse, DownloadCategory, LawItem, RawGlossaryItem, GlossaryItem } from '../types/data';
+import type { CardItem, Sphere, SphereInfo, Stats, RawNewsItem, NewsItem, MainDataResponse, StructInfo, SphereResponse, OrgType, Organization, CommentsResponse, DownloadedStruct, SphereApplication, OffersResponse, OrgListItem, OrgMonitoringGroup, SuggestionsResponse, VersionsResponse, DownloadCategory, LawItem, RawGlossaryItem, GlossaryItem, PollRequest, PollResult, OfferRequest, OfferResult } from '../types/data';
 
 // dataType вкладки при скачивании файла: json=1, xml=2, xls=3, csv=4, rdf=5 (см. Ref/GetByFile на живом сайте)
 const DOWNLOAD_FILE_TYPES = { json: 1, xml: 2, xls: 3, csv: 4, rdf: 5 } as const;
@@ -30,6 +30,14 @@ export const getSphereList = async (
   return res.data.result;
 };
 
+
+// Заголовок + "Qisqa ma'lumotlar" описание сферы, живёт отдельно от GetSphereList (confirmed live: Main/GetSphereId?id=)
+export const getSphereInfo = async (id: string): Promise<SphereInfo> => {
+  const res = await client.get<{ result: SphereInfo }>("/Main/GetSphereId", {
+    params: { id },
+  });
+  return res.data.result;
+};
 
 export const getSphereById = async ({
   sphereId,
@@ -125,6 +133,11 @@ const normalizeNews = (raw: RawNewsItem): NewsItem => {
     },
     picture: raw.picture,
     createDate: raw.createDate,
+    startDate: raw.startDate,
+    endDate: raw.endDate,
+    isHackaton: raw.isHackaton,
+    isForum: raw.isForum,
+    isContest: raw.isContest,
   };
 };
 
@@ -137,14 +150,16 @@ export const getNewsList = async ({
   limit,
   offset,
   text,
+  typeId,
 }: {
   limit: number;
   offset: number;
   text?: string;
+  typeId?: number;
 }): Promise<{ count: number; data: NewsItem[] }> => {
   const res = await client.get<{ result: { count: number; data: RawNewsItem[] } }>(
     "/Main/GetNewsList",
-    { params: { Limit: limit, Offset: offset, text } },
+    { params: { Limit: limit, Offset: offset, text, typeId } },
   );
   return {
     count: res.data.result.count,
@@ -295,6 +310,7 @@ export const getOffers = async ({
 export const getDatasets = async ({
   statusId,
   isAi,
+  hasAi,
   limit,
   offset,
   sortType = 1,
@@ -302,9 +318,12 @@ export const getDatasets = async ({
   text,
   orgId,
   sphereId,
+  regionId,
+  isAral,
 }: {
   statusId?: number;
   isAi?: boolean;
+  hasAi?: boolean;
   limit: number;
   offset: number;
   sortType?: number;
@@ -312,9 +331,11 @@ export const getDatasets = async ({
   text?: string;
   orgId?: number;
   sphereId?: string;
+  regionId?: number;
+  isAral?: boolean;
 }): Promise<SphereResponse> => {
   const res = await client.get<{ result: SphereResponse }>("/main/gettable", {
-    params: { statusId, isAi, limit, offset, sortType, orderType, text, orgId, sphereId },
+    params: { statusId, isAi, hasAi, limit, offset, sortType, orderType, text, orgId, sphereId, regionId, isAral },
   });
   return res.data.result;
 };
@@ -367,6 +388,19 @@ export const getCategory = async (): Promise<DownloadCategory[]> => {
 
 export const postDownloadInterest = async (interests: string[]): Promise<void> => {
   await client.post("/Request/PostDownload", { request: { interests } });
+};
+
+export const postPoll = async (request: PollRequest): Promise<PollResult> => {
+  const res = await client.post<{ result: PollResult }>("/Request/PostPoll", { request });
+  return res.data.result;
+};
+
+export const postOffer = async (offer: OfferRequest): Promise<OfferResult> => {
+  const res = await client.post<{ result: OfferResult }>(
+    "https://data.egov.uz/apiData/Offer/Post",
+    { offer },
+  );
+  return res.data.result;
 };
 
 export const getLaws = async ({

@@ -28,9 +28,6 @@ const AccessibilityControls = () => {
     setIsOpen(false); // Close popover
   };
 
-  console.log("Size", tempFontSize);
-  console.log("Color", tempColorMode);
-
   return (
     <div className="">
       <button className="relative flex items-center justify-center bg-gray-300/6 p-2 rounded-[999px] border border-gray-400/30" onClick={() => setIsOpen(!isOpen)}>

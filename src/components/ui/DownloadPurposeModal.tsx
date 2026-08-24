@@ -19,7 +19,7 @@ const DownloadPurposeModal = ({ open, onClose, onConfirm }: DownloadPurposeModal
   const { getLocalizedText } = useLocalizedText();
   const [selected, setSelected] = useState<string[]>([]);
 
-  const { data: categories } = useQuery({
+  const { data: categories, isLoading } = useQuery({
     queryKey: ["getCategory"],
     queryFn: getCategory,
     enabled: open,
@@ -34,6 +34,7 @@ const DownloadPurposeModal = ({ open, onClose, onConfirm }: DownloadPurposeModal
     if (selected.length === 0) return;
     postDownloadInterest(selected).catch(() => {});
     onConfirm();
+    onClose();
   };
 
   return (
@@ -58,17 +59,23 @@ const DownloadPurposeModal = ({ open, onClose, onConfirm }: DownloadPurposeModal
           </div>
 
           <div className="flex flex-col gap-3 mb-6">
-            {categories?.map((cat) => (
-              <label key={cat.id} className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={selected.includes(cat.id)}
-                  onChange={() => toggle(cat.id)}
-                  className="w-4 h-4 accent-primary"
-                />
-                <span className="text-body-2 text-black">{getLocalizedText(cat.categoryName)}</span>
-              </label>
-            ))}
+            {isLoading ? (
+              <div className="flex justify-center py-4">
+                <div className="h-6 w-6 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+              </div>
+            ) : (
+              categories?.map((cat) => (
+                <label key={cat.id} className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(cat.id)}
+                    onChange={() => toggle(cat.id)}
+                    className="w-4 h-4 accent-primary"
+                  />
+                  <span className="text-body-2 text-black">{getLocalizedText(cat.categoryName)}</span>
+                </label>
+              ))
+            )}
           </div>
 
           <button

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useQueries } from '@tanstack/react-query';
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -85,9 +86,15 @@ const Statistics = () => {
               variant="neutral"
               items={topRated.map((item) => ({
                 key: item.structId,
+                structId: item.structId,
                 label: getLocalizedText(item.dataName),
                 value: item.rating ?? 0,
               }))}
+              footer={
+                <Link to="/highratings" className="block text-right text-primary mt-2 hover:underline">
+                  {t("statistics.moreLink")}
+                </Link>
+              }
             />
           </div>
         </div>
@@ -99,10 +106,15 @@ const Statistics = () => {
               variant="primary"
               items={downloaded.map((item) => ({
                 key: item.structId,
+                structId: item.structId,
                 label: getLocalizedText(item.tableName),
                 value: item.downloadCount,
               }))}
-              footer={<p className="text-right text-primary mt-2">{t("statistics.moreLink")}</p>}
+              footer={
+                <Link to="/downloads" className="block text-right text-primary mt-2 hover:underline">
+                  {t("statistics.moreLink")}
+                </Link>
+              }
             />
           </div>
           <div className="w-full lg:w-1/2">
@@ -125,10 +137,15 @@ const Statistics = () => {
               variant="neutral"
               items={rejected.map((item) => ({
                 key: item.structId,
+                structId: item.structId,
                 label: getLocalizedText(item.dataName),
                 value: item.rating ?? 0,
               }))}
-              footer={<p className="text-right text-primary mt-2">{t("statistics.moreLink")}</p>}
+              footer={
+                <Link to="/rejected" className="block text-right text-primary mt-2 hover:underline">
+                  {t("statistics.moreLink")}
+                </Link>
+              }
             />
           </div>
           <div className="w-full lg:w-1/2">

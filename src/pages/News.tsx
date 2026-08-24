@@ -74,8 +74,6 @@ const News = () => {
   const fullTextHtml = fixImagePaths(getLocalizedText(news.fullText));
   const shortText = fixImagePaths(getLocalizedText(news.shortText))
 
-
-  console.log("NEWS DETAIL:", news)
   return (
     <div className="bg-bg-gray min-h-screen pb-10">
       <Container>
@@ -104,7 +102,6 @@ const News = () => {
               />
             )}
 
-            {/* Полный текст — пока заглушка, добавим HTML в Шаге 5 */}
             <div
               className="news-content"
               dangerouslySetInnerHTML={{ __html: fullTextHtml }}

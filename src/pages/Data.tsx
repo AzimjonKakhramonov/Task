@@ -74,10 +74,6 @@ const Data = () => {
   }
 
 
-  console.log("TABLE", tableData);
-  console.log("passport", passport);
-
-
   return (
     <div className='bg-bg-gray flex-1'>
       <div className='my-[30px]'>

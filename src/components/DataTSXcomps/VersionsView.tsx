@@ -1,22 +1,18 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { getVersions } from "../../api/dataApi";
+import { getVersions, type DownloadFormat } from "../../api/dataApi";
 import { useLocalizedText } from "../../utils";
-import { exportRowsAsCsv, exportRowsAsJson, exportRowsAsXml } from "../../utils/export";
+import { exportRowsAsCsv, exportRowsAsJson, exportRowsAsXml, exportRowsAsXls } from "../../utils/export";
 import Pagination from "../shared/Pagination";
+import DownloadPurposeModal from "../ui/DownloadPurposeModal";
+import DownloadFormatChips from "../ui/DownloadFormatChips";
 import type { LocalizedField, TableCell, TableField, VersionEntry } from "../../types/data";
 
 const VERSIONS_PAGE_SIZE = 10;
 
-type ExportFormat = "xml" | "csv" | "json" | "xls";
-
-const FILE_FORMATS: { key: ExportFormat; enabled: boolean }[] = [
-    { key: "xml", enabled: true },
-    { key: "csv", enabled: true },
-    { key: "json", enabled: true },
-    { key: "xls", enabled: false },
-];
+// no rdf in the version-history row — confirmed against the live site
+const VERSION_FORMATS: DownloadFormat[] = ["xml", "csv", "json", "xls"];
 
 const formatDate = (iso: string) => {
     const d = new Date(iso);
@@ -41,12 +37,13 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
     const [endInput, setEndInput] = useState("");
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [pendingExport, setPendingExport] = useState<{ entry: VersionEntry; format: DownloadFormat } | null>(null);
 
     useEffect(() => {
         setPage(0);
     }, [structId, startDate, endDate]);
 
-    const { data } = useQuery({
+    const { data, isLoading } = useQuery({
         queryKey: ["versions", structId, page, startDate, endDate],
         queryFn: () =>
             getVersions({
@@ -67,9 +64,9 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
         setEndDate(endInput);
     };
 
-    const handleExport = (entry: VersionEntry, format: ExportFormat) => {
-        const config = FILE_FORMATS.find((f) => f.key === format);
-        if (!config?.enabled) return;
+    const handleConfirmExport = () => {
+        if (!pendingExport) return;
+        const { entry, format } = pendingExport;
 
         const fields = tableFields?.filter((f) => f.isVisible) ?? [];
         const headers = fields.map((f) => getLocalizedText(f.text));
@@ -81,6 +78,7 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
         if (format === "csv") exportRowsAsCsv(filename, headers, rows);
         else if (format === "json") exportRowsAsJson(filename, headers, rows);
         else if (format === "xml") exportRowsAsXml(filename, headers, rows);
+        else if (format === "xls") exportRowsAsXls(filename, headers, rows);
     };
 
     return (
@@ -109,7 +107,11 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
                 </button>
             </div>
 
-            {!data || data.data.length === 0 ? (
+            {isLoading ? (
+                <div className="flex justify-center items-center py-8">
+                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+                </div>
+            ) : !data || data.data.length === 0 ? (
                 <p className="text-center py-8 text-text-40 text-body-3">{t("versions.noVersions")}</p>
             ) : (
                 <div className="divide-y divide-gray-200">
@@ -124,27 +126,11 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
                                     {t("versions.source")}: {t("nav.portal")}
                                 </p>
                             </div>
-                            <div className="flex items-center gap-2 shrink-0">
-                                {FILE_FORMATS.map(({ key, enabled }) => (
-                                    <button
-                                        key={key}
-                                        type="button"
-                                        disabled={!enabled}
-                                        onClick={() => handleExport(entry, key)}
-                                        title={
-                                            enabled
-                                                ? (t("table.downloadAs", { format: key.toUpperCase() }) as string)
-                                                : (t("table.notAvailable") as string)
-                                        }
-                                        className={`text-xs font-semibold uppercase px-3 py-1.5 rounded transition-colors ${
-                                            enabled
-                                                ? "bg-primary-dark text-white hover:bg-primary cursor-pointer"
-                                                : "bg-gray-200 text-gray-400 cursor-not-allowed"
-                                        }`}
-                                    >
-                                        {key}
-                                    </button>
-                                ))}
+                            <div className="shrink-0">
+                                <DownloadFormatChips
+                                    formats={VERSION_FORMATS}
+                                    onSelect={(format) => setPendingExport({ entry, format })}
+                                />
                             </div>
                         </div>
                     ))}
@@ -152,6 +138,12 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
             )}
 
             <Pagination currentPage={page + 1} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-6" />
+
+            <DownloadPurposeModal
+                open={pendingExport !== null}
+                onClose={() => setPendingExport(null)}
+                onConfirm={handleConfirmExport}
+            />
         </div>
     );
 };

@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import SearchInput from "../components/ui/SearchInput";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import SphereCard from "../components/ui/cards/SphereCard";
 import ActualDataCard from "../components/ui/cards/ActualDataCard";
 import PopularDataCard from "../components/ui/cards/PopularDataCard";
 import StatBarList from "../components/ui/cards/StatBarList";
-import PopularOffersTable from "../components/ui/cards/PopularOffersTable";
+import PopularOffersTable from "../components/ui/PopularOffersTable";
 import {
   getSphereList,
   getRelevantData,
@@ -128,9 +129,12 @@ const Home = () => {
                 key: item.structId,
                 label: getLocalizedText(item.tableName),
                 value: item.downloadCount,
+                structId: item.structId,
               }))}
               footer={
-                <p className="text-right text-primary mt-2">{t("home.moreLink")}</p>
+                <Link to="/downloadeddatasets" className="block text-right text-primary mt-2 hover:underline">
+                  {t("home.moreLink")}
+                </Link>
               }
             />
           </div>
@@ -148,6 +152,17 @@ const Home = () => {
         </div>
         <div className="mb-10">
           <PopularOffersTable offers={offers} />
+          <p className="mt-10 flex items-center gap-2 text-text-60">
+            {t('offers.procedureFootnote')}
+            <a
+              href="/ТАРТИБ.pdf"
+              download
+              title={t('offers.procedureFootnote')}
+              className="inline-flex text-primary transition-colors hover:text-primary-dark"
+            >
+              <img src="https://data.egov.uz/_nuxt/img/download.51434e1.svg" alt="" />
+            </a>
+          </p>
         </div>
       </BodyContainer>
     </div>

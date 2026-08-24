@@ -10,6 +10,10 @@
     "login": "Log in",
     "dataSets": "Datasets"
   },
+  "datasetFilters": {
+    "aiTitle": "Data for artificial intelligence",
+    "webTitle": "Datasets for web services"
+  },
   "infoButtons": {
     "faq": "FAQ",
     "survey": "User Survey",
@@ -58,6 +62,7 @@
     "introduction": "Open Data Portal of Republic of Uzbekistan",
     "allOrg": "All organizations",
     "organizations": "Organizations",
+    "shortText": "Short text",
     "dataSets": "Datasets",
     "downloads": "Downloads",
     "webservice": "Web service",
@@ -76,7 +81,7 @@
     "reset": "Return to the initial view",
     "aral": "Aral sea region",
     "home": "Home",
-    "notFound": "Not Found",
+    "notFound": "Nothing found",
     "spheres": "Spheres"
     
   },
@@ -110,6 +115,7 @@
     "faq": "FAQ",
     "glossary": "Glossary",
     "oldPortal": "Old portal",
+    "license": "License:",
     "rightsNotice": "When using the site materials in whole or in part, a link to the site is required",
     "developedBy": "The site was developed by the Digital Government Project Management Center"
   },
@@ -159,10 +165,24 @@
     "portalNews": "Portal news",
     "AllNews": "All news"
   },
+  "events": {
+    "notFound": "No events found",
+    "hackathon": "Hackathon",
+    "forum": "Forum",
+    "contest": "Contest"
+  },
+  "errorPage": {
+    "notFoundTitle": "Page not found",
+    "notFoundMessage": "The page you're looking for doesn't exist or has been moved.",
+    "crashTitle": "Something went wrong",
+    "crashMessage": "An unexpected error occurred. Please try reloading the page.",
+    "goHome": "Go to homepage",
+    "reload": "Reload page"
+  },
   "home": {
     "downloadedTitle": "Frequently downloaded datasets",
     "sphereApplicationTitle": "Application sphere",
-    "moreLink": "Read more..."
+    "moreLink": "More..."
   },
   "offers": {
     "title": "Popular requests",
@@ -175,7 +195,11 @@
     "provider": "Providing organization:",
     "statusNotEnoughVotes": "Not enough votes collected",
     "statusAnnounced": "Announced",
-    "notFound": "No requests found"
+    "notFound": "No requests found",
+    "procedureFootnote": "* - Procedure for publishing new types of open data sets requested by users on the open data portal of the Republic of Uzbekistan",
+    "pageTitle": "Requests",
+    "searchPlaceholder": "Search by requests...",
+    "addRequest": "Add request"
   },
   "monitoring": {
     "title": "Monitoring",
@@ -196,7 +220,8 @@
     "colOld": "Outdated",
     "colAll": "All",
     "colDecree": "PU-6247",
-    "total": "Total"
+    "total": "Total",
+    "downloadTable": "Download table"
   },
   "statistics": {
     "title": "Statistics",
@@ -206,10 +231,18 @@
     "topRatedTitle": "Highest rated datasets",
     "rejectedTitle": "Rejected datasets",
     "suggestionsTitle": "Popular requests",
-    "moreLink": "Read more..."
+    "moreLink": "More..."
   },
   "datasets": {
     "otherSpheres": "Other spheres"
+  },
+  "aralRegion": {
+    "karakalpakstan": "Republic of Karakalpakstan",
+    "khorezm": "Khorezm region",
+    "bukhara": "Bukhara region",
+    "navoi": "Navoi region",
+    "colRegion": "Region",
+    "colDataCount": "Data count"
   },
   "table": {
     "geolocation": "Geolocation",
@@ -250,5 +283,60 @@
   "download": {
     "title": "For what purpose do you want to download the dataset?",
     "submit": "Download dataset"
+  },
+  "survey": {
+    "intro": "Fill out a short survey to tell us about your experience using this website.",
+    "easyQuestion": "How did you find our website?",
+    "easy": "Easy",
+    "hard": "Hard",
+    "foundQuestion": "Did you find what you were looking for?",
+    "yes": "Yes",
+    "no": "No",
+    "notFoundNote": "If the information you need is missing, you can leave a request to publish a new dataset",
+    "notFoundLink": "here",
+    "interestsQuestion": "Which of these best describes your reason for using data from data.egov.uz?",
+    "submit": "Submit",
+    "success": "Thank you! Your response has been recorded.",
+    "error": "Failed to submit the survey. Please try again."
+  },
+  "offerRequest": {
+    "pageTitle": "What data would you like to receive?",
+    "intro1": "Your request will be sent to a moderator for review and further placement for voting on the homepage in the \"Popular offers\" section.",
+    "intro2": "If your proposal gathers the required number of votes, the request will be sent to the relevant government organization for review.",
+    "nameLabel": "Enter the name of the data",
+    "namePlaceholder": "Name",
+    "emailLabel": "Enter your email address",
+    "emailPlaceholder": "E-mail",
+    "descriptionLabel": "Describe",
+    "descriptionPlaceholder": "Description",
+    "descriptionFootnote": "You need to specify the attributes of the requested dataset, for example: institution name, address, list of services, help desk phone number, etc., as well as the data format: CSV or XML.",
+    "sphereQuestion": "Which of these areas do you think the data belongs to?",
+    "orgStructureLabel": "Organizational structure",
+    "selectPlaceholder": "Select",
+    "publicationHeading": "Publication of open data sets",
+    "periodTypeLabel": "Update frequency",
+    "periodMonthly": "Monthly",
+    "periodQuarterly": "Quarterly",
+    "periodAnnual": "Annual",
+    "chooseDate": "Choose a date",
+    "chooseMonth": "Choose a month",
+    "quarterLabel": "Quarter № {{n}}",
+    "resultsHeading": "Selection results:",
+    "firstReceptionDate": "First reception date",
+    "yearsPeriod": "Period in years",
+    "submit": "Submit",
+    "success": "Thank you! Your request has been sent for moderator review.",
+    "error": "Failed to submit the request. Please try again.",
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "feedback": {
+    "title": "Feedback",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Full name",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "Enter your email address",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Enter your message",
+    "submit": "Submit"
   }
 }

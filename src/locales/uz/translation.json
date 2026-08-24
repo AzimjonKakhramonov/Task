@@ -10,6 +10,10 @@
     "login": "Kirish",
     "dataSets": "Ma'lumotlar to'plamlari"
   },
+  "datasetFilters": {
+    "aiTitle": "Sun'iy intellekt uchun ma'lumotlar",
+    "webTitle": "Veb xizmatlar uchun ma'lumotlar"
+  },
   "infoButtons": {
     "faq": "Savol - javoblar",
     "survey": "Foydalanuvchilar so'rovnomasi",
@@ -57,6 +61,7 @@
     "loading": "Yuklanmoqda...",
     "introduction": "O'zbekiston Respublikasi ochiq ma'lumotlar portali",
     "allOrg": "Barcha tashkilotlar",
+    "shortText": "Qisqa ma'lumotlar",
     "dataSets": "Ma'lumotlar to'plamlari",
     "organizations": "Tashkilotlar",
     "downloads": "Yuklab olish",
@@ -76,7 +81,7 @@
     "reset": "Dastlabki ko'rinishga qaytish",
     "aral": "Orol bo'yi mintaqasi",
     "home": "Asosiy",
-    "notFound": "Not Found",
+    "notFound": "Hech narsa topilmadi",
     "spheres": "Sohalar"
   },
   "title": {
@@ -109,6 +114,7 @@
     "faq": "Savol-javob",
     "glossary": "Lug'at",
     "oldPortal": "Eski portal",
+    "license": "Litsenziya:",
     "rightsNotice": "Sayt materiallaridan to'liq yoki qisman foydalanganda, saytga havola majburiy",
     "developedBy": "Sayt Raqamli hukumat loyihalarini boshqarish markazi tomonidan ishlab chiqilgan"
   },
@@ -159,6 +165,20 @@
     "AllNews": "Barcha yangiliklar",
     "moreLinkshort": "Batafsil..."
   },
+  "events": {
+    "notFound": "Tadbirlar topilmadi",
+    "hackathon": "Xakaton",
+    "forum": "Forum",
+    "contest": "Konkurs"
+  },
+  "errorPage": {
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundMessage": "Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan.",
+    "crashTitle": "Nimadir xato ketdi",
+    "crashMessage": "Kutilmagan xatolik yuz berdi. Sahifani qayta yuklab ko'ring.",
+    "goHome": "Bosh sahifaga o'tish",
+    "reload": "Sahifani qayta yuklash"
+  },
   "home": {
     "downloadedTitle": "Eng ko'p yuklab olingan ma'lumotlar to'plami",
     "sphereApplicationTitle": "Qo'llanilish sohasi",
@@ -175,7 +195,11 @@
     "provider": "Yetkazib beruvchi tashkilot:",
     "statusNotEnoughVotes": "Yetarli ovoz to'planmadi",
     "statusAnnounced": "E'lon qilingan",
-    "notFound": "So'rovlar topilmadi"
+    "notFound": "So'rovlar topilmadi",
+    "procedureFootnote": "* - O'zbekiston Respublikasi Ochiq ma'lumotlar portalida foydalanuvchilar tomonidan so'ralgan yangi turdagi ochiq ma'lumotlar to'plamlarini e'lon qilish TARTIBI",
+    "pageTitle": "So'rovlar",
+    "searchPlaceholder": "So'rov bo'yicha qidiruv...",
+    "addRequest": "So'rov kiritish"
   },
   "monitoring": {
     "title": "Monitoring",
@@ -196,7 +220,8 @@
     "colOld": "Eskirgan",
     "colAll": "Barchasi",
     "colDecree": "PU-6247",
-    "total": "Jami"
+    "total": "Jami",
+    "downloadTable": "Jadvalni yuklab olish"
   },
   "statistics": {
     "title": "Statistika",
@@ -210,6 +235,14 @@
   },
   "datasets": {
     "otherSpheres": "Boshqa sohalar"
+  },
+  "aralRegion": {
+    "karakalpakstan": "Qoraqalpog'iston Respublikasi",
+    "khorezm": "Xorazm viloyati",
+    "bukhara": "Buxoro viloyati",
+    "navoi": "Navoiy viloyati",
+    "colRegion": "Hudud",
+    "colDataCount": "Ma'lumotlar soni"
   },
   "table": {
     "geolocation": "Geomanzil",
@@ -250,5 +283,60 @@
   "download": {
     "title": "Ma'lumotlar to'plamini nima maqsadda yuklab olmoqchisiz?",
     "submit": "Yuklab olish"
+  },
+  "survey": {
+    "intro": "Ushbu veb-saytdan foydalanish tajribangiz haqida bizga aytib berish uchun qisqa so'rovnomani to'ldiring.",
+    "easyQuestion": "Saytimizni qanday topdingiz?",
+    "easy": "Oson",
+    "hard": "Qiyin",
+    "foundQuestion": "Siz izlagan narsangizni topdingizmi?",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "notFoundNote": "Agar sizga kerakli ma'lumot bo'lmasa, yangi ma'lumotlar to'plamini nashr etish uchun ariza qoldirishingiz mumkin",
+    "notFoundLink": "bu yerda",
+    "interestsQuestion": "Quyidagilardan qaysi biri data.egov.uz dagi ma'lumotlardan foydalanish sababingizni tavsiflaydi?",
+    "submit": "Yuborish",
+    "success": "Rahmat! Javobingiz qabul qilindi.",
+    "error": "So'rovnomani yuborib bo'lmadi. Qayta urinib ko'ring."
+  },
+  "offerRequest": {
+    "pageTitle": "Qanday ma'lumotlar olishni xohlaysiz?",
+    "intro1": "Sizning so'rovingiz moderatorga asosiy sahifaning 'Mashhur takliflar' bo'limida ovoz berishni ko'rib chiqish uchun yuboriladi.",
+    "intro2": "Agar taklifingiz zarur ovozlar sonini to'plasa, so'rov ko'rib chiqish uchun tegishli davlat tashkilotiga yuboriladi.",
+    "nameLabel": "Ma'lumotlar nomini kiriting",
+    "namePlaceholder": "Nomi",
+    "emailLabel": "Elektron pochta manzilini kiriting",
+    "emailPlaceholder": "E-mail",
+    "descriptionLabel": "Ta'riflang",
+    "descriptionPlaceholder": "Ta'rif",
+    "descriptionFootnote": "Talab qilinadigan ma'lumotlar to'plamining atributlarini ko'rsatish kerak, masalan: muassasa nomi, manzili, xizmatlar ro'yxati, telefon va hokazo, shuningdek, ma'lumotlarni taqdim etish formati: CSV yoki XML.",
+    "sphereQuestion": "Sizning fikringizcha, ma'lumotlar qaysi sohalarga tegishli?",
+    "orgStructureLabel": "Tashkiliy tuzilma",
+    "selectPlaceholder": "Tanlash",
+    "publicationHeading": "Ma'lumot to'plami chop etilishi",
+    "periodTypeLabel": "Ma'lumot to'plami yangilanishi",
+    "periodMonthly": "Oylik",
+    "periodQuarterly": "Har chorakda",
+    "periodAnnual": "Yillik",
+    "chooseDate": "Kunni tanlang",
+    "chooseMonth": "Oyni tanlang",
+    "quarterLabel": "Chorak № {{n}}",
+    "resultsHeading": "Tanlov natijasi:",
+    "firstReceptionDate": "Birinchi qabul qilish sanasi",
+    "yearsPeriod": "Muddati yillarda (davri)",
+    "submit": "Yuborish",
+    "success": "Rahmat! So'rovingiz moderator ko'rib chiqishi uchun yuborildi.",
+    "error": "So'rovni yuborib bo'lmadi. Qayta urinib ko'ring.",
+    "months": ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"]
+  },
+  "feedback": {
+    "title": "Qayta aloqa",
+    "nameLabel": "F.I.Sh",
+    "namePlaceholder": "F.I.Sh",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "Elektron pochta manzilingizni kiriting",
+    "messageLabel": "Xabar",
+    "messagePlaceholder": "Xabar kiriting",
+    "submit": "Yuborish"
   }
 }

@@ -26,10 +26,11 @@ export const useLocalizedText = () => {
   return { getLocalizedText };
 };
 
-export const triggerDownload = (url: string) => {
+export const triggerDownload = (url: string, filename?: string) => {
   const a = document.createElement("a");
   a.href = url;
   a.rel = "noopener";
+  if (filename) a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();

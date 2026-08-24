@@ -5,15 +5,13 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getComments, postComment, postRating, getDownloadUrl, type DownloadFormat } from "../../api/dataApi";
 import DownloadPurposeModal from "../ui/DownloadPurposeModal";
+import DownloadFormatChips from "../ui/DownloadFormatChips";
 import { GoStar } from "react-icons/go";
 import { GoStarFill } from "react-icons/go";
 
 interface PassportViewProps {
     passport: StructInfo | undefined;
 }
-
-const FILE_FORMATS: DownloadFormat[] = ["xml", "csv", "json", "xls", "rdf"];
-const FILE_FORMAT_OPACITY = [1, 0.9, 0.8, 0.6, 0.5];
 
 const DOWNLOAD_LANGUAGES: { code: string; label: string }[] = [
     { code: "uz", label: "Uzb" },
@@ -29,8 +27,6 @@ const PassportView = ({ passport }: PassportViewProps) => {
     const queryClient = useQueryClient();
     const { getLocalizedText } = useLocalizedText();
     const { t, i18n } = useTranslation();
-
-    console.log("Паспорт", passport);
 
     const { mutate: submitRating, isPending } = useMutation({
         mutationFn: (rate: number) => postRating(passport?.structId ?? "", rate),
@@ -96,17 +92,8 @@ const PassportView = ({ passport }: PassportViewProps) => {
                 {hasFormats && (
                     <div className="py-4 border-b border-gray-400/20">
                         <p className="text-subtitle-2 text-primary-dark mb-2">{t("passport.dataFormat")}</p>
-                        <div className="flex items-center flex-wrap gap-1.5 mb-4">
-                            {FILE_FORMATS.map((format, i) => (
-                                <span
-                                    key={format}
-                                    onClick={() => setPendingFormat(format)}
-                                    style={{ opacity: FILE_FORMAT_OPACITY[i] }}
-                                    className="bg-primary text-white text-xs font-medium px-2.5 py-3 rounded uppercase cursor-pointer"
-                                >
-                                    {format}
-                                </span>
-                            ))}
+                        <div className="mb-4">
+                            <DownloadFormatChips onSelect={setPendingFormat} />
                         </div>
                         <div className="flex items-center justify-between bg-primary text-white  overflow-hidden">
                             <span className="px-4 py-2 text-subtitle-3">{t("passport.downloadLinks")}</span>
@@ -142,9 +129,12 @@ const PassportView = ({ passport }: PassportViewProps) => {
                     {[1, 2, 3, 4, 5].map((star) => (
                         <button
                             key={star}
+                            type="button"
+                            disabled={isPending}
                             onMouseEnter={() => setHoverRating(star)}
                             onMouseLeave={() => setHoverRating(0)}
-                            className="text-xl transition-all cursor-pointer hover:scale-110 "
+                            onClick={() => submitRating(star)}
+                            className="text-xl transition-all cursor-pointer hover:scale-110 disabled:cursor-default disabled:opacity-60"
                         >
                             {star <= (hoverRating || Math.round(passport.rating))
                                 ? <GoStarFill className="text-primary-light" />

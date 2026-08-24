@@ -25,7 +25,6 @@ const SearchInput = ({ stats }: SearchInputProps) => {
 
   const navigate = useNavigate();
   const { t } = useTranslation();
-  console.log("CHECKBOX", checkboxValue);
 
   const filters = useMemo<FilterConfig[]>(() => [
     { key: "id", label: t("common.dataId") || "Dataset's ID" },
@@ -160,8 +159,8 @@ const SearchInput = ({ stats }: SearchInputProps) => {
           <div className="flex flex-wrap lg:flex-nowrap justify-center lg:gap-5 items-center w-full max-w-5xl gap-3 lg:gap-4">
             {filteredItems.map(([key, values], index) => {
               const cssVars = [
-                "var(--color-primary)",
                 "var(--color-secondary-dark)",
+                "var(--color-primary)",
               ];
               const color = cssVars[index % cssVars.length];
 

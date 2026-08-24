@@ -9,12 +9,19 @@ import { useLocalizedText } from "../../utils";
 const PAGE_SIZE = 10;
 
 interface DatasetBrowserProps {
-  title: string;
+  title?: string;
   sidebarTitle: string;
   isAi?: boolean;
+  // "hasAi" is the live API's actual field name for "has a web service" — confusingly
+  // named on their end, not a typo here. See DatasetCard.tsx's WEB badge.
+  hasAi?: boolean;
+  orderType?: number;
+  regionId?: number;
+  isAral?: boolean;
+  statusId?: number;
 }
 
-const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
+const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId, isAral, statusId }: DatasetBrowserProps) => {
   const { t } = useTranslation();
   const { getLocalizedText } = useLocalizedText();
 
@@ -39,16 +46,21 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
   const currentPage = page + 1;
 
   const { data, isLoading } = useQuery({
-    queryKey: ["datasetBrowser", isAi, page, searchText, orgId, sphereId],
+    queryKey: ["datasetBrowser", isAi, hasAi, orderType, regionId, isAral, statusId, page, searchText, orgId, sphereId],
     queryFn: () =>
       getDatasets({
         isAi,
+        hasAi,
         limit: PAGE_SIZE,
         offset: page * PAGE_SIZE,
         sortType: 2,
+        orderType,
         text: searchText,
         orgId,
         sphereId,
+        regionId,
+        isAral,
+        statusId,
       }),
     placeholderData: (previousData) => previousData,
   });
@@ -59,7 +71,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
 
   useEffect(() => {
     setPage(0);
-  }, [searchText, orgId, sphereId]);
+  }, [searchText, orgId, sphereId, regionId]);
 
   const handleSearch = () => setSearchText(inputValue.trim());
 
@@ -73,7 +85,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
 
   return (
     <>
-      <p className="text-h6 py-7">{title}</p>
+      {title && <p className="text-h6 py-7">{title}</p>}
 
       <div className="flex flex-col md:flex-row gap-4 mb-6">
         <input
@@ -81,7 +93,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder={t("monitoring.namePlaceholder")}
-          className="flex-1 min-w-0 px-4 h-11 bg-white text-black rounded-md border border-gray-300"
+          className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300"
         />
 
         <div className="relative w-full md:w-64 shrink-0">
@@ -90,12 +102,12 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
               setOrgDropdownOpen((open) => !open);
               setSphereDropdownOpen(false);
             }}
-            className="w-full h-11 px-4 bg-white border border-gray-300 rounded-md flex items-center text-left"
+            className="w-full px-3 py-1 bg-white border-1 border-gray-300 rounded-sm flex items-center text-left"
           >
             <span className="truncate">{selectedOrgName}</span>
           </button>
           {orgDropdownOpen && (
-            <div className="absolute z-20 top-12 left-0 w-full max-h-64 overflow-y-auto bg-white border border-gray-300 rounded-md shadow-lg">
+            <div className="absolute z-20 top-9 left-0 w-full max-h-64 overflow-y-auto bg-white border-1 border-gray-300 rounded-sm shadow-lg">
               <p
                 onClick={() => {
                   setOrgId(undefined);
@@ -127,12 +139,12 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
               setSphereDropdownOpen((open) => !open);
               setOrgDropdownOpen(false);
             }}
-            className="w-full h-11 px-4 bg-white border border-gray-300 rounded-md flex items-center text-left"
+            className="w-full px-3 py-1 bg-white border-1 border-gray-300 rounded-sm flex items-center text-left"
           >
             <span className="truncate">{selectedSphereName}</span>
           </button>
           {sphereDropdownOpen && (
-            <div className="absolute z-20 top-12 left-0 w-full max-h-64 overflow-y-auto bg-white border border-gray-300 rounded-md shadow-lg">
+            <div className="absolute z-20 top-9 left-0 w-full max-h-64 overflow-y-auto bg-white border-1 border-gray-300 rounded-sm shadow-lg">
               <p
                 onClick={() => {
                   setSphereId(undefined);
@@ -160,7 +172,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi }: DatasetBrowserProps) => {
 
         <button
           onClick={handleSearch}
-          className="shrink-0 px-6 h-11 font-semibold text-white bg-primary rounded-md hover:opacity-90 transition-opacity"
+          className="shrink-0 px-6 py-1 font-semibold text-white bg-primary rounded-sm hover:opacity-90 transition-opacity"
         >
           {t("monitoring.search")}
         </button>

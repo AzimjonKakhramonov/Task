@@ -65,7 +65,7 @@ const SphereCard = ({ info }: SphereCardProps) => {
         {/* Iterate the special (modified) item separately - append at the end or wherever */}
         {specialItem && (
           <Link
-            to={`/spheredatasets/${specialItem.guidId}`}
+            to="/aral-sea"
             key={specialItem.guidId}
           >
             <div className="bg-gradient-sphere relative  overflow-hidden py-1 px-3 max-w-[250px] h-[130px] gap-8 flex flex-col rounded-xl border-1 border-gray-200 transition-transform duration-300 hover:scale-105">

@@ -10,15 +10,15 @@ const AiData = () => {
 
   useBreadcrumbs([
     { label: t("common.home"), to: "/" },
-    { label: t("nav.aiData"), to: undefined },
+    { label: t("datasetFilters.aiTitle"), to: undefined },
   ]);
-  useDocumentTitle(t("nav.aiData"));
+  useDocumentTitle(t("datasetFilters.aiTitle"));
 
   return (
     <div className="bg-bg-gray flex-1 pb-10 min-h-screen">
       <Container>
         <Breadcrumbs />
-        <DatasetBrowser title={t("nav.aiData")} sidebarTitle={t("common.spheres")} isAi />
+        <DatasetBrowser title={t("datasetFilters.aiTitle")} sidebarTitle={t("common.spheres")} isAi />
       </Container>
     </div>
   );

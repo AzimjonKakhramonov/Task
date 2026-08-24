@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useBreadcrumbsContext } from '../../context/BreadCrumbsContext'
-
-
+import { MdArrowForwardIos } from "react-icons/md";
+import { IoIosArrowForward } from "react-icons/io";
 
 
 
@@ -22,7 +22,7 @@ const Breadcrumbs = () => {
 
           {/* Ссылка или текст */}
           {crumb.to ? (
-            <Link to={crumb.to} className="text-primary hover:underline">
+            <Link to={crumb.to} className="text-primary text-subtitle-3 hover:underline">
               {crumb.label}
             </Link>
           ) : (
@@ -33,7 +33,7 @@ const Breadcrumbs = () => {
 
           {/* Разделитель — кроме последней */}
           {index < visible.length - 1 && (
-            <span className="text-gray-400">›</span>
+            <span className="text-gray-700 text-subtitle-3"><MdArrowForwardIos /></span>
           )}
 
         </span>

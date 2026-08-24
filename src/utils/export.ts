@@ -43,3 +43,13 @@ export const exportRowsAsXml = (filename: string, headers: string[], rows: strin
         .join("\n");
     downloadFile(filename, `<?xml version="1.0" encoding="UTF-8"?>\n<table>\n${body}\n</table>`, "application/xml");
 };
+
+// HTML-table-as-.xls trick (same approach as MonitoringReport's table export) — no real
+// spreadsheet library needed, Excel opens an HTML table given the .xls extension/MIME.
+export const exportRowsAsXls = (filename: string, headers: string[], rows: string[][]) => {
+    const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const headHtml = `<tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+    const bodyHtml = rows.map((r) => `<tr>${r.map((v) => `<td>${escapeHtml(v)}</td>`).join("")}</tr>`).join("");
+    const html = `<html><head><meta charset="UTF-8"></head><body><table border="1">${headHtml}${bodyHtml}</table></body></html>`;
+    downloadFile(filename, `﻿${html}`, "application/vnd.ms-excel");
+};

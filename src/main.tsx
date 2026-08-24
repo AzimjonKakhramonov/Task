@@ -21,10 +21,24 @@ import Glossary from "./pages/Glossary";
 import LegislativeActs from "./pages/LegislativeActs";
 import Faq from "./pages/Faq";
 import TermsOfUse from "./pages/TermsOfUse";
+import AboutOpenData from "./pages/AboutOpenData";
+import AboutPortal from "./pages/AboutPortal";
+import EventsCalendar from "./pages/EventsCalendar";
+import RealTimeData from "./pages/RealTimeData";
+import DownloadedDatasets from "./pages/DownloadedDatasets";
+import Requests from "./pages/Requests";
+import AralSeaRegion from "./pages/AralSeaRegion";
+import WebData from "./pages/WebData";
+import Survey from "./pages/Survey";
+import OfferRequest from "./pages/OfferRequest";
 import "./i18n";
 import { BreadcrumbProvider } from "./context/BreadCrumbsContext";
 import { AccessibilityProvider } from "./context/AccesebilityContext";
 import OrgDataSets from "./pages/OrgDataSets";
+import NotFound from "./pages/NotFound";
+import HighRatings from "./pages/HighRatings";
+import Rejected from "./pages/Rejected";
+import Downloads from "./pages/Downloads";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -44,7 +58,11 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "/organization", element: <Organization /> },
       { path: "/statistics", element: <Statistics /> },
-      { path: "/aidata", element: <AiData /> },
+      { path: "/highratings", element: <HighRatings /> },
+      { path: "/rejected", element: <Rejected /> },
+      { path: "/downloads", element: <Downloads /> },
+      { path: "/ai-data", element: <AiData /> },
+      { path: "/web-data", element: <WebData /> },
       { path: "/datasets", element: <Datasets /> },
       { path: "/news", element: <NewsList /> },
       { path: "/news/:slug", element: <News /> },
@@ -53,7 +71,16 @@ const router = createBrowserRouter([
       { path: "/glossary", element: <Glossary /> },
       { path: "/legislativeacts", element: <LegislativeActs /> },
       { path: "/faq", element: <Faq /> },
+      { path: "/survey", element: <Survey /> },
+      { path: "/requests", element: <OfferRequest /> },
       { path: "/termsofuse", element: <TermsOfUse /> },
+      { path: "/about-open-data", element: <AboutOpenData /> },
+      { path: "/about", element: <AboutPortal /> },
+      { path: "/calendar", element: <EventsCalendar /> },
+      { path: "/real-time", element: <RealTimeData /> },
+      { path: "/downloadeddatasets", element: <DownloadedDatasets /> },
+      { path: "/offers", element: <Requests /> },
+      { path: "/aral-sea", element: <AralSeaRegion /> },
       {
         path: "/spheredatasets/:sphereId",
         element: <SphereDataSets />,
@@ -65,6 +92,7 @@ const router = createBrowserRouter([
       },
      
       { path: "/organization/:orgId", element: <OrgDataSets /> },
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);

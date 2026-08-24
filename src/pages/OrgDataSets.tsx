@@ -23,8 +23,6 @@ const OrgDataSets = () => {
   const [page, setPage] = useState<number>(0);
   const { getLocalizedText } = useLocalizedText();
   const { t } = useTranslation();
-  console.log("INPUT VALUE", input);
-
 
   let currentPage = page + 1;
 
@@ -45,11 +43,7 @@ const OrgDataSets = () => {
     enabled: !!orgId,
   });
 
-  console.log("SPHERES", spheres);
-  
-
   const orgDataSets = data?.data ?? [];
-  console.log("ORGDATA", orgDataSets);
 
   const total = data?.count ?? 0;
   const totalPages = Math.ceil(total / PAGE_SIZE) || 1;

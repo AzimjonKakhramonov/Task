@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import FeedbackModal from '../ui/FeedbackModal'
 
 const iconClass = 'h-6 w-6'
 
@@ -74,6 +75,7 @@ type InfoButtonItem = {
   labelKey: InfoLabelKey
   icon: ReactNode
   to?: string
+  onClick?: () => void
 }
 
 const leftItems: InfoButtonItem[] = [
@@ -85,12 +87,12 @@ const leftItems: InfoButtonItem[] = [
 
 const rightItems: InfoButtonItem[] = [
   { key: 'faq', labelKey: 'infoButtons.faq', icon: <FaqIcon />, to: '/faq' },
-  { key: 'survey', labelKey: 'infoButtons.survey', icon: <SurveyIcon /> },
-  { key: 'datasetRequest', labelKey: 'infoButtons.datasetRequest', icon: <DatasetRequestIcon /> },
+  { key: 'survey', labelKey: 'infoButtons.survey', icon: <SurveyIcon />, to: '/survey' },
+  { key: 'datasetRequest', labelKey: 'infoButtons.datasetRequest', icon: <DatasetRequestIcon />, to: '/requests' },
   { key: 'contactUs', labelKey: 'infoButtons.contactUs', icon: <ContactUsIcon /> },
 ]
 
-const InfoButton = ({ label, icon, reverse, to }: { label: string; icon: ReactNode; reverse?: boolean; to?: string }) => {
+const InfoButton = ({ label, icon, reverse, to, onClick }: { label: string; icon: ReactNode; reverse?: boolean; to?: string; onClick?: () => void }) => {
   const className = `group flex h-[50px] max-w-[50px] items-center overflow-hidden rounded-full bg-[linear-gradient(180deg,var(--gradient-header-3),var(--gradient-header-2))] shadow-md shadow-primary/20 transition-[max-width,box-shadow,transform,filter] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:max-w-[380px] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 active:translate-y-0 active:scale-[0.97] active:duration-150 ${
     reverse ? 'flex-row-reverse' : ''
   }`
@@ -119,7 +121,7 @@ const InfoButton = ({ label, icon, reverse, to }: { label: string; icon: ReactNo
   }
 
   return (
-    <button type="button" title={label} className={className}>
+    <button type="button" onClick={onClick} title={label} className={className}>
       {content}
     </button>
   )
@@ -127,20 +129,31 @@ const InfoButton = ({ label, icon, reverse, to }: { label: string; icon: ReactNo
 
 const Infobuttons = () => {
   const { t } = useTranslation()
+  const [feedbackOpen, setFeedbackOpen] = useState(false)
 
   return (
-    <div className="hidden items-center mt-10 justify-between w-full fixed px-3 z-[150] pointer-events-none lg:flex">
-      <div className="flex flex-col items-start gap-3 pointer-events-auto">
-        {leftItems.map((item) => (
-          <InfoButton key={item.key} label={t(item.labelKey)} icon={item.icon} to={item.to} />
-        ))}
+    <>
+      <div className="hidden items-center mt-10 justify-between w-full fixed px-3 z-[150] pointer-events-none lg:flex">
+        <div className="flex flex-col items-start gap-3 pointer-events-auto">
+          {leftItems.map((item) => (
+            <InfoButton key={item.key} label={t(item.labelKey)} icon={item.icon} to={item.to} />
+          ))}
+        </div>
+        <div className="flex flex-col items-end gap-3 pointer-events-auto">
+          {rightItems.map((item) => (
+            <InfoButton
+              key={item.key}
+              label={t(item.labelKey)}
+              icon={item.icon}
+              to={item.to}
+              onClick={item.key === 'contactUs' ? () => setFeedbackOpen(true) : undefined}
+              reverse
+            />
+          ))}
+        </div>
       </div>
-      <div className="flex flex-col items-end gap-3 pointer-events-auto">
-        {rightItems.map((item) => (
-          <InfoButton key={item.key} label={t(item.labelKey)} icon={item.icon} to={item.to} reverse />
-        ))}
-      </div>
-    </div>
+      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+    </>
   )
 }
 

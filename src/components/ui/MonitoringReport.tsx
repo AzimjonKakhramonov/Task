@@ -1,8 +1,9 @@
 import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { Download } from "lucide-react";
 import { getOrgMonitoring } from "../../api/dataApi";
-import { useLocalizedText } from "../../utils";
+import { triggerDownload, useLocalizedText } from "../../utils";
 import type { OrgMonitoringRow } from "../../types/data";
 
 type CountKey =
@@ -60,21 +61,88 @@ const MonitoringReport = () => {
 
   const handleSearch = () => setSearchText(inputValue.trim());
 
+  const handleDownloadTable = () => {
+    const headOrg = t("monitoring.colOrg");
+    const headTotal = t("monitoring.colTotal");
+    const headAll = t("monitoring.colAll");
+    const headDecree = t("monitoring.colDecree");
+    const subHeaders = SUB_COLUMNS.map((col) => t(col.labelKey));
+
+    const groupBlocks = groups
+      .map((group) => {
+        const rows = group.listOrg
+          .map(
+            (org) => `<tr>
+              <td>${getLocalizedText(org.text)}</td>
+              <td align="center">${org.dataCount}</td>
+              <td align="center">${decreeTotal(org)}</td>
+              ${SUB_COLUMNS.map((col) => `<td align="center">${org[col.all]}</td><td align="center">${org[col.decree]}</td>`).join("")}
+            </tr>`
+          )
+          .join("");
+        return `
+          <tr><th colspan="11" style="background:#1e3d78;color:#fff;">${getLocalizedText(group.text)}</th></tr>
+          <tr style="background:#3369c7;color:#fff;">
+            <th rowspan="2">${headOrg}</th>
+            <th colspan="2">${headTotal}</th>
+            ${subHeaders.map((label) => `<th colspan="2">${label}</th>`).join("")}
+          </tr>
+          <tr style="background:#598ce4;color:#fff;">
+            ${Array.from({ length: 5 }).map(() => `<th>${headAll}</th><th>${headDecree}</th>`).join("")}
+          </tr>
+          ${rows}
+        `;
+      })
+      .join("");
+
+    const totalsRow = `
+      <tr style="background:#1e3d78;color:#fff;font-weight:bold;">
+        <td>${t("monitoring.total")}</td>
+        <td align="center">${totals.dataCount}</td>
+        <td align="center">${totals.decreeTotal}</td>
+        <td align="center">${totals.dataNewCount}</td>
+        <td align="center">${totals.dataNew6247Count}</td>
+        <td align="center">${totals.dataUpdateCount}</td>
+        <td align="center">${totals.dataUpdate6247Count}</td>
+        <td align="center">${totals.dataRejectCount}</td>
+        <td align="center">${totals.dataReject6247Count}</td>
+        <td align="center">${totals.dataOldCount}</td>
+        <td align="center">${totals.dataOld6247Count}</td>
+      </tr>
+    `;
+
+    const html = `<html><head><meta charset="UTF-8"></head><body><table border="1">${groupBlocks}${totalsRow}</table></body></html>`;
+    const blob = new Blob(["﻿", html], { type: "application/vnd.ms-excel" });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, "monitoring-report.xls");
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div>
-      <div className="flex gap-4 mb-6">
-        <input
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-          placeholder={t("monitoring.namePlaceholder")}
-          className="flex-1 min-w-0 px-4 h-11 bg-white text-black rounded-md border border-gray-300"
-        />
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex gap-4">
+          <input
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+            placeholder={t("monitoring.namePlaceholder")}
+            className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300"
+          />
+          <button
+            onClick={handleSearch}
+            className="shrink-0 px-6 py-1 font-semibold text-white bg-primary rounded-sm hover:opacity-90 transition-opacity"
+          >
+            {t("monitoring.search")}
+          </button>
+        </div>
         <button
-          onClick={handleSearch}
-          className="shrink-0 px-6 h-11 font-semibold text-white bg-primary rounded-md hover:opacity-90 transition-opacity"
+          onClick={handleDownloadTable}
+          disabled={groups.length === 0}
+          className="shrink-0 flex items-center gap-2 px-4 py-1 text-primary border-1 border-primary rounded-sm hover:bg-primary hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-primary"
         >
-          {t("monitoring.search")}
+          <Download size={16} />
+          {t("monitoring.downloadTable")}
         </button>
       </div>
 

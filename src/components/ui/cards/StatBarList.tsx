@@ -1,7 +1,11 @@
+import { useNavigate } from "react-router-dom";
+
 interface StatBarItem {
   key: string;
   label: string;
   value: number;
+  // when set, the row navigates to that dataset's passport page
+  structId?: string;
 }
 
 interface StatBarListProps {
@@ -18,6 +22,7 @@ const COLOR_CLASSES = {
 } as const;
 
 const StatBarList = ({ title, items, variant, footer }: StatBarListProps) => {
+  const navigate = useNavigate();
   const { text: textClass, bar: barClass } = COLOR_CLASSES[variant];
   const maxValue = Math.max(1, ...items.map((item) => item.value));
 
@@ -27,7 +32,13 @@ const StatBarList = ({ title, items, variant, footer }: StatBarListProps) => {
 
       <div className="flex flex-col">
         {items.map((item, idx) => (
-          <div key={item.key} className={`py-4 ${idx > 0 ? "border-t border-gray-100" : "pt-0"}`}>
+          <div
+            key={item.key}
+            onClick={item.structId ? () => navigate(`/data/${item.structId}`) : undefined}
+            className={`py-4 px-3 -mx-3 rounded-lg ${idx > 0 ? "border-t border-gray-100" : "pt-0"} ${
+              item.structId ? "cursor-pointer hover:bg-primary/10 transition-colors" : ""
+            }`}
+          >
             <div className="flex items-start justify-between gap-4 mb-3">
               <span className="text-black/80 line-clamp-2">{item.label}</span>
               <span className={`shrink-0 font-semibold ${textClass}`}>{item.value}</span>

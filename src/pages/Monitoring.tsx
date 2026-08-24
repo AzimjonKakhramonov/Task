@@ -16,6 +16,18 @@ type Tab = "updated" | "outdated" | "report";
 const STATUS_BY_TAB = { updated: 2, outdated: 5 } as const;
 const PAGE_SIZE = 10;
 
+// info / secondary / primary — one accent per tab, tokens defined in index.css (survives high-contrast/colorblind modes)
+const TAB_ACTIVE_CLASS: Record<Tab, string> = {
+  updated: "bg-accent text-white",
+  outdated: "bg-secondary-dark text-white",
+  report: "bg-primary text-white",
+};
+const TAB_INACTIVE_CLASS: Record<Tab, string> = {
+  updated: "bg-white text-black hover:bg-accent hover:text-white",
+  outdated: "bg-white text-black hover:bg-secondary-dark hover:text-white",
+  report: "bg-white text-black hover:bg-primary hover:text-white",
+};
+
 const Monitoring = () => {
   const { t } = useTranslation();
   const { getLocalizedText } = useLocalizedText();
@@ -99,7 +111,7 @@ const Monitoring = () => {
               <button
                 key={tab}
                 onClick={() => switchTab(tab)}
-                className={`px-8 py-3 rounded-lg font-medium transition-colors ${activeTab === tab ? "bg-primary text-white" : "bg-white text-black hover:bg-gray-50"
+                className={`px-8 py-3 rounded-lg font-medium transition-colors ${activeTab === tab ? TAB_ACTIVE_CLASS[tab] : TAB_INACTIVE_CLASS[tab]
                   }`}
               >
                 {tab === "updated"
@@ -119,7 +131,7 @@ const Monitoring = () => {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder={t("monitoring.namePlaceholder")}
-                  className="flex-1 min-w-0 px-4 h-11 bg-white text-black rounded-md border border-gray-300"
+                  className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300"
                 />
 
                 <div className="relative w-full md:w-64 shrink-0">
@@ -128,12 +140,12 @@ const Monitoring = () => {
                       setOrgDropdownOpen((open) => !open);
                       setSphereDropdownOpen(false);
                     }}
-                    className="w-full h-11 px-4 bg-white border border-gray-300 rounded-md flex items-center text-left"
+                    className="w-full px-3 py-1 bg-white border-1 border-gray-300 rounded-sm flex items-center text-left"
                   >
                     <span className="truncate">{selectedOrgName}</span>
                   </button>
                   {orgDropdownOpen && (
-                    <div className="absolute z-20 top-12 left-0 w-full max-h-64 overflow-y-auto bg-white border border-gray-300 rounded-md shadow-lg">
+                    <div className="absolute z-20 top-9 left-0 w-full max-h-64 overflow-y-auto bg-white border-1 border-gray-300 rounded-sm shadow-lg">
                       <p
                         onClick={() => {
                           setOrgId(undefined);
@@ -165,12 +177,12 @@ const Monitoring = () => {
                       setSphereDropdownOpen((open) => !open);
                       setOrgDropdownOpen(false);
                     }}
-                    className="w-full h-11 px-4 bg-white border border-gray-300 rounded-md flex items-center text-left"
+                    className="w-full px-3 py-1 bg-white border-1 border-gray-300 rounded-sm flex items-center text-left"
                   >
                     <span className="truncate">{selectedSphereName}</span>
                   </button>
                   {sphereDropdownOpen && (
-                    <div className="absolute z-20 top-12 left-0 w-full max-h-64 overflow-y-auto bg-white border border-gray-300 rounded-md shadow-lg">
+                    <div className="absolute z-20 top-9 left-0 w-full max-h-64 overflow-y-auto bg-white border-1 border-gray-300 rounded-sm shadow-lg">
                       <p
                         onClick={() => {
                           setSphereId(undefined);
@@ -198,7 +210,7 @@ const Monitoring = () => {
 
                 <button
                   onClick={handleSearch}
-                  className="shrink-0 px-6 h-11 font-semibold text-white bg-primary rounded-md hover:opacity-90 transition-opacity"
+                  className="shrink-0 px-6 py-1 font-semibold text-white bg-primary rounded-sm hover:opacity-90 transition-opacity"
                 >
                   {t("monitoring.search")}
                 </button>
@@ -217,7 +229,7 @@ const Monitoring = () => {
               ) : (
                 <div className="flex flex-col gap-5">
                   {items.map((item) => (
-                    <DatasetCard key={item.structId} item={item} />
+                    <DatasetCard key={item.structId} item={item} monitoringStatus={activeTab} />
                   ))}
                 </div>
               )}

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { getSphereById } from "../api/dataApi";
+import { getSphereById, getSphereInfo } from "../api/dataApi";
 import Container from "../components/shared/Container";
 import { useLocalizedText } from "../utils";
 import { useTranslation } from "react-i18next";
@@ -25,7 +25,6 @@ const SphereDataSets = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const orgIdParam = searchParams.get("orgId");
-  console.log("INPUT VALUE", input);
 
 
   let currentPage = page + 1;
@@ -51,13 +50,20 @@ const SphereDataSets = () => {
   const total = data?.count ?? 0;
   const totalPages = Math.ceil(total / PAGE_SIZE) || 1;
 
+  const { data: sphereInfo } = useQuery({
+    queryKey: ["sphereInfo", sphereId],
+    queryFn: () => getSphereInfo(sphereId!),
+    enabled: !!sphereId,
+  });
+
 
 
   useEffect(() => {
     setPage(0);
   }, [sphereId]);
 
-  const sphereName = getLocalizedText(sphereData[0]?.sphereName);
+  const sphereName = getLocalizedText(sphereInfo?.title) || getLocalizedText(sphereData[0]?.sphereName);
+  const sphereShortText = getLocalizedText(sphereInfo?.description);
 
   useDocumentTitle(sphereName || undefined);
   // const OrgNamesList = sphereData.map((item) => getLocalizedText(item.orgName));
@@ -115,9 +121,6 @@ useEffect(() => {
       </div>
     );
   }
-
-
-  console.log("SINGLEINFO", filteredSphere);
 
   return (
     <div className="bg-bg-gray flex-1 pb-10 min-h-screen">
@@ -177,18 +180,26 @@ useEffect(() => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center">
-              <p>{t("common.datacount")}</p>
-              <p>{data?.count}</p>
+          <div className="flex justify-between gap-10">
+            <div className="flex flex-col gap-5 w-full">
+              <div className="flex items-center">
+                <p>{t("common.datacount")}</p>
+                <p>{data?.count}</p>
 
+              </div>
+              {filteredSphere.length > 0 ? (
+                filteredSphere.map((item) => <DatasetCard key={item.structId} item={item} />)
+              ) : (
+                <p className="text-center py-8 text-text-60">{t("common.notFound")}</p>
+              )}
+              <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-6" />
             </div>
-            {filteredSphere.length > 0 ? (
-              filteredSphere.map((item) => <DatasetCard key={item.structId} item={item} />)
-            ) : (
-              <p className="text-center py-8 text-text-60">{t("common.notFound")}</p>
+            {sphereShortText && (
+              <div className="bg-white rounded-xl p-6 w-[300px] shrink-0 h-fit">
+                <p className="text-h6 mb-4">{t("common.shortText")}</p>
+                <p className="text-text-60">{sphereShortText}</p>
+              </div>
             )}
-            <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-6" />
           </div>
         </div>
       </Container>
