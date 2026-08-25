@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import Container from "../components/shared/Container";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
+import Spinner from "../components/shared/Spinner";
 import DatasetBrowser from "../components/ui/DatasetBrowser";
 import UzbekistanAralMap from "../components/ui/UzbekistanAralMap";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
@@ -70,11 +71,11 @@ const AralSeaRegion = () => {
           ))}
         </div>
 
-        <div className="mb-10 flex gap-6 rounded-b-xl rounded-tr-xl bg-white p-6 lg:flex-row">
+        <div className="mb-10 flex flex-col gap-6 rounded-b-xl rounded-tr-xl bg-white p-6 lg:flex-row">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:w-2/5 lg:shrink-0">
             {spheresLoading ? (
               <div className="col-span-full flex justify-center items-center py-8">
-                <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+                <Spinner />
               </div>
             ) : (
               spheres.map((sphere) => (
@@ -101,7 +102,7 @@ const AralSeaRegion = () => {
             <div className="w-full sm:flex-1">
               <UzbekistanAralMap selectedRegionId={selectedRegionId} onSelectRegion={setSelectedRegionId} />
             </div>
-            <table className="shrink-0 overflow-hidden border border-gray-400/30 border-black   text-sm absolute ">
+            <table className="shrink-0 overflow-hidden border border-gray-400/30 border-black text-sm sm:absolute">
               <thead>
                 <tr className="bg-primary text-white">
                   <th className="border-r border-white/20 px-4 py-2 text-left font-medium">

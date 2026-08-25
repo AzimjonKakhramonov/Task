@@ -172,12 +172,30 @@
     "contest": "Konkurs"
   },
   "errorPage": {
-    "notFoundTitle": "Sahifa topilmadi",
-    "notFoundMessage": "Siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan.",
-    "crashTitle": "Nimadir xato ketdi",
-    "crashMessage": "Kutilmagan xatolik yuz berdi. Sahifani qayta yuklab ko'ring.",
+    "notFoundTitle": "Topilmadi",
+    "notFoundMessage": "Server so'ralgan resursni topa olmadi. Bu, ehtimol, internetda eng ko'p uchraydigan javob kodi.",
+    "crashTitle": "Server xatosi",
+    "crashMessage": "Server qanday hal qilishni bilmagan holatga duch keldi.",
+    "badRequestTitle": "Noto'g'ri so'rov",
+    "badRequestMessage": "Server so'rovni noto'g'ri sintaksis yoki parametrlar tufayli qayta ishlay olmaydi.",
+    "unauthorizedTitle": "Avtorizatsiyadan o'tilmagan",
+    "unauthorizedMessage": "So'ralgan javobni olish uchun autentifikatsiya kerak. Bu 403-holatga o'xshaydi, lekin bu yerda autentifikatsiya mumkin.",
+    "paymentRequiredTitle": "To'lov talab qilinadi",
+    "paymentRequiredMessage": "Bu javob kodi kelajakda foydalanish uchun ajratilgan. Dastlab u raqamli to'lov tizimlari uchun mo'ljallangan edi.",
+    "forbiddenTitle": "Taqiqlangan",
+    "forbiddenMessage": "Mijozning kontentga kirish huquqi yo'q, shuning uchun server tegishli javob berishdan bosh tortadi.",
+    "underConstructionTitle": "Sahifa ishlab chiqilmoqda",
+    "underConstructionTitleNamed": "«{{page}}» ishlab chiqilmoqda",
+    "underConstructionMessage": "Sahifa nima uchun mavjud emasligi va qachon ochilishi haqida qisqacha izoh.",
     "goHome": "Bosh sahifaga o'tish",
-    "reload": "Sahifani qayta yuklash"
+    "retry": "Qayta urinib ko'rish"
+  },
+  "newsletter": {
+    "title": "Xabarnoma",
+    "vacancies": "Bo'sh ish o'rinlari",
+    "news": "Yangiliklar",
+    "save": "Saqlash",
+    "saved": "Saqlandi"
   },
   "home": {
     "downloadedTitle": "Eng ko'p yuklab olingan ma'lumotlar to'plami",

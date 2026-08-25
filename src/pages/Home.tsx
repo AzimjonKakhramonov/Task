@@ -18,6 +18,8 @@ import {
 } from "../api/dataApi";
 import type { CardItem, Sphere, Stats, NewsItem, DownloadedStruct, SphereApplication, Offer } from '../types/data';
 import BodyContainer from "../components/shared/BodyContainer";
+import ApiErrorState from "../components/shared/ApiErrorState";
+import Spinner from "../components/shared/Spinner";
 import BackgroundAnimation from "../components/shared/BackgroundAnimation";
 import { useTranslation } from "react-i18next";
 import { useQueries } from '@tanstack/react-query';
@@ -86,13 +88,13 @@ const Home = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+        <Spinner />
       </div>
     );
   }
 
   if (error) {
-    return <div className="text-red-500 p-10">Ошибка загрузки данных: {error.message}</div>;
+    return <ApiErrorState error={error} />;
   }
 
 

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { IoMdClose } from "react-icons/io";
 import { getCategory, postDownloadInterest } from "../../api/dataApi";
 import { useLocalizedText } from "../../utils";
+import Spinner from "../shared/Spinner";
 
 interface DownloadPurposeModalProps {
   open: boolean;
@@ -61,7 +62,7 @@ const DownloadPurposeModal = ({ open, onClose, onConfirm }: DownloadPurposeModal
           <div className="flex flex-col gap-3 mb-6">
             {isLoading ? (
               <div className="flex justify-center py-4">
-                <div className="h-6 w-6 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+                <Spinner size="sm" />
               </div>
             ) : (
               categories?.map((cat) => (
@@ -70,7 +71,7 @@ const DownloadPurposeModal = ({ open, onClose, onConfirm }: DownloadPurposeModal
                     type="checkbox"
                     checked={selected.includes(cat.id)}
                     onChange={() => toggle(cat.id)}
-                    className="w-4 h-4 accent-primary"
+                    className="w-4 h-4 accent-primary outline-none"
                   />
                   <span className="text-body-2 text-black">{getLocalizedText(cat.categoryName)}</span>
                 </label>

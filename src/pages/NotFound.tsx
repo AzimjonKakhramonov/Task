@@ -1,8 +1,8 @@
-import { Link } from "react-router-dom";
+import { Construction } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { CloudOff } from "lucide-react";
 import Container from "../components/shared/Container";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
+import StatusPage from "../components/shared/StatusPage";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
@@ -19,18 +19,12 @@ const NotFound = () => {
     <div className="bg-bg-gray flex-1 min-h-screen">
       <Container>
         <Breadcrumbs />
-        <div className="flex flex-col items-center text-center py-16 gap-3">
-          <CloudOff className="text-primary-light" size={88} strokeWidth={1.25} />
-          <p className="text-h3 font-semibold text-black mt-2">404</p>
-          <p className="text-h6">{t("errorPage.notFoundTitle")}</p>
-          <p className="text-black/60 max-w-md">{t("errorPage.notFoundMessage")}</p>
-          <Link
-            to="/"
-            className="mt-4 px-8 py-3 rounded-lg font-semibold text-white bg-primary hover:opacity-90 transition-opacity"
-          >
-            {t("errorPage.goHome")}
-          </Link>
-        </div>
+        <StatusPage
+          icon={<Construction size={96} strokeWidth={1.25} />}
+          title={t("errorPage.notFoundTitle")}
+          description={t("errorPage.notFoundMessage")}
+          onRetry={() => window.location.reload()}
+        />
       </Container>
     </div>
   );

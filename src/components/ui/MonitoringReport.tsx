@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Download } from "lucide-react";
 import { getOrgMonitoring } from "../../api/dataApi";
 import { triggerDownload, useLocalizedText } from "../../utils";
+import Spinner from "../shared/Spinner";
 import type { OrgMonitoringRow } from "../../types/data";
 
 type CountKey =
@@ -127,7 +128,7 @@ const MonitoringReport = () => {
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
             placeholder={t("monitoring.namePlaceholder")}
-            className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300"
+            className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
           />
           <button
             onClick={handleSearch}
@@ -148,7 +149,7 @@ const MonitoringReport = () => {
 
       {isLoading ? (
         <div className="flex justify-center items-center py-20">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+          <Spinner />
         </div>
       ) : groups.length === 0 ? (
         <p className="text-center py-8 text-text-60">{t("monitoring.notFound")}</p>

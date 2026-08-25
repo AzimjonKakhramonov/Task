@@ -4,6 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getNewsList } from "../api/dataApi";
 import Container from "../components/shared/Container";
+import NarrowContainer from "../components/shared/NarrowContainer";
+import ApiErrorState from "../components/shared/ApiErrorState";
+import Spinner from "../components/shared/Spinner";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -49,7 +52,7 @@ const NewsList = () => {
   }, [page]);
 
   if (error) {
-    return <p className="text-red-500 text-center py-10">{t("news.notFound")}</p>;
+    return <ApiErrorState error={error} />;
   }
 
   return (
@@ -57,12 +60,12 @@ const NewsList = () => {
       <Container>
         <Breadcrumbs />
 
-       <div className="lg:max-w-[75%] mx-auto">
+       <NarrowContainer>
          <p className="text-h6 py-7">{t("news.title")}</p>
 
         <div className="flex items-center gap-3 sm:gap-5 w-full mb-8">
           <input
-            className="flex-1 min-w-0 px-4 h-10 bg-white text-black rounded-md border border-gray-300"
+            className="flex-1 min-w-0 px-4 h-10 bg-white text-black rounded-md border border-gray-300 outline-none"
             type="text"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
@@ -79,7 +82,7 @@ const NewsList = () => {
 
         {isLoading ? (
           <div className="flex justify-center items-center py-20">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+            <Spinner />
           </div>
         ) : news.length === 0 ? (
           <p className="text-center py-8 text-text-60">{t("news.notFound")}</p>
@@ -120,7 +123,7 @@ const NewsList = () => {
         )}
 
         <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-8" />
-       </div>
+       </NarrowContainer>
       </Container>
     </div>
   );

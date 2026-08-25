@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import DatasetCard from "./cards/DatasetCard";
 import Pagination from "../shared/Pagination";
+import Spinner from "../shared/Spinner";
 import { getDatasets, getOrgList, getSphereList } from "../../api/dataApi";
 import { useLocalizedText } from "../../utils";
 
@@ -93,7 +94,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder={t("monitoring.namePlaceholder")}
-          className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300"
+          className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
         />
 
         <div className="relative w-full md:w-64 shrink-0">
@@ -186,7 +187,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
         <div className="flex-1 min-w-0 flex flex-col gap-5">
           {isLoading ? (
             <div className="flex justify-center items-center py-20">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+              <Spinner />
             </div>
           ) : items.length === 0 ? (
             <p className="text-center py-8 text-text-60">{t("monitoring.notFound")}</p>

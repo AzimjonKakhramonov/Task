@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { getNewsBySlug, getNewsList } from '../api/dataApi';
 import Container from '../components/shared/Container';
 import Breadcrumbs from '../components/shared/Breadcrumbs';
+import Spinner from '../components/shared/Spinner';
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -50,7 +51,7 @@ const News = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+        <Spinner />
       </div>
     )
   }

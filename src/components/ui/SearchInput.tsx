@@ -83,7 +83,7 @@ const SearchInput = ({ stats }: SearchInputProps) => {
           <div className="flex relative w-full max-w-[1065px]  ">
             <div className="flex-1 relative">
               <input
-                className={` w-full max-w-[1065px] h-12 bg-white/80 pl-4 pr-2 text-black rounded-l-md border border-white
+                className={` w-full max-w-[1065px] h-12 bg-white/80 pl-4 pr-2 text-black rounded-l-md border border-white outline-none
         ${inputError ? "border-red-500" : "border-gray-300"}`}
                 type="text"
                 value={inputValue}
@@ -106,7 +106,7 @@ const SearchInput = ({ stats }: SearchInputProps) => {
               onClick={() => toggleDropdown()}
               className=" hidden sm:flex flex items-center px-1  h-12  bg-white/80  border-l border-gray-300 hover:bg-gray-50 transition-colors "
             >
-              <img src="./filter1.png" alt="Filter" className="w-8 h-8 " />
+              <img src="./filter2.svg" alt="Filter" className="w-8 h-8 " />
             </button>
             <div
               className={` hidden sm:flex bg-bg-paper absolute w-full flex justify-between flex-1 top-14  rounded-lg transition-all duration-300 ease-out origin-top 
@@ -119,7 +119,7 @@ const SearchInput = ({ stats }: SearchInputProps) => {
                 {filters.map(({ key, label }) => (
                   <label key={key} className="flex items-center gap-2">
                     <input
-                      className="scale-150"
+                      className="scale-150 outline-none"
                       type="checkbox"
                       checked={checkboxValue[key]}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {

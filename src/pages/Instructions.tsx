@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { BsFileEarmarkArrowDown, BsFileEarmarkPlay } from 'react-icons/bs'
 import { IoMdClose } from 'react-icons/io'
 import Container from '../components/shared/Container'
+import NarrowContainer from '../components/shared/NarrowContainer'
 import Breadcrumbs from '../components/shared/Breadcrumbs'
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -37,7 +38,7 @@ const Instructions = () => {
     <div className="bg-bg-gray flex-1">
       <Container>
         <Breadcrumbs />
-        <div className="max-w-[75%] mx-auto pb-10">
+        <NarrowContainer className="pb-10">
           <p className="text-h6 my-10">{t('infoButtons.instructions')}</p>
 
           <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
@@ -101,7 +102,7 @@ const Instructions = () => {
               <img src="https://data.egov.uz/_nuxt/img/download.51434e1.svg" alt="" />
             </a>
           </p>
-        </div>
+        </NarrowContainer>
       </Container>
 
       {openVideoId && (

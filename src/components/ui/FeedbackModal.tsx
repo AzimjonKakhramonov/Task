@@ -50,7 +50,7 @@ const FeedbackModal = ({ open, onClose }: FeedbackModalProps) => {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder={t("feedback.namePlaceholder")}
-                className="w-full border border-gray-300 rounded-md px-4 py-3 text-black placeholder:text-text-40"
+                className="w-full border border-gray-300 rounded-md px-4 py-3 text-black placeholder:text-text-40 outline-none"
               />
             </div>
             <div>
@@ -60,7 +60,7 @@ const FeedbackModal = ({ open, onClose }: FeedbackModalProps) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("feedback.emailPlaceholder")}
-                className="w-full border border-gray-300 rounded-md px-4 py-3 text-black placeholder:text-text-40"
+                className="w-full border border-gray-300 rounded-md px-4 py-3 text-black placeholder:text-text-40 outline-none"
               />
             </div>
             <div>
@@ -69,7 +69,7 @@ const FeedbackModal = ({ open, onClose }: FeedbackModalProps) => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t("feedback.messagePlaceholder")}
-                className="w-full border border-gray-300 rounded-md px-4 py-3 min-h-[120px] resize-y text-black placeholder:text-text-40"
+                className="w-full border border-gray-300 rounded-md px-4 py-3 min-h-[120px] resize-y text-black placeholder:text-text-40 outline-none"
               />
             </div>
           </div>

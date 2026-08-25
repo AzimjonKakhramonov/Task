@@ -32,8 +32,8 @@ const SphereCard = ({ info }: SphereCardProps) => {
   }, [info]);
 
   return (
-    <div className="w-full px-4 sm:px-0">
-      <div className="grid w-full 2xl:grid-cols-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-3">
+    <div className="w-full flex justify-center  px-4 sm:px-0 ">
+      <div className="grid   2xl:grid-cols-5 xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-3">
         {modifiedInfo.map((item) => (
           <div key={item.guidId}
             onClick={() => {
@@ -44,7 +44,7 @@ const SphereCard = ({ info }: SphereCardProps) => {
             className="bg-gradient-sphere relative  overflow-hidden py-1 px-3 w-full max-w-[250px] h-[130px] gap-8 flex flex-col rounded-xl border-1 border-gray-200 transition-transform duration-300 hover:scale-105"
           >
             <div className="flex items-center justify-between">
-              <span className="text-lg text-white hover:text-gray-300 transition-[0.3s] line-clamp-2">
+              <span className="text-md text-white  line-clamp-2">
                 {getLocalizedText(item.title)}
               </span>
               <img
@@ -53,7 +53,7 @@ const SphereCard = ({ info }: SphereCardProps) => {
                 alt={item.title?.rusText || "icon"}
               />
             </div>
-            <p className="text-white text-2xl font-normal">
+            <p className="text-white text-3xl font-normal">
               {item.structCount}
             </p>
             <div className="absolute -bottom-14 -right-12 w-24 h-24 bg-white/6 rounded-full  ">

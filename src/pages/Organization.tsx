@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/shared/Breadcrumbs';
+import NarrowContainer from '../components/shared/NarrowContainer';
 import { IoChevronForward } from "react-icons/io5";
 
 const Organization = () => {
@@ -78,14 +79,14 @@ const Organization = () => {
     <div className='bg-bg-gray'>
       <Container>
         <Breadcrumbs></Breadcrumbs>
-        <div className=' max-w-[65%] mx-auto   '>
+        <NarrowContainer width={65}>
 
           <p className='text-h6  my-10'>{t("org.title")}</p>
           <div className='flex flex-col bg-white p-7 rounded-xl gap-5 mb-10'>
             <p className='text-h6 text-gray-600'>{t("org.searchTitle")}</p>
             <div className='flex relative'>
               <input
-                className='px-5 py-2 pr-12 border border-gray-400/30 rounded-md flex-1'
+                className='px-5 py-2 pr-12 border border-gray-400/30 rounded-md flex-1 outline-none'
                 placeholder={t("org.searchPlaceholder")}
                 type="text"
                 value={searchText}
@@ -114,7 +115,7 @@ const Organization = () => {
                     style={{ animationDelay: `${i * 60}ms` }}
                     className="bg-white rounded-md px-6 py-4 flex justify-between items-center cursor-pointer animate-fade-in-up hover:border-gray-400/30 hover:shadow-box hover:shadow-2xl hover:shadow-primary-dark/30 duration-300"
                   >
-                    <p className="text-md">{getLocalizedText(org.text)}</p>
+                    <p className="text-md min-w-0 flex-1 break-words">{getLocalizedText(org.text)}</p>
                     <div className="w-[180px] shrink-0 border-l border-gray-200 pl-4 flex flex-col">
                       <div className="flex justify-between">
                         <span>{t("org.totalDatasets")}</span>
@@ -175,7 +176,7 @@ const Organization = () => {
                               style={{ animationDelay: `${i * 60}ms` }}
                               className="bg-white rounded-md px-6 py-4 flex justify-between items-center cursor-pointer animate-fade-in-up hover:border-gray-400/30 hover:shadow-box hover:shadow-2xl hover:shadow-primary-dark/30 duration-300"
                             >
-                              <p className="text-md">{getLocalizedText(org.text)}</p>
+                              <p className="text-md min-w-0 flex-1 break-words">{getLocalizedText(org.text)}</p>
                               <div className="w-[180px] shrink-0 border-l border-gray-200 pl-4 flex flex-col">
                                 <div className="flex justify-between">
                                   <span>{t("org.totalDatasets")}</span>
@@ -202,7 +203,7 @@ const Organization = () => {
               ))}
             </div>
           )}
-        </div>
+        </NarrowContainer>
 
       </Container>
 

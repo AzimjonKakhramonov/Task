@@ -3,6 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import Container from '../components/shared/Container'
+import NarrowContainer from '../components/shared/NarrowContainer'
 import Breadcrumbs from '../components/shared/Breadcrumbs'
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -49,7 +50,7 @@ const Survey = () => {
     <div className="bg-bg-gray flex-1">
       <Container>
         <Breadcrumbs />
-        <div className="max-w-[75%] mx-auto pb-10">
+        <NarrowContainer className="pb-10">
           <p className="text-h6 my-10">{t('infoButtons.survey')}</p>
 
           <div className="bg-white rounded-xl p-8">
@@ -68,7 +69,7 @@ const Survey = () => {
                       name="isEasy"
                       checked={isEasy === value}
                       onChange={() => setIsEasy(value)}
-                      className="w-5 h-5 accent-primary cursor-pointer"
+                      className="w-5 h-5 accent-primary cursor-pointer outline-none"
                     />
                     <span className="text-subtitle-3">{label}</span>
                   </label>
@@ -89,7 +90,7 @@ const Survey = () => {
                       name="isFound"
                       checked={isFound === value}
                       onChange={() => setIsFound(value)}
-                      className="w-5 h-5 accent-primary cursor-pointer"
+                      className="w-5 h-5 accent-primary cursor-pointer outline-none"
                     />
                     <span className="text-subtitle-3">{label}</span>
                   </label>
@@ -112,7 +113,7 @@ const Survey = () => {
                       type="checkbox"
                       checked={interests.includes(cat.id)}
                       onChange={() => toggleInterest(cat.id)}
-                      className="w-5 h-5 accent-primary cursor-pointer"
+                      className="w-5 h-5 accent-primary cursor-pointer outline-none"
                     />
                     <span className="text-subtitle-3">{getLocalizedText(cat.categoryName)}</span>
                   </label>
@@ -138,7 +139,7 @@ const Survey = () => {
               </button>
             </div>
           </div>
-        </div>
+        </NarrowContainer>
       </Container>
     </div>
   )

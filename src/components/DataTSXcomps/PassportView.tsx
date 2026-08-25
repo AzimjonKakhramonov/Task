@@ -95,9 +95,9 @@ const PassportView = ({ passport }: PassportViewProps) => {
                         <div className="mb-4">
                             <DownloadFormatChips onSelect={setPendingFormat} />
                         </div>
-                        <div className="flex items-center justify-between bg-primary text-white  overflow-hidden">
+                        <div className="flex flex-wrap items-center justify-between bg-primary text-white">
                             <span className="px-4 py-2 text-subtitle-3">{t("passport.downloadLinks")}</span>
-                            <div className="flex items-center">
+                            <div className="flex flex-wrap items-center">
                                 {DOWNLOAD_LANGUAGES.map(({ code, label }) => (
                                     <button
                                         key={code}

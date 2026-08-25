@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import Container from '../components/shared/Container'
+import NarrowContainer from '../components/shared/NarrowContainer'
 import Breadcrumbs from '../components/shared/Breadcrumbs'
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -18,8 +19,8 @@ const PERIOD_TYPES = [
 const DAY_OPTIONS = Array.from({ length: 28 }, (_, i) => i + 1)
 const YEAR_PERIOD_OPTIONS = [1, 2, 3, 4, 5]
 
-const inputClass = 'w-full border border-gray-300 rounded-md px-4 py-3 text-black placeholder:text-text-40'
-const selectClass = 'border border-gray-300 rounded-md px-4 py-3 text-black bg-white'
+const inputClass = 'w-full border border-gray-300 rounded-md px-4 py-3 text-black placeholder:text-text-40 outline-none'
+const selectClass = 'border border-gray-300 rounded-md px-4 py-3 text-black bg-white outline-none'
 
 const OfferRequest = () => {
   const { t } = useTranslation()
@@ -100,7 +101,7 @@ const OfferRequest = () => {
     <div className="bg-bg-gray flex-1">
       <Container>
         <Breadcrumbs />
-        <div className="max-w-[75%] mx-auto pb-10">
+        <NarrowContainer className="pb-10">
           <p className="text-h6 my-10">{t('offerRequest.pageTitle')}</p>
 
           <div className="bg-white rounded-xl p-8 flex flex-col gap-8">
@@ -150,7 +151,7 @@ const OfferRequest = () => {
                       type="checkbox"
                       checked={sphereId === sphere.guidId}
                       onChange={() => setSphereId(sphere.guidId ?? '')}
-                      className="w-5 h-5 accent-primary cursor-pointer"
+                      className="w-5 h-5 accent-primary cursor-pointer outline-none"
                     />
                     <span className="text-subtitle-3">{getLocalizedText(sphere.title)}</span>
                   </label>
@@ -211,7 +212,7 @@ const OfferRequest = () => {
                   {monthlyDay > 0 && (
                     <div className="mt-6">
                       <p className="text-subtitle-2 text-primary-dark mb-3">{t('offerRequest.resultsHeading')}</p>
-                      <div className="grid grid-cols-4 gap-1">
+                      <div className="grid grid-cols-2 gap-1 sm:grid-cols-4">
                         {months.map((m, i) => (
                           <div key={i} className="bg-primary-light/90 text-white text-center py-2 rounded-sm">
                             {m} {monthlyDay}
@@ -273,7 +274,7 @@ const OfferRequest = () => {
                   {quarters.every((q) => q.day > 0) && (
                     <div>
                       <p className="text-subtitle-2 text-primary-dark mb-3">{t('offerRequest.resultsHeading')}</p>
-                      <div className="grid grid-cols-4 gap-1">
+                      <div className="grid grid-cols-2 gap-1 sm:grid-cols-4">
                         {quarters.map((q, i) => (
                           <div key={i} className="bg-primary-light/90 text-white text-center py-2 rounded-sm">
                             {months[q.month - 1]} {q.day}
@@ -333,7 +334,7 @@ const OfferRequest = () => {
               </button>
             </div>
           </div>
-        </div>
+        </NarrowContainer>
       </Container>
     </div>
   )

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import Container from '../components/shared/Container'
+import NarrowContainer from '../components/shared/NarrowContainer'
 import Breadcrumbs from '../components/shared/Breadcrumbs'
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -31,7 +32,7 @@ const AboutOpenData = () => {
     <div className="bg-bg-gray flex-1">
       <Container>
         <Breadcrumbs />
-        <div className="max-w-[75%] mx-auto pb-10">
+        <NarrowContainer className="pb-10">
           <div className="bg-white rounded-xl p-7 mt-7">
             <p className="text-h6 mb-6">{t('footer.aboutOpenData')}</p>
 
@@ -52,7 +53,7 @@ const AboutOpenData = () => {
               />
             )}
           </div>
-        </div>
+        </NarrowContainer>
       </Container>
     </div>
   )

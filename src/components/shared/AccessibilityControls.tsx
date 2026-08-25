@@ -113,7 +113,7 @@ const AccessibilityControls = () => {
                   step="1"
                   value={tempFontSize}
                   onChange={(e) => setTempFontSize(Number(e.target.value))}
-                  className="accent-[var(--color-error)]"
+                  className="accent-[var(--color-error)] outline-none"
                 />
 
                 <span className="text-gray-800 text-3xl">{tempFontSize}</span>

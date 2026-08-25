@@ -5,6 +5,7 @@ import { getVersions, type DownloadFormat } from "../../api/dataApi";
 import { useLocalizedText } from "../../utils";
 import { exportRowsAsCsv, exportRowsAsJson, exportRowsAsXml, exportRowsAsXls } from "../../utils/export";
 import Pagination from "../shared/Pagination";
+import Spinner from "../shared/Spinner";
 import DownloadPurposeModal from "../ui/DownloadPurposeModal";
 import DownloadFormatChips from "../ui/DownloadFormatChips";
 import type { LocalizedField, TableCell, TableField, VersionEntry } from "../../types/data";
@@ -109,7 +110,7 @@ const VersionsView = ({ structId, tableFields }: { structId: string; tableFields
 
             {isLoading ? (
                 <div className="flex justify-center items-center py-8">
-                    <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+                    <Spinner />
                 </div>
             ) : !data || data.data.length === 0 ? (
                 <p className="text-center py-8 text-text-40 text-body-3">{t("versions.noVersions")}</p>

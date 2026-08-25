@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import Container from '../components/shared/Container'
+import NarrowContainer from '../components/shared/NarrowContainer'
 import Breadcrumbs from '../components/shared/Breadcrumbs'
 import AccordionList from '../components/shared/AccordionList'
 import AccordionListSkeleton from '../components/shared/AccordionListSkeleton'
@@ -28,7 +29,7 @@ const Faq = () => {
     <div className="bg-bg-gray flex-1">
       <Container>
         <Breadcrumbs />
-        <div className="max-w-[75%] mx-auto pb-10">
+        <NarrowContainer className="pb-10">
           <p className="text-h6 my-10">{t('infoButtons.faq')}</p>
 
           {isLoading ? (
@@ -38,7 +39,7 @@ const Faq = () => {
           ) : (
             <AccordionList items={questions} />
           )}
-        </div>
+        </NarrowContainer>
       </Container>
     </div>
   )

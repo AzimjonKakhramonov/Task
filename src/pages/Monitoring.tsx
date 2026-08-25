@@ -5,6 +5,8 @@ import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
 import Container from "../components/shared/Container";
+import NarrowContainer from "../components/shared/NarrowContainer";
+import Spinner from "../components/shared/Spinner";
 import DatasetCard from "../components/ui/cards/DatasetCard";
 import MonitoringReport from "../components/ui/MonitoringReport";
 import Pagination from "../components/shared/Pagination";
@@ -103,7 +105,7 @@ const Monitoring = () => {
     <div className="bg-bg-gray flex-1 pb-10 min-h-screen">
       <Container>
         <Breadcrumbs />
-        <div className="lg:max-w-[75%] mx-auto">
+        <NarrowContainer>
           <p className="text-h6 py-7">{t("monitoring.title")}</p>
 
           <div className="flex flex-wrap gap-3 mb-6">
@@ -131,7 +133,7 @@ const Monitoring = () => {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                   placeholder={t("monitoring.namePlaceholder")}
-                  className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300"
+                  className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
                 />
 
                 <div className="relative w-full md:w-64 shrink-0">
@@ -222,7 +224,7 @@ const Monitoring = () => {
 
               {isLoading ? (
                 <div className="flex justify-center items-center py-20">
-                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+                  <Spinner />
                 </div>
               ) : items.length === 0 ? (
                 <p className="text-center py-8 text-text-60">{t("monitoring.notFound")}</p>
@@ -239,7 +241,7 @@ const Monitoring = () => {
           ) : (
             <MonitoringReport />
           )}
-        </div>
+        </NarrowContainer>
       </Container>
     </div>
   );

@@ -4,6 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { getNewsList } from "../api/dataApi";
 import Container from "../components/shared/Container";
+import NarrowContainer from "../components/shared/NarrowContainer";
+import ApiErrorState from "../components/shared/ApiErrorState";
+import Spinner from "../components/shared/Spinner";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -64,7 +67,7 @@ const EventsCalendar = () => {
   }, [page]);
 
   if (error) {
-    return <p className="text-red-500 text-center py-10">{t("events.notFound")}</p>;
+    return <ApiErrorState error={error} />;
   }
 
   return (
@@ -72,12 +75,12 @@ const EventsCalendar = () => {
       <Container>
         <Breadcrumbs />
 
-        <div className="lg:max-w-[75%] mx-auto">
+        <NarrowContainer>
           <p className="text-h6 py-7">{t("footer.eventsCalendar")}</p>
 
           {isLoading ? (
             <div className="flex justify-center items-center py-20">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+              <Spinner />
             </div>
           ) : events.length === 0 ? (
             <p className="text-center py-8 text-text-60">{t("events.notFound")}</p>
@@ -121,7 +124,7 @@ const EventsCalendar = () => {
           )}
 
           <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-8" />
-        </div>
+        </NarrowContainer>
       </Container>
     </div>
   );

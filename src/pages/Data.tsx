@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom';
 import { getMainData, getById } from '../api/dataApi';
 import Container from '../components/shared/Container';
+import ApiErrorState from '../components/shared/ApiErrorState';
+import Spinner from '../components/shared/Spinner';
 import { useLocalizedText } from '../utils';
 import { useTranslation } from 'react-i18next';
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
@@ -64,13 +66,13 @@ const Data = () => {
 
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+        <Spinner />
       </div>
     );
   }
 
   if (error) {
-    return <div className="text-red-500 p-10">Ошибка загрузки данных: {error.message}</div>;
+    return <ApiErrorState error={error} />;
   }
 
 
@@ -88,7 +90,7 @@ const Data = () => {
               {getLocalizedText(passport?.text)}
             </h2>
           </div>
-          <div className='flex items-center justify-start gap-4'>
+          <div className='flex flex-wrap items-center justify-start gap-4'>
             {hasTable && (
               <button onClick={() => setActiveTab("table")} className={`py-3 px-5 rounded-xl shadow-md hover:bg-primary hover:text-white transition-all duration-300  ${tabClass("table")}`} >{t("passport.table")}</button>
             )}

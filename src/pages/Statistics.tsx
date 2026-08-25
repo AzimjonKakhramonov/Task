@@ -5,6 +5,8 @@ import { useBreadcrumbs } from '../hooks/useBreadcrumbs';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/shared/Breadcrumbs';
 import Container from '../components/shared/Container';
+import ApiErrorState from '../components/shared/ApiErrorState';
+import Spinner from '../components/shared/Spinner';
 import SphereStatsChart from '../components/ui/SphereStatsChart';
 import StatBarList from '../components/ui/cards/StatBarList';
 import {
@@ -61,13 +63,13 @@ const Statistics = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+        <Spinner />
       </div>
     );
   }
 
   if (error) {
-    return <div className="text-red-500 p-10">Ошибка загрузки данных: {error.message}</div>;
+    return <ApiErrorState error={error} />;
   }
 
   return (

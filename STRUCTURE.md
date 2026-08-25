@@ -6,14 +6,16 @@
 
 ```
 project/
-├── public/              # статика: иконки сфер (svg), логотипы, PDF
+├── public/              # статика: иконки сфер (svg), логотипы, PDF, инструкции (instructions/)
 ├── src/                 # весь исходный код (см. ниже)
 ├── index.html           # HTML-шаблон
-├── vite.config.js        # конфиг Vite + Vitest (тесты)
+├── vite.config.js        # конфиг Vite (react-swc + tailwindcss)
 ├── tsconfig.json         # конфиг TypeScript
 ├── eslint.config.js       # конфиг ESLint
-└── package.json          # зависимости и npm-скрипты (dev/build/lint/test)
+└── package.json          # зависимости и npm-скрипты (dev/build/lint/preview)
 ```
+
+> Тестовая инфраструктура (Vitest, `*.test.tsx`, `src/test/`) была полностью удалена из проекта — не ссылаться на неё как на существующую.
 
 ## src/ — корневые файлы
 
@@ -33,12 +35,16 @@ project/
 | `Organization.tsx` | `/organization` | список организаций-поставщиков данных |
 | `OrgDataSets.tsx` | `/organization/:orgId` | датасеты одной организации |
 | `Statistics.tsx` | `/statistics` | статистика портала |
+| `HighRatings.tsx` | `/highratings` | датасеты с наивысшим рейтингом (`DatasetBrowser` с `orderType=3`) |
+| `Rejected.tsx` | `/rejected` | отклонённые датасеты (`DatasetBrowser` со `statusId=5`) |
+| `Downloads.tsx` | `/downloads` | каталог самых скачиваемых датасетов (`DatasetBrowser` с `orderType=2`) |
+| `Newsletter.tsx` | `/newsletter` | подписка на рассылку (вакансии/новости) |
 | `Monitoring.tsx` | `/monitoring` | мониторинг публикации данных по организациям |
 | `Datasets.tsx` | `/datasets` | общий каталог датасетов с фильтрами |
 | `AiData.tsx` | `/ai-data` | датасеты с флагом ИИ (`isAi`) |
 | `WebData.tsx` | `/web-data` | датасеты с веб-сервисом (`hasAi`) |
 | `RealTimeData.tsx` | `/real-time` | данные реального времени (тот же фильтр `hasAi`) |
-| `DownloadedDatasets.tsx` | `/downloadeddatasets` | самые скачиваемые датасеты |
+| `DownloadedDatasets.tsx` | `/downloadeddatasets` | самые скачиваемые датасеты (виджет на главной, отдельный от `Downloads.tsx`) |
 | `AralSeaRegion.tsx` | `/aral-sea` | данные по региону Приаралья: карта + вкладки регионов |
 | `SphereDataSets.tsx` | `/spheredatasets/:sphereId` | датасеты одной сферы (категории) |
 | `Data.tsx` | `/data/:structId` | карточка датасета: паспорт/таблица/структура/веб-сервис/версии |
@@ -46,7 +52,9 @@ project/
 | `NewsList.tsx` | `/news` | список новостей с поиском |
 | `News.tsx` | `/news/:slug` | новость или событие календаря по slug |
 | `EventsCalendar.tsx` | `/calendar` | календарь мероприятий |
+| `OfferRequest.tsx` | `/requests` | форма заявки на публикацию нового набора данных (периодичность, сфера, тип организации) |
 | `Requests.tsx` | `/offers` | заявки/предложения |
+| `Survey.tsx` | `/survey` | опрос по порталу (лёгкость использования, найденность данных, интересы) |
 | `Glossary.tsx` | `/glossary` | глоссарий терминов открытых данных |
 | `LegislativeActs.tsx` | `/legislativeacts` | законодательные акты |
 | `Faq.tsx` | `/faq` | часто задаваемые вопросы |
@@ -64,19 +72,24 @@ project/
 - `Infobuttons.tsx` — плавающие круглые кнопки по краям экрана (глоссарий, законы, FAQ и т.д.)
 
 ### shared/ — переиспользуемые UI-примитивы
-- `Container.tsx`, `BodyContainer.tsx` — обёртки с фиксированной шириной
+- `Container.tsx`, `BodyContainer.tsx` — обёртки с фиксированной шириной (`max-w-80%`/`77%`, во всех разрешениях)
+- `NarrowContainer.tsx` — доп. сужение контента внутри `Container` только на `lg:` и выше (`lg:max-w-75%`, для `Organization.tsx` — `65%` через проп `width`); используется на текстовых/формовых страницах (FAQ, глоссарий, инструкции, заявки и т.д.)
 - `Breadcrumbs.tsx` — хлебные крошки (данные из `BreadCrumbsContext`)
 - `Pagination.tsx` — постраничная навигация
-- `Skeleton.tsx`, `AccordionList(Skeleton).tsx` — плейсхолдеры загрузки и раскрывающийся список
+- `Skeleton.tsx`, `AccordionList.tsx`, `AccordionListSkeleton.tsx` — плейсхолдеры загрузки и раскрывающийся список
 - `AccessibilityControls.tsx` — переключатель размера шрифта / режима цвета
 - `BackgroundAnimation.tsx` — анимированный фон на главной
 - `ErrorBoundary.tsx` + `ErrorFallback.tsx` — перехват ошибок рендера (оборачивает `<Outlet />` в `App.tsx`)
-- `*.test.tsx` — тесты (Vitest)
+- `StatusPage.tsx` — общий шаблон «иконка + заголовок + текст + ссылка на главную/повтор» (основа для 404, ошибок API, заглушки «в разработке»)
+- `ApiErrorState.tsx` — состояние ошибки запроса поверх `StatusPage` (используется на Result/NewsList/OrgDataSets/SphereDataSets/EventsCalendar/Data/Statistics/Home)
+- `UnderConstruction.tsx` — заглушка «страница в разработке» поверх `StatusPage` (готовый компонент, пока нигде не подключён)
 
 ### ui/ — компоненты конкретной логики
-- `DatasetBrowser.tsx` — переиспользуемый список датасетов с фильтрами (движок большинства страниц-каталогов: Datasets/AiData/WebData/RealTimeData/AralSea)
+- `DatasetBrowser.tsx` — переиспользуемый список датасетов с фильтрами (движок большинства страниц-каталогов: Datasets/AiData/WebData/RealTimeData/AralSea/Downloads/HighRatings/Rejected)
 - `SearchInput.tsx` — поисковая строка на главной с фильтрами
 - `DownloadPurposeModal.tsx` — модалка «цель скачивания» перед экспортом файла
+- `DownloadFormatChips.tsx` — ряд чипов форматов (xml/csv/json/xls/rdf), переиспользуется везде, где можно скачать датасет
+- `FeedbackModal.tsx` — модалка «Обратная связь» (статична, как на живом сайте — форма никуда не отправляется)
 - `LanguageDropdown.tsx` — переключатель языка
 - `NewsPreview.tsx` — блок новостей на главной
 - `MonitoringReport.tsx` — отчёт на странице мониторинга
@@ -119,7 +132,3 @@ project/
 
 ## src/utils/
 - `export.ts` — экспорт таблицы в CSV/JSON/XML (экранирование значений, имена тегов)
-- `export.test.ts` — тесты для `export.ts`
-
-## src/test/
-- `setup.ts` — настройка Vitest: jest-dom матчеры, инициализация i18n, очистка DOM после каждого теста

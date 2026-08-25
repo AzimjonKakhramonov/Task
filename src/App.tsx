@@ -1,6 +1,6 @@
 import { Helmet } from '@dr.pogodin/react-helmet'; // New import
 import { useAccessibility } from "./context/AccesebilityContext";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import Header from "./components/layouts/Header";
 import Footer from './components/layouts/Footer';
 import Infobuttons from './components/layouts/Infobuttons';
@@ -23,6 +23,7 @@ function App() {
           </ErrorBoundary>
         </main>
         <Footer />
+        <ScrollRestoration />
       </div>
   );
 }

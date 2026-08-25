@@ -3,6 +3,8 @@ import { useLocalizedText, triggerDownload } from "../utils";
 import { useTranslation } from "react-i18next";
 import { getDatasets, getDownloadUrl, type DownloadFormat } from "../api/dataApi";
 import BodyContainer from "../components/shared/BodyContainer";
+import ApiErrorState from "../components/shared/ApiErrorState";
+import Spinner from "../components/shared/Spinner";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import type { CardItem } from "../types/data";
 import { useQuery } from "@tanstack/react-query";
@@ -119,8 +121,14 @@ const Result = () => {
   };
 
 
-  if (isLoading) return <div>Загрузка...</div>;
-  if (error) return <div>Ошибка: {error.message}</div>;
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <Spinner />
+      </div>
+    );
+  }
+  if (error) return <ApiErrorState error={error} />;
 
   return (
     <div className=" flex-1  pb-10  bg-bg-gray">
@@ -143,7 +151,7 @@ const Result = () => {
               {filters.map(({ key, label }) => (
                 <label key={key} className="flex items-center gap-2">
                   <input
-                    className="scale-150"
+                    className="scale-150 outline-none"
                     type="checkbox"
                     checked={filterOptions[key]}
                     onChange={(e) => {

@@ -39,6 +39,7 @@ import NotFound from "./pages/NotFound";
 import HighRatings from "./pages/HighRatings";
 import Rejected from "./pages/Rejected";
 import Downloads from "./pages/Downloads";
+import Newsletter from "./pages/Newsletter";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -61,6 +62,7 @@ const router = createBrowserRouter([
       { path: "/highratings", element: <HighRatings /> },
       { path: "/rejected", element: <Rejected /> },
       { path: "/downloads", element: <Downloads /> },
+      { path: "/newsletter", element: <Newsletter /> },
       { path: "/ai-data", element: <AiData /> },
       { path: "/web-data", element: <WebData /> },
       { path: "/datasets", element: <Datasets /> },

@@ -7,6 +7,7 @@ import { FiPlus } from "react-icons/fi";
 import Container from "../components/shared/Container";
 import Breadcrumbs from "../components/shared/Breadcrumbs";
 import Pagination from "../components/shared/Pagination";
+import Spinner from "../components/shared/Spinner";
 import OffersTable from "../components/ui/OffersTable";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -57,13 +58,13 @@ const Requests = () => {
         <p className="text-h6 py-7">{t("offers.pageTitle")}</p>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div className="flex gap-2">
+          <div className="flex w-full gap-2 sm:w-auto">
             <input
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
               placeholder={t("offers.searchPlaceholder")}
-              className="h-11 w-64 rounded-md border border-gray-300 bg-white px-4 text-black"
+              className="h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-4 text-black sm:w-64 outline-none"
             />
             <button
               type="button"
@@ -88,7 +89,7 @@ const Requests = () => {
         <div className="bg-white rounded-xl">
           {isLoading ? (
             <div className="flex justify-center items-center py-20">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+              <Spinner />
             </div>
           ) : error ? (
             <p className="text-center py-8 text-red-500">{t("offers.notFound")}</p>

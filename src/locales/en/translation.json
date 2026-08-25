@@ -172,12 +172,30 @@
     "contest": "Contest"
   },
   "errorPage": {
-    "notFoundTitle": "Page not found",
-    "notFoundMessage": "The page you're looking for doesn't exist or has been moved.",
-    "crashTitle": "Something went wrong",
-    "crashMessage": "An unexpected error occurred. Please try reloading the page.",
+    "notFoundTitle": "Not found",
+    "notFoundMessage": "The server can't find the requested resource. This is probably the most well-known status code, given how often it occurs on the web.",
+    "crashTitle": "Server error",
+    "crashMessage": "The server encountered a situation it doesn't know how to handle.",
+    "badRequestTitle": "Bad request",
+    "badRequestMessage": "The server can't process the request because of invalid syntax or parameters.",
+    "unauthorizedTitle": "Unauthorized",
+    "unauthorizedMessage": "Authentication is needed to get the requested response. This is similar to 403, but here authentication is possible.",
+    "paymentRequiredTitle": "Payment required",
+    "paymentRequiredMessage": "This response code is reserved for future use. It was originally created for use with digital payment systems.",
+    "forbiddenTitle": "Forbidden",
+    "forbiddenMessage": "The client doesn't have access rights to the content, so the server refuses to give a proper response.",
+    "underConstructionTitle": "This page is under construction",
+    "underConstructionTitleNamed": "“{{page}}” is under construction",
+    "underConstructionMessage": "A short note on why the page is unavailable and when it might become accessible.",
     "goHome": "Go to homepage",
-    "reload": "Reload page"
+    "retry": "Try again"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "vacancies": "Vacancies",
+    "news": "News",
+    "save": "Save",
+    "saved": "Saved"
   },
   "home": {
     "downloadedTitle": "Frequently downloaded datasets",

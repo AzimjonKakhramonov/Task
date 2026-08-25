@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { getSphereById, getSphereInfo } from "../api/dataApi";
 import Container from "../components/shared/Container";
+import ApiErrorState from "../components/shared/ApiErrorState";
+import Spinner from "../components/shared/Spinner";
 import { useLocalizedText } from "../utils";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
@@ -89,17 +91,17 @@ const SphereDataSets = () => {
       return (
         (input.trim() === "" || itemName.includes(input.toLowerCase().trim())) &&
         (value.trim() === "" ||
-          value === t("common.allOrg") || 
+          value === t("common.allOrg") ||
           itemOrg.includes(value.toLowerCase().trim()))
       );
     });
   }, [sphereData, getLocalizedText, input, value])
 
-useEffect(() => {
-  if (orgIdParam && OrgNamesList.length > 0) {
-    setValue(OrgNamesList[0]);
-  }
-}, [orgIdParam, OrgNamesList]);
+  useEffect(() => {
+    if (orgIdParam && OrgNamesList.length > 0) {
+      setValue(OrgNamesList[0]);
+    }
+  }, [orgIdParam, OrgNamesList]);
 
 
   const toggleDropDown = () => {
@@ -110,14 +112,14 @@ useEffect(() => {
 
   // ⛔️ Ошибка
   if (error) {
-    return <p className="text-red-500">Ошибка загрузки данных</p>;
+    return <ApiErrorState error={error} />;
   }
 
   // ⏳ Первый загруз
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+        <Spinner />
       </div>
     );
   }
@@ -128,65 +130,58 @@ useEffect(() => {
         <div className="flex flex-col">
           <Breadcrumbs />
           <p className="text-h6 py-7">{sphereName}</p>
-          <div className="flex flex-col md:flex-row my-10 gap-4 sm:gap-7  ">
+          <div className="flex flex-col md:flex-row my-10 gap-4 sm:gap-7">
             <input
+              value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="w-full sm:w-auto  text-black px-2  rounded-sm border-1 border-gray-300 bg-white"
+              className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
               type="text"
               placeholder={t("common.name")}
             />
-            <div className="flex flex-col relative item-center ">
+            <div className="relative w-full md:w-64 shrink-0">
               <button
-                className="bg-white  sm:w-100   flex items-start px-3 py-1 rounded-sm border-1 border-gray-300 "
                 onClick={() => toggleDropDown()}
+                className="w-full px-3 py-1 bg-white border-1 border-gray-300 rounded-sm flex items-center text-left"
               >
-                <p className="text-black text">
-                  {" "}
-                  {value === ""
-                    ? t("common.allOrg")
-                    : value.slice(0, 35)}
-                </p>
+                <span className="truncate">{value === "" ? t("common.allOrg") : value}</span>
               </button>
 
-              <div
-                className={`flex flex-col  overflow-y-auto absolute top-8 bg-white   h-50 p-5  border-1 border-gray-300  transition-all duration-300 ease-out
-      origin-top
-      ${isOpen
-                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
-                  }`}
-              >
-                <p
-                  className="text-black border-b"
-                  onClick={() => {
-                    setValue("");
-                    setIsOpen(false);
-                  }}
-                >
-                  {t("common.allOrg")}
-                </p>
-                {OrgNamesList.map((item) => (
+              {isOpen && (
+                <div className="absolute z-20 top-9 left-0 w-full max-h-64 overflow-y-auto bg-white border-1 border-gray-300 rounded-sm shadow-lg">
                   <p
                     onClick={() => {
-                      setValue(item);
+                      setValue("");
                       setIsOpen(false);
                     }}
-                    className="text-black border-b"
-                    key={item}
+                    className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
                   >
-                    {item + "."}
+                    {t("common.allOrg")}
                   </p>
-                ))}
-              </div>
+                  {OrgNamesList.map((item) => (
+                    <p
+                      key={item}
+                      onClick={() => {
+                        setValue(item);
+                        setIsOpen(false);
+                      }}
+                      className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
+                    >
+                      {item}
+                    </p>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-          <div className="flex justify-between gap-10">
-            <div className="flex flex-col gap-5 w-full">
-              <div className="flex items-center">
+          <div className="flex items-center mb-5">
                 <p>{t("common.datacount")}</p>
                 <p>{data?.count}</p>
 
               </div>
+          <div className="flex flex-col lg:flex-row justify-between gap-10">
+
+            <div className="flex flex-col gap-5 w-full">
+
               {filteredSphere.length > 0 ? (
                 filteredSphere.map((item) => <DatasetCard key={item.structId} item={item} />)
               ) : (
@@ -195,7 +190,7 @@ useEffect(() => {
               <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-6" />
             </div>
             {sphereShortText && (
-              <div className="bg-white rounded-xl p-6 w-[300px] shrink-0 h-fit">
+              <div className="bg-white rounded-xl p-6 w-full lg:w-[300px] shrink-0 h-fit">
                 <p className="text-h6 mb-4">{t("common.shortText")}</p>
                 <p className="text-text-60">{sphereShortText}</p>
               </div>

@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getOrgDataSets, getSphereList } from "../api/dataApi";
 import Container from "../components/shared/Container";
+import ApiErrorState from "../components/shared/ApiErrorState";
+import Spinner from "../components/shared/Spinner";
 import { useLocalizedText } from "../utils";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
@@ -78,14 +80,14 @@ const OrgDataSets = () => {
 
   // ⛔️ Ошибка
   if (error) {
-    return <p className="text-red-500">Ошибка загрузки данных</p>;
+    return <ApiErrorState error={error} />;
   }
 
   // ⏳ Первый загруз
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-screen">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-500" />
+        <Spinner />
       </div>
     );
   }
@@ -97,49 +99,44 @@ const OrgDataSets = () => {
         <div className="flex flex-col">
           <Breadcrumbs />
           <p className="text-h6 py-7">{orgName}</p>
-          <div className="flex flex-col md:flex-row my-10 gap-4 sm:gap-7  ">
+          <div className="flex flex-col md:flex-row my-10 gap-4 sm:gap-7">
             <input
+              value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="w-full sm:w-auto  text-black px-2  rounded-sm border-1 border-gray-300 bg-white"
+              className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
               type="text"
               placeholder={t("common.name")}
             />
-            <div className="flex flex-col relative item-center ">
+            <div className="relative w-full md:w-64 shrink-0">
               <button
-                className="bg-white  sm:w-100   flex items-start px-3 py-1 rounded-sm border-1 border-gray-300 "
                 onClick={() => toggleDropDown()}
+                className="w-full px-3 py-1 bg-white border-1 border-gray-300 rounded-sm flex items-center text-left"
               >
-                <p className="text-black text"> {t("org.allSpheres")}</p>
+                <span className="truncate">{t("org.allSpheres")}</span>
               </button>
 
-              <div
-                className={`flex flex-col  overflow-y-auto absolute top-8 bg-white   h-50 p-5  border-1 border-gray-300  transition-all duration-300 ease-out
-      origin-top
-      ${isOpen
-                    ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
-                  }`}
-              >
-                <p
-                  className="text-black border-b"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {t("org.allSpheres")}
-                </p>
-                {spheres.map((sphere) => (
-                  <div
-                    key={sphere.guidId}
-                    onClick={() => {
-                      navigate(`/spheredatasets/${sphere.guidId}?orgId=${orgId}`)
-                      setIsOpen(false);
-                    }}
-                    className="flex justify-between py-2 cursor-pointer hover:text-primary transition-colors"
+              {isOpen && (
+                <div className="absolute z-20 top-9 left-0 w-full max-h-64 overflow-y-auto bg-white border-1 border-gray-300 rounded-sm shadow-lg">
+                  <p
+                    onClick={() => setIsOpen(false)}
+                    className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
                   >
-                    <span>{getLocalizedText(sphere.title)}</span>
-
-                  </div>
-                ))}
-              </div>
+                    {t("org.allSpheres")}
+                  </p>
+                  {spheres.map((sphere) => (
+                    <p
+                      key={sphere.guidId}
+                      onClick={() => {
+                        navigate(`/spheredatasets/${sphere.guidId}?orgId=${orgId}`)
+                        setIsOpen(false);
+                      }}
+                      className="px-4 py-2 cursor-pointer hover:bg-bg-gray hover:text-primary transition-colors"
+                    >
+                      {getLocalizedText(sphere.title)}
+                    </p>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <div className="flex items-center mb-5">
@@ -147,7 +144,7 @@ const OrgDataSets = () => {
             <p>{data?.count}</p>
             {/* <p>{orgDataSets.length()}</p> */}
           </div>
-          <div className="flex justify-between gap-10">
+          <div className="flex flex-col lg:flex-row justify-between gap-10">
             <div className="flex flex-col gap-5 w-full">
               {filteredDataSets.length > 0 ? (
                 filteredDataSets.map((item) => <DatasetCard key={item.structId} item={item} />)
@@ -155,7 +152,7 @@ const OrgDataSets = () => {
                 <p className="text-center py-8 text-text-60">{t("common.notFound")}</p>
               )}
             </div>
-            <div className="bg-white rounded-xl p-6 w-[300px] shrink-0 h-fit">
+            <div className="bg-white rounded-xl p-6 w-full lg:w-[300px] shrink-0 h-fit">
               <p className="text-h6 mb-4">{t("common.spheres")}</p>
               {spheres.map((sphere) => (
                 <div
