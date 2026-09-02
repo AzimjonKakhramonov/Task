@@ -20,6 +20,7 @@ import type { CardItem, Sphere, Stats, NewsItem, DownloadedStruct, SphereApplica
 import BodyContainer from "../components/shared/BodyContainer";
 import ApiErrorState from "../components/shared/ApiErrorState";
 import Spinner from "../components/shared/Spinner";
+import Reveal from "../components/shared/Reveal";
 import BackgroundAnimation from "../components/shared/BackgroundAnimation";
 import { useTranslation } from "react-i18next";
 import { useQueries } from '@tanstack/react-query';
@@ -85,14 +86,6 @@ const Home = () => {
   useDocumentTitle(t("title.home"));
 
 
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <Spinner />
-      </div>
-    );
-  }
-
   if (error) {
     return <ApiErrorState error={error} />;
   }
@@ -107,66 +100,72 @@ const Home = () => {
         <BackgroundAnimation />
         <SearchInput stats={statistics} />
       </div>
-      <BodyContainer>
-        <div className="flex w-full h-full items-center justify-center">
-          <SphereCard info={spheres} />
+      {isLoading ? (
+        <div className="flex justify-center items-center py-20">
+          <Spinner />
         </div>
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-7 mt-10 sm:mt-14 md:mt-20 mb-10">
-          <div className="w-full lg:w-1/2">
-            <ActualDataCard relev={relevant} />
+      ) : (
+        <BodyContainer>
+          <div className="flex w-full h-full items-center justify-center">
+            <SphereCard info={spheres} />
           </div>
-          <div className="w-full lg:w-1/2">
-            <PopularDataCard popular={popular} />
-          </div>
-        </div>
-        <div>
-          <NewsPreview preview={news} />
-        </div>
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-7 mt-10 sm:mt-14 mb-10">
-          <div className="w-full lg:w-1/2">
-            <StatBarList
-              title={t("home.downloadedTitle")}
-              variant="primary"
-              items={downloaded.map((item) => ({
-                key: item.structId,
-                label: getLocalizedText(item.tableName),
-                value: item.downloadCount,
-                structId: item.structId,
-              }))}
-              footer={
-                <Link to="/downloadeddatasets" className="block text-right text-primary mt-2 hover:underline">
-                  {t("home.moreLink")}
-                </Link>
-              }
-            />
-          </div>
-          <div className="w-full lg:w-1/2">
-            <StatBarList
-              title={t("home.sphereApplicationTitle")}
-              variant="secondary"
-              items={sphereApplications.map((item, idx) => ({
-                key: `${idx}-${getLocalizedText(item.sphereName)}`,
-                label: getLocalizedText(item.sphereName),
-                value: item.dataCount,
-              }))}
-            />
-          </div>
-        </div>
-        <div className="mb-10">
-          <PopularOffersTable offers={offers} />
-          <p className="mt-10 flex items-center gap-2 text-text-60">
-            {t('offers.procedureFootnote')}
-            <a
-              href="/ТАРТИБ.pdf"
-              download
-              title={t('offers.procedureFootnote')}
-              className="inline-flex text-primary transition-colors hover:text-primary-dark"
-            >
-              <img src="https://data.egov.uz/_nuxt/img/download.51434e1.svg" alt="" />
-            </a>
-          </p>
-        </div>
-      </BodyContainer>
+          <Reveal className="flex flex-col lg:flex-row gap-6 md:gap-7 mt-10 sm:mt-14 md:mt-20 mb-10">
+            <div className="w-full lg:w-1/2">
+              <ActualDataCard relev={relevant} />
+            </div>
+            <div className="w-full lg:w-1/2">
+              <PopularDataCard popular={popular} />
+            </div>
+          </Reveal>
+          <Reveal>
+            <NewsPreview preview={news} />
+          </Reveal>
+          <Reveal className="flex flex-col lg:flex-row gap-6 md:gap-7 mt-10 sm:mt-14 mb-10">
+            <div className="w-full lg:w-1/2">
+              <StatBarList
+                title={t("home.downloadedTitle")}
+                variant="primary"
+                items={downloaded.map((item) => ({
+                  key: item.structId,
+                  label: getLocalizedText(item.tableName),
+                  value: item.downloadCount,
+                  structId: item.structId,
+                }))}
+                footer={
+                  <Link to="/downloadeddatasets" className="block text-right text-primary mt-2 hover:underline">
+                    {t("home.moreLink")}
+                  </Link>
+                }
+              />
+            </div>
+            <div className="w-full lg:w-1/2">
+              <StatBarList
+                title={t("home.sphereApplicationTitle")}
+                variant="secondary"
+                items={sphereApplications.map((item, idx) => ({
+                  key: `${idx}-${getLocalizedText(item.sphereName)}`,
+                  label: getLocalizedText(item.sphereName),
+                  value: item.dataCount,
+                }))}
+              />
+            </div>
+          </Reveal>
+          <Reveal className="mb-10">
+            <PopularOffersTable offers={offers} />
+            <p className="mt-10 flex items-center gap-2 text-text-60">
+              {t('offers.procedureFootnote')}
+              <a
+                href="/ТАРТИБ.pdf"
+                download
+                title={t('offers.procedureFootnote')}
+                className="inline-flex text-primary transition-colors hover:text-primary-dark"
+              >
+                <img src="https://data.egov.uz/_nuxt/img/download.51434e1.svg" alt="" />
+              </a>
+            </p>
+          </Reveal>
+        </BodyContainer>
+      )}
     </div>
   );
 };

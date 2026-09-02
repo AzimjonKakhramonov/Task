@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import Container from '../components/shared/Container'
 import NarrowContainer from '../components/shared/NarrowContainer'
+import EmptyState from '../components/shared/EmptyState'
 import Breadcrumbs from '../components/shared/Breadcrumbs'
 import { useBreadcrumbs } from '../hooks/useBreadcrumbs'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -45,7 +46,7 @@ const TermsOfUse = () => {
                 ))}
               </div>
             ) : error || !page ? (
-              <p className="text-center py-8 text-text-60">{t('common.notFound')}</p>
+              <EmptyState message={t('common.notFound')} />
             ) : (
               <div
                 className="news-content"

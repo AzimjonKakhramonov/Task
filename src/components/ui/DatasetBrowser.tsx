@@ -1,11 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import DatasetCard from "./cards/DatasetCard";
+import DatasetCardSkeleton from "./cards/DatasetCardSkeleton";
 import Pagination from "../shared/Pagination";
-import Spinner from "../shared/Spinner";
+import EmptyState from "../shared/EmptyState";
+import Reveal from "../shared/Reveal";
+import SearchSuggestions from "../shared/SearchSuggestions";
 import { getDatasets, getOrgList, getSphereList } from "../../api/dataApi";
 import { useLocalizedText } from "../../utils";
+import { useRecentSearches } from "../../hooks/useRecentSearches";
+import { useDatasetDidYouMean } from "../../hooks/useDatasetDidYouMean";
 
 const PAGE_SIZE = 10;
 
@@ -33,6 +38,8 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
   const [orgDropdownOpen, setOrgDropdownOpen] = useState(false);
   const [sphereDropdownOpen, setSphereDropdownOpen] = useState(false);
   const [page, setPage] = useState(0);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const { addSearch } = useRecentSearches();
 
   const { data: orgList = [] } = useQuery({
     queryKey: ["monitoringOrgList"],
@@ -70,11 +77,34 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
   const total = data?.count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
+  const resultIds = useMemo(() => new Set(items.map((item) => item.structId)), [items]);
+  const hasSearched = !isLoading && searchText.trim() !== "";
+  const noMatch = hasSearched && items.length === 0;
+  const { didYouMean, similarItems } = useDatasetDidYouMean({
+    query: searchText,
+    enabled: hasSearched,
+    noMatch,
+    orgId,
+    sphereId,
+    excludeIds: resultIds,
+  });
+
   useEffect(() => {
     setPage(0);
   }, [searchText, orgId, sphereId, regionId]);
 
-  const handleSearch = () => setSearchText(inputValue.trim());
+  const handleSearch = (value: string = inputValue) => {
+    const trimmed = value.trim();
+    if (trimmed !== "") addSearch(trimmed);
+    setSearchText(trimmed);
+  };
+
+  const handleDidYouMeanClick = () => {
+    if (!didYouMean) return;
+    const corrected = getLocalizedText(didYouMean.dataName);
+    setInputValue(corrected);
+    handleSearch(corrected);
+  };
 
   const selectedOrgName = orgId
     ? getLocalizedText(orgList.find((org) => org.userOrgId === orgId)?.orgName)
@@ -89,13 +119,27 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
       {title && <p className="text-h6 py-7">{title}</p>}
 
       <div className="flex flex-col md:flex-row gap-4 mb-6">
-        <input
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-          placeholder={t("monitoring.namePlaceholder")}
-          className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
-        />
+        <div className="relative w-full md:w-64 shrink-0">
+          <input
+            data-global-search
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+            onFocus={() => setIsSearchFocused(true)}
+            onBlur={() => setIsSearchFocused(false)}
+            placeholder={t("monitoring.namePlaceholder")}
+            className="w-full px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
+          />
+          <SearchSuggestions
+            open={isSearchFocused}
+            query={inputValue}
+            onSelect={(value) => {
+              setInputValue(value);
+              setIsSearchFocused(false);
+              handleSearch(value);
+            }}
+          />
+        </div>
 
         <div className="relative w-full md:w-64 shrink-0">
           <button
@@ -172,7 +216,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
         </div>
 
         <button
-          onClick={handleSearch}
+          onClick={() => handleSearch()}
           className="shrink-0 px-6 py-1 font-semibold text-white bg-primary rounded-sm hover:opacity-90 transition-opacity"
         >
           {t("monitoring.search")}
@@ -183,19 +227,57 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
         {t("monitoring.dataCount")} {total}
       </p>
 
-      <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
+      <Reveal className="flex flex-col lg:flex-row gap-6 lg:gap-10">
         <div className="flex-1 min-w-0 flex flex-col gap-5">
           {isLoading ? (
-            <div className="flex justify-center items-center py-20">
-              <Spinner />
+            <div className="flex flex-col gap-5">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <DatasetCardSkeleton key={i} />
+              ))}
             </div>
           ) : items.length === 0 ? (
-            <p className="text-center py-8 text-text-60">{t("monitoring.notFound")}</p>
+            <div className="flex flex-col gap-6">
+              <EmptyState message={t("monitoring.notFound")} />
+              {noMatch && didYouMean && (
+                <p className="text-body-1 text-black">
+                  {t("common.didYouMean")}{" "}
+                  <button
+                    type="button"
+                    onClick={handleDidYouMeanClick}
+                    className="text-primary font-medium hover:underline cursor-pointer"
+                  >
+                    {getLocalizedText(didYouMean.dataName)}
+                  </button>
+                  ?
+                </p>
+              )}
+            </div>
           ) : (
-            items.map((item) => <DatasetCard key={item.structId} item={item} />)
+            items.map((item, i) => (
+              <DatasetCard
+                key={item.structId}
+                item={item}
+                className="animate-fade-in-up"
+                style={{ animationDelay: `${i * 60}ms` }}
+              />
+            ))
           )}
 
           <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={(p) => setPage(p - 1)} className="mt-3" />
+
+          {hasSearched && similarItems.length > 0 && (
+            <div className="flex flex-col gap-4 mt-4">
+              <p className="text-subtitle-2 text-primary-dark">{t("common.similarDatasets")}</p>
+              {similarItems.map((item, i) => (
+                <DatasetCard
+                  key={item.structId}
+                  item={item}
+                  className="animate-fade-in-up"
+                  style={{ animationDelay: `${i * 60}ms` }}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="bg-white rounded-xl p-6 w-full lg:w-[300px] shrink-0 h-fit">
@@ -213,7 +295,7 @@ const DatasetBrowser = ({ title, sidebarTitle, isAi, hasAi, orderType, regionId,
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </>
   );
 };

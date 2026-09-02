@@ -2,6 +2,7 @@ import { useQueries } from '@tanstack/react-query';
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom';
 import { getMainData, getById } from '../api/dataApi';
+import { useRecentlyViewed } from '../hooks/useRecentlyViewed';
 import Container from '../components/shared/Container';
 import ApiErrorState from '../components/shared/ApiErrorState';
 import Spinner from '../components/shared/Spinner';
@@ -21,6 +22,7 @@ const Data = () => {
   const [activeTab, setActiveTab] = useState("passport")
   const { getLocalizedText } = useLocalizedText();
   const { t } = useTranslation();
+  const { addView } = useRecentlyViewed();
 
 
 
@@ -54,7 +56,13 @@ const Data = () => {
     if (hasTable) {
       setActiveTab("table");
     }
-  }, [hasTable]);  // 
+  }, [hasTable]);  //
+
+  useEffect(() => {
+    if (!passport) return;
+    addView(passport.structId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [passport]);
 
 
   const tabClass = (tab: string) =>

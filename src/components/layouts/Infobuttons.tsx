@@ -1,7 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import FeedbackModal from '../ui/FeedbackModal'
 
 const iconClass = 'h-6 w-6'
 
@@ -127,33 +126,33 @@ const InfoButton = ({ label, icon, reverse, to, onClick }: { label: string; icon
   )
 }
 
-const Infobuttons = () => {
+interface InfobuttonsProps {
+  onContactClick: () => void;
+}
+
+const Infobuttons = ({ onContactClick }: InfobuttonsProps) => {
   const { t } = useTranslation()
-  const [feedbackOpen, setFeedbackOpen] = useState(false)
 
   return (
-    <>
-      <div className="hidden items-center mt-10 justify-between w-full fixed px-3 z-[150] pointer-events-none lg:flex">
-        <div className="flex flex-col items-start gap-3 pointer-events-auto">
-          {leftItems.map((item) => (
-            <InfoButton key={item.key} label={t(item.labelKey)} icon={item.icon} to={item.to} />
-          ))}
-        </div>
-        <div className="flex flex-col items-end gap-3 pointer-events-auto">
-          {rightItems.map((item) => (
-            <InfoButton
-              key={item.key}
-              label={t(item.labelKey)}
-              icon={item.icon}
-              to={item.to}
-              onClick={item.key === 'contactUs' ? () => setFeedbackOpen(true) : undefined}
-              reverse
-            />
-          ))}
-        </div>
+    <div className="hidden items-center mt-10 justify-between w-full fixed px-3 z-[150] pointer-events-none lg:flex">
+      <div className="flex flex-col items-start gap-3 pointer-events-auto">
+        {leftItems.map((item) => (
+          <InfoButton key={item.key} label={t(item.labelKey)} icon={item.icon} to={item.to} />
+        ))}
       </div>
-      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
-    </>
+      <div className="flex flex-col items-end gap-3 pointer-events-auto">
+        {rightItems.map((item) => (
+          <InfoButton
+            key={item.key}
+            label={t(item.labelKey)}
+            icon={item.icon}
+            to={item.to}
+            onClick={item.key === 'contactUs' ? onContactClick : undefined}
+            reverse
+          />
+        ))}
+      </div>
+    </div>
   )
 }
 

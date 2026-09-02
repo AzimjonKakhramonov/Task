@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Sphere } from "../../types/data";
 import { useLocalizedText } from "../../utils";
+import { useScrollReveal } from "../../hooks/useScrollReveal";
 
 interface SphereStatsChartProps {
   data: Sphere[];
@@ -24,6 +25,9 @@ const SphereStatsChart = ({ data }: SphereStatsChartProps) => {
   const { t } = useTranslation();
   const { getLocalizedText } = useLocalizedText();
   const [hovered, setHovered] = useState<{ index: number; x: number; y: number } | null>(null);
+  // Bars grow from height 0 each time this scrolls into view (same trigger as Reveal — no
+  // "only once ever" memory, so it plays again on every fresh visit to the page).
+  const { ref, isVisible: grown } = useScrollReveal<HTMLDivElement>();
 
   const maxRaw = Math.max(1, ...data.flatMap((s) => [s.structCount ?? 0, s.structDownloadCount ?? 0]));
   const maxValue = niceMax(maxRaw);
@@ -33,8 +37,18 @@ const SphereStatsChart = ({ data }: SphereStatsChartProps) => {
 
   const hoveredSphere = hovered ? data[hovered.index] : null;
 
+  // Coordinates relative to the chart's own container (not the viewport) — the tooltip below
+  // is positioned with `absolute` inside that same container, so it's immune to the classic
+  // CSS trap where an ancestor's `transform` (e.g. Reveal's slide-in) hijacks `position: fixed`
+  // and makes it track that ancestor's box instead of the real viewport/cursor.
+  const trackMouse = (e: React.MouseEvent, index: number) => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (!rect) return;
+    setHovered({ index, x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
+
   return (
-    <div className="bg-white rounded-xl p-6 sm:p-8 h-full">
+    <div ref={ref} className="relative bg-white rounded-xl p-6 sm:p-8 h-full">
       <p className="text-xl sm:text-2xl font-semibold text-text-primary mb-4">{t("statistics.ratingTitle")}</p>
 
       <div className="flex items-center gap-5 mb-4 text-sm text-black/70">
@@ -74,8 +88,8 @@ const SphereStatsChart = ({ data }: SphereStatsChartProps) => {
             return (
               <g
                 key={sphere.guidId ?? i}
-                onMouseEnter={(e) => setHovered({ index: i, x: e.clientX, y: e.clientY })}
-                onMouseMove={(e) => setHovered({ index: i, x: e.clientX, y: e.clientY })}
+                onMouseEnter={(e) => trackMouse(e, i)}
+                onMouseMove={(e) => trackMouse(e, i)}
                 onMouseLeave={() => setHovered(null)}
                 className="cursor-pointer"
               >
@@ -84,24 +98,28 @@ const SphereStatsChart = ({ data }: SphereStatsChartProps) => {
                   y={0}
                   width={GROUP_WIDTH + 8}
                   height={CHART_HEIGHT}
-                  fill="transparent"
+                  rx={4}
+                  fill={isHovered ? "var(--color-text-10)" : "transparent"}
+                  className="transition-[fill] duration-150"
                 />
                 <rect
                   x={groupX}
-                  y={CHART_HEIGHT - countH}
+                  y={grown ? CHART_HEIGHT - countH : CHART_HEIGHT}
                   width={BAR_WIDTH}
-                  height={countH}
+                  height={grown ? countH : 0}
                   rx={4}
-                  className="fill-primary"
+                  className="fill-primary transition-all duration-700 ease-out"
+                  style={{ transitionDelay: `${i * 25}ms` }}
                   opacity={isHovered || hovered === null ? 1 : 0.45}
                 />
                 <rect
                   x={groupX + BAR_WIDTH + BAR_GAP}
-                  y={CHART_HEIGHT - downloadH}
+                  y={grown ? CHART_HEIGHT - downloadH : CHART_HEIGHT}
                   width={BAR_WIDTH}
-                  height={downloadH}
+                  height={grown ? downloadH : 0}
                   rx={4}
-                  className="fill-secondary"
+                  className="fill-secondary transition-all duration-700 ease-out"
+                  style={{ transitionDelay: `${i * 25 + 60}ms` }}
                   opacity={isHovered || hovered === null ? 1 : 0.45}
                 />
               </g>
@@ -112,7 +130,7 @@ const SphereStatsChart = ({ data }: SphereStatsChartProps) => {
 
       {hoveredSphere && (
         <div
-          className="fixed z-50 bg-white rounded-lg shadow-2xl border border-gray-100 px-4 py-3 text-sm pointer-events-none"
+          className="absolute z-50 bg-white rounded-lg shadow-2xl border border-gray-100 px-4 py-3 text-sm pointer-events-none"
           style={{ left: hovered!.x + 14, top: hovered!.y + 14 }}
         >
           <p className="font-medium text-black mb-2">{getLocalizedText(hoveredSphere.title)}</p>

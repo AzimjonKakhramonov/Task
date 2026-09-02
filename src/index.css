@@ -116,6 +116,7 @@
   --color-text-60: #22222299;
   --color-text-40: #22222266;
   --color-text-20: #22222233;
+  --color-text-10: #2222221a;
   --color-text-5: #2222220d;
 
   /* Backgrounds */
@@ -422,6 +423,7 @@
     --color-text-60: #00000099;
     --color-text-40: #00000066;
     --color-text-20: #00000033;
+    --color-text-10: #0000001a;
     --color-text-5: #0000000d;
 
     --color-bg-paper: #ffffff;

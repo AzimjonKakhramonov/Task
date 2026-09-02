@@ -340,6 +340,33 @@ export const getDatasets = async ({
   return res.data.result;
 };
 
+// /main/gettable's text= param only ever matches a single word — a multi-word phrase (e.g. a
+// full official organization name) returns zero rows even when every individual word in it
+// matches something. Main/GetSearch (POST, not GET) does real phrase search and is what
+// Result.tsx falls back to when gettable's phrase search comes up empty. It has no fullCount,
+// so download-format chips can't be shown for results found this way — acceptable since this
+// path only runs when the primary search already failed outright.
+// Uses plain fetch rather than the shared axios `client` — going through axios, this specific
+// call reliably failed with net::ERR_ABORTED (reproduced in both dev and a production build, so
+// not a StrictMode/HMR artifact) while an identical fetch() request succeeds every time.
+export const searchDatasets = async ({
+  text,
+  limit,
+  offset,
+}: {
+  text: string;
+  limit: number;
+  offset: number;
+}): Promise<SphereResponse> => {
+  const res = await fetch("https://data.egov.uz/apiClient/Main/GetSearch", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, limit, offset }),
+  });
+  const json: { result: SphereResponse } = await res.json();
+  return json.result;
+};
+
 export const getOrgList = async (): Promise<OrgListItem[]> => {
   const res = await client.get<{ result: OrgListItem[] }>("/Ref/OrgList");
   return res.data.result;

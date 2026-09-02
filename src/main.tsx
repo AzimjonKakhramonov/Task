@@ -3,9 +3,10 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "@dr.pogodin/react-helmet";
+import { lazy, Suspense } from "react";
 import "./index.css";
 import App from "./App.js";
-import Home from "./pages/Home";
+const Home = lazy(() => import("./pages/Home"));
 import Organization from "./pages/Organization";
 import Statistics from "./pages/Statistics";
 import AiData from "./pages/AiData";
@@ -17,7 +18,7 @@ import Instructions from "./pages/Instructions";
 import SphereDataSets from "./pages/SphereDataSets.js";
 import Result from "./pages/Result";
 import Data from "./pages/Data";
-import Glossary from "./pages/Glossary";
+const Glossary = lazy(() => import("./pages/Glossary"));
 import LegislativeActs from "./pages/LegislativeActs";
 import Faq from "./pages/Faq";
 import TermsOfUse from "./pages/TermsOfUse";
@@ -92,7 +93,7 @@ const router = createBrowserRouter([
         path: "/data/:structId",
         element: <Data />,
       },
-     
+
       { path: "/organization/:orgId", element: <OrgDataSets /> },
       { path: "*", element: <NotFound /> },
     ],

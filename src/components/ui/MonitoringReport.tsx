@@ -2,10 +2,16 @@ import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Download } from "lucide-react";
-import { getOrgMonitoring } from "../../api/dataApi";
+import Fuse from "fuse.js";
+import { getOrgMonitoring, getOrgList } from "../../api/dataApi";
 import { triggerDownload, useLocalizedText } from "../../utils";
+import { useRecentSearches } from "../../hooks/useRecentSearches";
 import Spinner from "../shared/Spinner";
-import type { OrgMonitoringRow } from "../../types/data";
+import EmptyState from "../shared/EmptyState";
+import SearchSuggestions from "../shared/SearchSuggestions";
+import type { OrgListItem, OrgMonitoringRow } from "../../types/data";
+
+const fuseOptions = { threshold: 0.45, ignoreLocation: true, includeScore: true };
 
 type CountKey =
   | "dataNewCount"
@@ -34,6 +40,8 @@ const MonitoringReport = () => {
   const { getLocalizedText } = useLocalizedText();
   const [inputValue, setInputValue] = useState("");
   const [searchText, setSearchText] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const { addSearch } = useRecentSearches();
 
   const { data, isLoading } = useQuery({
     queryKey: ["orgMonitoring", searchText],
@@ -42,6 +50,40 @@ const MonitoringReport = () => {
   });
 
   const groups = data?.data ?? [];
+  // orgMonitoring always returns every org-type category (Vazirliklar, Agentliklar...) even when
+  // the text search matches nothing — it's each category's listOrg that empties out, not `groups`
+  // itself. "No results" has to be judged by that, not by groups.length.
+  const totalOrgCount = useMemo(() => groups.reduce((sum, g) => sum + g.listOrg.length, 0), [groups]);
+
+  // Same org list Monitoring.tsx's own org-filter dropdown uses (shares its cache) — orgMonitoring's
+  // own text= search doesn't help here since it's exactly what just came up empty; this is a
+  // full, independent list to fuzzy-match "did you mean"/"similar" and live suggestions against.
+  const { data: orgList = [] } = useQuery({
+    queryKey: ["monitoringOrgList"],
+    queryFn: getOrgList,
+    enabled: searchText.trim() !== "" || isSearchFocused,
+  });
+
+  const orgFuse = useMemo(() => {
+    const candidates = orgList.map((org) => ({ org, name: getLocalizedText(org.orgName) })).filter((c) => c.name);
+    return new Fuse(candidates, { ...fuseOptions, keys: ["name"] });
+  }, [orgList, getLocalizedText]);
+
+  const hasSearched = searchText.trim() !== "";
+  const noMatch = hasSearched && !isLoading && totalOrgCount === 0;
+
+  const rankedOrgs = useMemo(
+    () => (hasSearched ? orgFuse.search(searchText) : []),
+    [hasSearched, orgFuse, searchText]
+  );
+
+  const didYouMeanOrg: OrgListItem | null =
+    noMatch && rankedOrgs.length > 0 && (rankedOrgs[0].score ?? 1) < 0.3 ? rankedOrgs[0].item.org : null;
+
+  const similarOrgs = rankedOrgs
+    .filter((r) => r.item.org.id !== didYouMeanOrg?.id)
+    .slice(0, 5)
+    .map((r) => r.item.org);
 
   const totals = useMemo(() => {
     const rows = groups.flatMap((g) => g.listOrg);
@@ -60,7 +102,16 @@ const MonitoringReport = () => {
     };
   }, [groups]);
 
-  const handleSearch = () => setSearchText(inputValue.trim());
+  const handleSearch = (value: string = inputValue) => {
+    const trimmed = value.trim();
+    if (trimmed !== "") addSearch(trimmed);
+    setInputValue(trimmed);
+    setSearchText(trimmed);
+  };
+
+  const handleDidYouMeanClick = (org: OrgListItem) => {
+    handleSearch(getLocalizedText(org.orgName));
+  };
 
   const handleDownloadTable = () => {
     const headOrg = t("monitoring.colOrg");
@@ -123,15 +174,29 @@ const MonitoringReport = () => {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div className="flex gap-4">
-          <input
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-            placeholder={t("monitoring.namePlaceholder")}
-            className="w-full md:w-64 shrink-0 px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
-          />
+          <div className="relative w-full md:w-64 shrink-0">
+            <input
+              data-global-search
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
+              placeholder={t("monitoring.namePlaceholder")}
+              className="w-full px-2 py-1 bg-white text-black rounded-sm border-1 border-gray-300 outline-none"
+            />
+            <SearchSuggestions
+              open={isSearchFocused}
+              query={inputValue}
+              fetchMatches={async () => orgList.map((org) => getLocalizedText(org.orgName)).filter(Boolean)}
+              onSelect={(picked) => {
+                setIsSearchFocused(false);
+                handleSearch(picked);
+              }}
+            />
+          </div>
           <button
-            onClick={handleSearch}
+            onClick={() => handleSearch()}
             className="shrink-0 px-6 py-1 font-semibold text-white bg-primary rounded-sm hover:opacity-90 transition-opacity"
           >
             {t("monitoring.search")}
@@ -139,7 +204,7 @@ const MonitoringReport = () => {
         </div>
         <button
           onClick={handleDownloadTable}
-          disabled={groups.length === 0}
+          disabled={totalOrgCount === 0}
           className="shrink-0 flex items-center gap-2 px-4 py-1 text-primary border-1 border-primary rounded-sm hover:bg-primary hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-primary"
         >
           <Download size={16} />
@@ -151,8 +216,37 @@ const MonitoringReport = () => {
         <div className="flex justify-center items-center py-20">
           <Spinner />
         </div>
-      ) : groups.length === 0 ? (
-        <p className="text-center py-8 text-text-60">{t("monitoring.notFound")}</p>
+      ) : totalOrgCount === 0 ? (
+        <div className="flex flex-col gap-6">
+          <EmptyState message={t("monitoring.notFound")} />
+          {didYouMeanOrg && (
+            <p className="text-body-1 text-black">
+              {t("common.didYouMean")}{" "}
+              <button
+                type="button"
+                onClick={() => handleDidYouMeanClick(didYouMeanOrg)}
+                className="text-primary font-medium hover:underline cursor-pointer"
+              >
+                {getLocalizedText(didYouMeanOrg.orgName)}
+              </button>
+              ?
+            </p>
+          )}
+          {similarOrgs.length > 0 && (
+            <div className="flex flex-col gap-3">
+              <p className="text-subtitle-2 text-primary-dark">{t("org.similarOrganizations")}</p>
+              {similarOrgs.map((org) => (
+                <div
+                  key={org.id}
+                  onClick={() => handleDidYouMeanClick(org)}
+                  className="bg-white rounded-md px-6 py-4 cursor-pointer border border-gray-200 hover:border-primary/30 transition-colors"
+                >
+                  {getLocalizedText(org.orgName)}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       ) : (
         <div className="flex flex-col gap-8">
           {groups.map((group) => (

@@ -8,6 +8,7 @@ import DownloadPurposeModal from "../ui/DownloadPurposeModal";
 import DownloadFormatChips from "../ui/DownloadFormatChips";
 import { GoStar } from "react-icons/go";
 import { GoStarFill } from "react-icons/go";
+import { FiCopy, FiCheck } from "react-icons/fi";
 
 interface PassportViewProps {
     passport: StructInfo | undefined;
@@ -20,10 +21,15 @@ const DOWNLOAD_LANGUAGES: { code: string; label: string }[] = [
     { code: "en", label: "Eng" },
 ];
 
+// Row order matches the live site's own "Ma'lumotlar uchun havolalar" table exactly.
+const LINK_FORMATS: DownloadFormat[] = ["xml", "csv", "json", "xls", "rdf"];
+
 const PassportView = ({ passport }: PassportViewProps) => {
     const [commentText, setCommentText] = useState("");
     const [hoverRating, setHoverRating] = useState(0);
     const [pendingFormat, setPendingFormat] = useState<DownloadFormat | null>(null);
+    const [linkLang, setLinkLang] = useState(DOWNLOAD_LANGUAGES[0].code);
+    const [copiedFormat, setCopiedFormat] = useState<DownloadFormat | null>(null);
     const queryClient = useQueryClient();
     const { getLocalizedText } = useLocalizedText();
     const { t, i18n } = useTranslation();
@@ -64,6 +70,12 @@ const PassportView = ({ passport }: PassportViewProps) => {
 
     const hasFormats = (passport.tableFields?.length ?? 0) > 0;
 
+    const handleCopyLink = (format: DownloadFormat) => {
+        navigator.clipboard.writeText(getDownloadUrl(passport.structId, format, linkLang));
+        setCopiedFormat(format);
+        setTimeout(() => setCopiedFormat((prev) => (prev === format ? null : prev)), 1500);
+    };
+
     const handleConfirmDownload = () => {
         if (!pendingFormat) return;
         triggerDownload(getDownloadUrl(passport.structId, pendingFormat, i18n.language));
@@ -95,24 +107,48 @@ const PassportView = ({ passport }: PassportViewProps) => {
                         <div className="mb-4">
                             <DownloadFormatChips onSelect={setPendingFormat} />
                         </div>
-                        <div className="flex flex-wrap items-center justify-between bg-primary text-white">
-                            <span className="px-4 py-2 text-subtitle-3">{t("passport.downloadLinks")}</span>
-                            <div className="flex flex-wrap items-center">
-                                {DOWNLOAD_LANGUAGES.map(({ code, label }) => (
-                                    <button
-                                        key={code}
-                                        type="button"
-                                        onClick={() => {
-                                            i18n.changeLanguage(code);
-                                            localStorage.setItem("language", code);
-                                        }}
-                                        className={`px-7 py-2 text-subtitle-3  border-l bg-gray-400/30 z-90 cursor-pointer transition-colors ${i18n.language === code ? "bg-primary" : "hover:bg-primary"
-                                            }`}
-                                    >
-                                        {label}
-                                    </button>
-                                ))}
-                            </div>
+                        <div className="overflow-x-auto rounded">
+                            <table className="w-full min-w-[520px] border-collapse text-subtitle-3 table-fixed">
+                                <thead>
+                                    <tr className="bg-primary text-white">
+                                        <th className="px-4 py-2 text-left font-normal whitespace-nowrap">{t("passport.downloadLinks")}</th>
+                                        {DOWNLOAD_LANGUAGES.map(({ code, label }) => (
+                                            <th key={code} className="w-20 p-0">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setLinkLang(code)}
+                                                    className={`w-full px-2 py-2 border-l border-white/10 cursor-pointer transition-colors truncate ${linkLang === code ? "bg-primary-dark" : "hover:bg-primary-dark/60"
+                                                        }`}
+                                                >
+                                                    {label}
+                                                </button>
+                                            </th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {LINK_FORMATS.map((format, i) => (
+                                        <tr key={format} className={i % 2 === 1 ? "bg-bg-gray" : "bg-white"}>
+                                            <td className="px-4 py-2 uppercase font-medium text-primary-dark">{format}</td>
+                                            <td colSpan={DOWNLOAD_LANGUAGES.length} className="px-4 py-2">
+                                                <div className="flex items-center justify-between gap-3 min-w-0">
+                                                    <span className="min-w-0 flex-1 truncate text-text-60">
+                                                        {getDownloadUrl(passport.structId, format, linkLang)}
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleCopyLink(format)}
+                                                        title={t("common.copyLink") as string}
+                                                        className="shrink-0 text-primary hover:text-primary-dark transition-colors cursor-pointer"
+                                                    >
+                                                        {copiedFormat === format ? <FiCheck className="text-success" /> : <FiCopy />}
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 )}

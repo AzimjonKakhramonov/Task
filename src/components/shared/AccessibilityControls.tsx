@@ -30,8 +30,17 @@ const AccessibilityControls = () => {
 
   return (
     <div className="">
-      <button className="relative flex items-center justify-center bg-gray-300/6 p-2 rounded-[999px] border border-gray-400/30" onClick={() => setIsOpen(!isOpen)}>
-        <img width={"24px"} src="/glasses.svg" alt="" />
+      <button
+        className="relative flex items-center justify-center shrink-0 bg-gray-300/6 p-2 rounded-[999px] border border-gray-400/30"
+        onClick={() => {
+          if (!isOpen) {
+            setTempFontSize(fontSize);
+            setTempColorMode(colorMode);
+          }
+          setIsOpen(!isOpen);
+        }}
+      >
+        <img width={"24px"} className="shrink-0" src="/glasses.svg" alt="" />
       </button>
 
       <div
@@ -69,29 +78,26 @@ const AccessibilityControls = () => {
               </p>
               <div className="flex gap-5">
                 <button
-                  onClick={() => {
-                    setColorMode("normal");
-                    setTempColorMode("normal");
-                  }}
-                  className={`w-14 h-14   border-2 border-black flex items-center justify-center bg-[var(--color-primary-light)]`}
+                  onClick={() => setTempColorMode("normal")}
+                  className={`w-14 h-14 border-2 flex items-center justify-center bg-[var(--color-primary-light)] ${
+                    tempColorMode === "normal" ? "border-[var(--color-primary-dark)] ring-2 ring-offset-2 ring-[var(--color-primary-dark)]" : "border-black"
+                  }`}
                 >
                   <span className="text-[var(--color-white)]  text-4xl">A</span>
                 </button>
                 <button
-                  onClick={() => {
-                    setColorMode("high-contrast");
-                    setTempColorMode("high-contrast");
-                  }}
-                  className={`w-14 h-14   border-2 border-black flex items-center justify-center bg-gray-800`}
+                  onClick={() => setTempColorMode("high-contrast")}
+                  className={`w-14 h-14 border-2 flex items-center justify-center bg-gray-800 ${
+                    tempColorMode === "high-contrast" ? "border-[var(--color-primary-dark)] ring-2 ring-offset-2 ring-[var(--color-primary-dark)]" : "border-black"
+                  }`}
                 >
                   <span className="text-[var(--color-white)]  text-4xl">A</span>
                 </button>
                 <button
-                  onClick={() => {
-                    setColorMode("colorblind");
-                    setTempColorMode("colorblind");
-                  }}
-                  className={`w-14 h-14   border-2 border-black flex items-center justify-center bg-gray-300`}
+                  onClick={() => setTempColorMode("colorblind")}
+                  className={`w-14 h-14 border-2 flex items-center justify-center bg-gray-300 ${
+                    tempColorMode === "colorblind" ? "border-[var(--color-primary-dark)] ring-2 ring-offset-2 ring-[var(--color-primary-dark)]" : "border-black"
+                  }`}
                 >
                   <span className="text-[var(--color-text-primary)] text-4xl">
                     A

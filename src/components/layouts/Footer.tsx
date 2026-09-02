@@ -1,12 +1,13 @@
-import { useState } from "react";
 import Container from '../shared/Container'
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import FeedbackModal from '../ui/FeedbackModal'
 
-const Footer = () => {
+interface FooterProps {
+    onFeedbackClick: () => void;
+}
+
+const Footer = ({ onFeedbackClick }: FooterProps) => {
     const { t } = useTranslation();
-    const [feedbackOpen, setFeedbackOpen] = useState(false);
 
     return (
         <footer className='bg-primary'>
@@ -143,7 +144,7 @@ const Footer = () => {
                                 <Link to="/instractions" className='hover:text-white-60 transition'>{t("footer.instructions")}</Link>
                             </li>
                             <li className='text-white text-subtitle-3 font-normal'>
-                                <button type="button" onClick={() => setFeedbackOpen(true)} className='hover:text-white-60 transition cursor-pointer text-left'>{t("footer.feedback")}</button>
+                                <button type="button" onClick={onFeedbackClick} className='hover:text-white-60 transition cursor-pointer text-left'>{t("footer.feedback")}</button>
                             </li>
                             <li className='text-white text-subtitle-3 font-normal'>
                                 <Link to="/faq" className='hover:text-white-60 transition'>{t("footer.faq")}</Link>
@@ -200,7 +201,6 @@ const Footer = () => {
                     </div>
                 </div>
             </Container>
-            <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
         </footer>
     )
 }

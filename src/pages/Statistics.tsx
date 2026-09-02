@@ -7,6 +7,7 @@ import Breadcrumbs from '../components/shared/Breadcrumbs';
 import Container from '../components/shared/Container';
 import ApiErrorState from '../components/shared/ApiErrorState';
 import Spinner from '../components/shared/Spinner';
+import Reveal from '../components/shared/Reveal';
 import SphereStatsChart from '../components/ui/SphereStatsChart';
 import StatBarList from '../components/ui/cards/StatBarList';
 import {
@@ -60,14 +61,6 @@ const Statistics = () => {
   const isLoading = results.some((q) => q.isLoading);
   const error = results.find((q) => q.error)?.error;
 
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <Spinner />
-      </div>
-    );
-  }
-
   if (error) {
     return <ApiErrorState error={error} />;
   }
@@ -78,7 +71,13 @@ const Statistics = () => {
         <Breadcrumbs />
         <p className="text-h6 py-7">{t("statistics.title")}</p>
 
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-7 mb-10">
+        {isLoading ? (
+          <div className="flex justify-center items-center py-20">
+            <Spinner />
+          </div>
+        ) : (
+        <>
+        <Reveal className="flex flex-col lg:flex-row gap-6 md:gap-7 mb-10">
           <div className="w-full lg:w-1/2">
             <SphereStatsChart data={sphereStats} />
           </div>
@@ -99,9 +98,9 @@ const Statistics = () => {
               }
             />
           </div>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-7 mb-10">
+        <Reveal className="flex flex-col lg:flex-row gap-6 md:gap-7 mb-10">
           <div className="w-full lg:w-1/2">
             <StatBarList
               title={t("home.downloadedTitle")}
@@ -130,9 +129,9 @@ const Statistics = () => {
               }))}
             />
           </div>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col lg:flex-row gap-6 md:gap-7 mb-10">
+        <Reveal className="flex flex-col lg:flex-row gap-6 md:gap-7 mb-10">
           <div className="w-full lg:w-1/2">
             <StatBarList
               title={t("statistics.rejectedTitle")}
@@ -161,7 +160,9 @@ const Statistics = () => {
               }))}
             />
           </div>
-        </div>
+        </Reveal>
+        </>
+        )}
       </Container>
     </div>
   );

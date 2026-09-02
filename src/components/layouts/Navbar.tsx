@@ -42,13 +42,13 @@ const Navbar = () => {
           </Link>
 
           {/* Nav links */}
-          <nav className="flex items-center  ">
+          <nav className="flex items-center shrink-0  ">
             {navLinks.map(({ to, label }) => (
               <NavLink
                 key={label}
                 to={to}
                 className={({ isActive }) =>
-                  `text-white text-subtitle-3 py-3 px-3 border  xl:text-button-smallt rounded-2xl  transition-colors duration-300 ${
+                  `text-white text-subtitle-3 py-3 px-3 border  xl:text-button-smallt rounded-2xl  transition-colors duration-300 whitespace-nowrap shrink-0 ${
                     isActive
                       ? "bg-gray-300/10 border-gray-400/30"
                       : "border-transparent hover:bg-gray-300/10 hover:border-gray-400/30"
@@ -61,11 +61,11 @@ const Navbar = () => {
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-2 text-white">
+          <div className="flex items-center gap-2 text-white shrink-0">
             <AccessibilityControls />
             <LanguageDropdown />
 
-            <button className="flex items-center gap-2 text-base bg-gray-300/6 border border-gray-400/30 rounded-xl py-2 px-3">
+            <button className="flex items-center gap-2 text-base bg-gray-300/6 border border-gray-400/30 rounded-xl py-2 px-3 shrink-0 whitespace-nowrap">
               <FaUserAlt className="text-xl" />
               {t("nav.login")}
             </button>

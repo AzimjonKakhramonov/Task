@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { FiExternalLink } from "react-icons/fi";
 import type { Offer } from "../../types/data";
 import { useLocalizedText } from "../../utils";
+import EmptyState from "../shared/EmptyState";
 
 interface OffersTableProps {
   offers: Offer[];
@@ -28,7 +29,7 @@ const OffersTable = ({ offers }: OffersTableProps) => {
   const navigate = useNavigate();
 
   if (offers.length === 0) {
-    return <p className="text-center py-8 text-text-60">{t("offers.notFound")}</p>;
+    return <EmptyState message={t("offers.notFound")} />;
   }
 
   return (

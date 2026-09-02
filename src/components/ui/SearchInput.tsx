@@ -1,11 +1,15 @@
 import { useState, useMemo } from "react";
 import BodyContainer from "../shared/BodyContainer";
+import SearchSuggestions from "../shared/SearchSuggestions";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom"; // Added for navigation
 import { IoMdClose } from "react-icons/io";
+import AnimatedNumber from "../shared/AnimatedNumber";
+import { useAnimateOnScroll } from "../../hooks/useAnimateOnScroll";
 import type { Stats } from "../../types/data"
 import type { FilterKey, FilterConfig, FilterOptions } from "../../types/filters";
 import { initialFilterOptions } from "../../types/filters";
+import { useRecentSearches } from "../../hooks/useRecentSearches";
 
 const FILTER_KEYS: FilterKey[] = ["id", "name", "org", "keyword"];
 type StatLabelKey = "tableCount" | "orgCount" | "downloadCount" | "webServiceCount";
@@ -15,12 +19,15 @@ interface SearchInputProps {
 }
 
 
- 
+
 const SearchInput = ({ stats }: SearchInputProps) => {
   const [inputValue, setInputValue] = useState<string>("");
   const [checkboxValue, setCheckboxValue] = useState<FilterOptions>(initialFilterOptions);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [inputError, setInputError] = useState<string>("");
+  const [isFocused, setIsFocused] = useState<boolean>(false);
+  const { addSearch } = useRecentSearches();
+  const { ref: statsRef, animate: statsAnimate } = useAnimateOnScroll<HTMLDivElement>("home-hero-stats");
 
 
   const navigate = useNavigate();
@@ -53,14 +60,16 @@ const SearchInput = ({ stats }: SearchInputProps) => {
   };
 
 
-  const handleFind = (): void => {
-    if (inputValue.trim() === "") {
+  const handleFind = (value: string = inputValue): void => {
+    if (value.trim() === "") {
       setInputError("Заполните это поле.");
       return;
     }
 
+    addSearch(value);
+
     const params = new URLSearchParams();
-    params.set("search", inputValue);
+    params.set("search", value);
 
 
     FILTER_KEYS.forEach((key) => {
@@ -86,13 +95,33 @@ const SearchInput = ({ stats }: SearchInputProps) => {
                 className={` w-full max-w-[1065px] h-12 bg-white/80 pl-4 pr-2 text-black rounded-l-md border border-white outline-none
         ${inputError ? "border-red-500" : "border-gray-300"}`}
                 type="text"
+                data-global-search
                 value={inputValue}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   setInputValue(e.target.value);
                   setInputError(""); // ← clear error while typing
                 }}
+                onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+                  if (e.key === "Enter") handleFind();
+                }}
+                onFocus={() => setIsFocused(true)}
+                onBlur={() => setIsFocused(false)}
                 placeholder={t("common.search")}
                 required
+              />
+              {inputValue === "" && (
+                <kbd className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 items-center gap-0.5 rounded border border-gray-300 bg-gray-50 px-1.5 py-0.5 text-xs font-medium text-text-40 pointer-events-none">
+                  /
+                </kbd>
+              )}
+              <SearchSuggestions
+                open={isFocused}
+                query={inputValue}
+                onSelect={(value) => {
+                  setInputValue(value);
+                  setIsFocused(false);
+                  handleFind(value);
+                }}
               />
               {/* Error message appears below the input */}
               {inputError && (
@@ -124,11 +153,10 @@ const SearchInput = ({ stats }: SearchInputProps) => {
                       checked={checkboxValue[key]}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         const checked = e.target.checked;
-
-                        setCheckboxValue((prev) => ({
-                          ...prev,
-                          [key]: checked,
-                        }));
+                        // Only one field searched at a time — see Result.tsx's toggleFilter for why.
+                        const next: FilterOptions = { id: false, name: false, org: false, keyword: false };
+                        if (checked) next[key] = true;
+                        setCheckboxValue(next);
                       }}
                     />
                     {label}
@@ -156,7 +184,7 @@ const SearchInput = ({ stats }: SearchInputProps) => {
             </button>
           </div>
 
-          <div className="flex flex-wrap lg:flex-nowrap justify-center lg:gap-5 items-center w-full max-w-5xl gap-3 lg:gap-4">
+          <div ref={statsRef} className="flex flex-wrap lg:flex-nowrap justify-center lg:gap-5 items-center w-full max-w-5xl gap-3 lg:gap-4">
             {filteredItems.map(([key, values], index) => {
               const cssVars = [
                 "var(--color-secondary-dark)",
@@ -173,7 +201,11 @@ const SearchInput = ({ stats }: SearchInputProps) => {
                     className="ml-1 text-lg font-medium whitespace-nowrap"
                     style={{ color: color }}
                   >
-                    {typeof values === "object" ? JSON.stringify(values) : values}
+                    {typeof values === "number" ? (
+                      <AnimatedNumber value={values} animate={statsAnimate} />
+                    ) : (
+                      JSON.stringify(values)
+                    )}
                   </p>
                 </div>
               );

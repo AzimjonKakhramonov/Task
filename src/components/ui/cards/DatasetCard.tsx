@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FiMapPin, FiGlobe } from "react-icons/fi";
+import { FiMapPin, FiGlobe, FiEye } from "react-icons/fi";
 import type { CardItem } from "../../../types/data";
 import { useLocalizedText, triggerDownload } from "../../../utils";
 import { getDownloadUrl, type DownloadFormat } from "../../../api/dataApi";
 import DownloadPurposeModal from "../DownloadPurposeModal";
 import DownloadFormatChips from "../DownloadFormatChips";
+import { useRecentlyViewed } from "../../../hooks/useRecentlyViewed";
 import { GoStar } from "react-icons/go";
 import { GoStarFill } from "react-icons/go";
 
@@ -20,6 +21,8 @@ interface DatasetCardProps {
   item: CardItem;
   // shown in place of the star rating on hover, matching data.egov.uz's Monitoring list tabs
   monitoringStatus?: "updated" | "outdated";
+  className?: string;
+  style?: React.CSSProperties;
 }
 
 const formatDMY = (iso?: string): string => {
@@ -29,11 +32,13 @@ const formatDMY = (iso?: string): string => {
   return `${d}-${m}-${y}`;
 };
 
-const DatasetCard = ({ item, monitoringStatus }: DatasetCardProps) => {
+const DatasetCard = ({ item, monitoringStatus, className = "", style }: DatasetCardProps) => {
   const navigate = useNavigate();
   const { i18n, t } = useTranslation();
   const { getLocalizedText } = useLocalizedText();
   const [pendingFormat, setPendingFormat] = useState<DownloadFormat | null>(null);
+  const { viewedIds } = useRecentlyViewed();
+  const isViewed = viewedIds.has(item.structId);
 
   const filledStars = Math.round(item.rating ?? 0);
   const hasGeo = (item.geoType?.length ?? 0) > 0;
@@ -47,10 +52,14 @@ const DatasetCard = ({ item, monitoringStatus }: DatasetCardProps) => {
   return (
     <div
       onClick={() => navigate(`/data/${item.structId}`)}
-      className="group bg-white rounded-xl p-5 cursor-pointer hover:shadow-2xl hover:shadow-primary/20 duration-300"
+      style={style}
+      className={`group bg-white rounded-xl p-5 cursor-pointer hover:shadow-2xl hover:shadow-primary/20 duration-300 ${className}`.trim()}
     >
       <div className="flex items-center justify-between gap-4 mb-2">
-        <span className="text-black/40 text-sm">{formatDMY(item.updateDate)}</span>
+        <span className="flex items-center gap-1.5 text-black/40 text-sm">
+          {isViewed && <FiEye title={t("common.viewed")} />}
+          {formatDMY(item.updateDate)}
+        </span>
         <div className="relative shrink-0">
           {monitoringStatus && (
             <span
